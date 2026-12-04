@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Computer Course | ROOTS CLASSES</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --bg-gradient: linear-gradient(135deg, #f8fafc 0%, #eff6ff 55%, #fdf4ff 100%);
+            --card-bg: #ffffff;
+            --text-main: #0f172a;
+            --text-muted: #475569;
+            --border-color: rgba(15, 23, 42, 0.1);
+            --primary-blue: #2563eb;
+            --accent-pink: #c026d3;
+        }
+
+        body.dark-mode,
+        [data-theme="dark"] {
+            --bg-gradient: linear-gradient(135deg, #090d16 0%, #0f172a 55%, #161026 100%);
+            --card-bg: #111827;
+            --text-main: #f8fafc;
+            --text-muted: #94a3b8;
+            --border-color: rgba(248, 250, 252, 0.12);
+            --primary-blue: #3b82f6;
+            --accent-pink: #e879f9;
+        }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+
+        html, body {
+            overflow-x: clip;
+            font-family: 'Poppins', system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            background: var(--bg-gradient);
+            color: var(--text-main);
+            min-height: 100vh;
+            transition: background 0.25s ease, color 0.25s ease;
+        }
+
+        /* ================= NAVBAR ================= */
+        .site-header {
+            position: sticky; top: 0; z-index: 1000; width: 100%;
+            padding: 0.65rem 4%; background: rgba(255, 255, 255, 0.88);
+            backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
+            border-bottom: 1px solid var(--border-color);
+            transition: padding 0.25s ease, background 0.25s ease, box-shadow 0.25s ease;
+        }
+        body.dark-mode .site-header, [data-theme="dark"] .site-header { background: rgba(15, 23, 42, 0.88); }
+        .site-header.scrolled { padding: 0.34rem 4%; box-shadow: 0 8px 24px rgba(15, 23, 42, 0.08); }
+        .navbar { max-width: 1240px; margin: 0 auto; min-height: 52px; display: flex; align-items: center; justify-content: space-between; gap: 1rem; transition: min-height 0.25s ease; }
+        .site-header.scrolled .navbar { min-height: 40px; }
+        .nav-brand { display: inline-flex; align-items: center; gap: 9px; text-decoration: none; flex-shrink: 0; }
+        .nav-logo-img, .nav-logo-fallback { width: 38px; height: 38px; border-radius: 10px; transition: width 0.25s ease, height 0.25s ease; }
+        .site-header.scrolled .nav-logo-img, .site-header.scrolled .nav-logo-fallback { width: 31px; height: 31px; }
+        .nav-logo-img { object-fit: cover; border: 1px solid var(--border-color); background: var(--card-bg); }
+        .nav-logo-fallback { background: linear-gradient(135deg, rgba(37, 99, 235, 0.14), rgba(192, 38, 211, 0.14)); color: var(--primary-blue); display: inline-flex; align-items: center; justify-content: center; font-size: 1rem; }
+        .nav-brand-text { display: flex; flex-direction: column; line-height: 1.15; }
+        .nav-brand-text strong, .nav-brand-text small, .nav-link, .theme-toggle-btn, .nav-hamburger-btn, .nav-close-btn { font-family: inherit; }
+        .nav-brand-text strong { font-size: 1.05rem; font-weight: 900; color: var(--text-main); white-space: nowrap; transition: font-size 0.25s ease; }
+        .site-header.scrolled .nav-brand-text strong { font-size: 0.95rem; }
+        .nav-brand-text strong span { color: var(--primary-blue); }
+        .nav-brand-text small { font-size: 0.64rem; font-weight: 600; color: var(--text-muted); white-space: nowrap; }
+        .site-header.scrolled .nav-brand-text small { display: none; }
+        .nav-menu { list-style: none; display: flex; align-items: center; gap: 0.25rem; margin: 0; padding: 0; }
+        .nav-mobile-head { display: none; }
+        .nav-link { display: inline-flex; align-items: center; padding: 0.45rem 0.8rem; border-radius: 999px; text-decoration: none; font-size: 0.84rem; font-weight: 600; color: var(--text-muted); white-space: nowrap; transition: color 0.2s ease, background 0.2s ease, padding 0.25s ease; }
+        .site-header.scrolled .nav-link { padding: 0.34rem 0.72rem; font-size: 0.8rem; }
+        .nav-link:hover { color: var(--text-main); background: rgba(37, 99, 235, 0.08); }
+        .nav-link.active { color: #ffffff; background: linear-gradient(135deg, #2563eb, #1d4ed8); box-shadow: 0 6px 16px rgba(37, 99, 235, 0.25); }
+        .nav-actions { display: flex; align-items: center; gap: 0.5rem; flex-shrink: 0; }
+        .theme-toggle-btn { display: inline-flex; align-items: center; gap: 6px; padding: 0.44rem 0.82rem; border-radius: 999px; border: 1px solid var(--border-color); background: var(--card-bg); color: var(--text-main); font-size: 0.79rem; font-weight: 700; cursor: pointer; white-space: nowrap; transition: border-color 0.2s ease, color 0.2s ease, padding 0.25s ease; }
+        .site-header.scrolled .theme-toggle-btn { padding: 0.34rem 0.7rem; font-size: 0.75rem; }
+        .theme-toggle-btn:hover { border-color: var(--primary-blue); color: var(--primary-blue); }
+        .nav-hamburger-btn { display: none; width: 36px; height: 36px; border-radius: 10px; border: 1px solid var(--border-color); background: var(--card-bg); color: var(--text-main); font-size: 0.98rem; align-items: center; justify-content: center; cursor: pointer; }
+        .site-header.scrolled .nav-hamburger-btn { width: 32px; height: 32px; font-size: 0.9rem; }
+        .nav-backdrop { display: none; }
+
+        @media (max-width: 920px) {
+            .nav-hamburger-btn { display: inline-flex; }
+            .nav-menu {
+                position: fixed; top: 0; right: 0; width: 265px; max-width: 80vw; height: 100vh;
+                background: #ffffff; border-left: 1px solid var(--border-color);
+                flex-direction: column; align-items: stretch; justify-content: flex-start; gap: 0.3rem; padding: 1rem;
+                z-index: 2000; box-shadow: -10px 0 28px rgba(15, 23, 42, 0.16);
+                transform: translateX(105%); visibility: hidden; pointer-events: none;
+                transition: transform 0.28s ease, visibility 0.28s ease;
+            }
+            body.dark-mode .nav-menu, [data-theme="dark"] .nav-menu { background: #0f172a; }
+            .nav-menu.open { transform: translateX(0); visibility: visible; pointer-events: auto; }
+            .nav-menu > li { width: 100%; }
+            .nav-mobile-head { display: flex; align-items: center; justify-content: space-between; padding-bottom: 0.7rem; margin-bottom: 0.35rem; border-bottom: 1px solid var(--border-color); font-size: 0.92rem; font-weight: 800; color: var(--text-main); }
+            .nav-close-btn { width: 32px; height: 32px; border-radius: 8px; border: 1px solid var(--border-color); background: transparent; color: var(--text-main); display: inline-flex; align-items: center; justify-content: center; cursor: pointer; }
+            .nav-link { width: 100%; border-radius: 10px; padding: 0.65rem 0.85rem; font-size: 0.88rem; }
+            .nav-backdrop.show { display: block; position: fixed; inset: 0; background: rgba(15, 23, 42, 0.42); z-index: 1500; }
+        }
+
+        @media (max-width: 480px) {
+            .theme-toggle-btn span { display: none; }
+            .theme-toggle-btn { width: 36px; height: 36px; padding: 0; justify-content: center; }
+            .site-header.scrolled .theme-toggle-btn { width: 32px; height: 32px; }
+        }
+
+        /* ================= PAGE SHELL ================= */
+        .page-main { max-width: 1240px; margin: 0 auto; padding: 2.5rem 4%; min-height: 55vh; }
+        .page-placeholder { background: var(--card-bg); border: 1px solid var(--border-color); border-radius: 20px; padding: 2.5rem 2rem; text-align: center; box-shadow: 0 12px 30px rgba(15, 23, 42, 0.05); }
+        .page-placeholder h1 { font-size: 1.9rem; font-weight: 800; margin-bottom: 0.4rem; }
+        .page-placeholder p { font-size: 0.9rem; color: var(--text-muted); }
+
+        /* ================= FULL-WIDTH FOOTER ================= */
+        .site-footer { width: 100%; margin-top: 1.5rem; background: var(--card-bg); border-top: 1px solid var(--border-color); position: relative; }
+        .site-footer::before { content: ""; position: absolute; top: 0; left: 0; right: 0; height: 3px; background: linear-gradient(90deg, var(--primary-blue), var(--accent-pink)); }
+        .footer-container { max-width: 1240px; margin: 0 auto; padding: 3rem 4% 1.4rem; }
+        .footer-grid { display: grid; grid-template-columns: 1.35fr 0.85fr 0.95fr 1.15fr; gap: 2rem; padding-bottom: 2.2rem; border-bottom: 1px solid var(--border-color); }
+        .footer-logo { display: inline-flex; align-items: center; gap: 10px; text-decoration: none; margin-bottom: 0.75rem; }
+        .footer-logo-img { width: 38px; height: 38px; border-radius: 10px; object-fit: cover; border: 1px solid var(--border-color); background: var(--bg-gradient); flex-shrink: 0; }
+        .footer-logo-fallback { width: 38px; height: 38px; border-radius: 10px; background: rgba(37, 99, 235, 0.12); color: var(--primary-blue); align-items: center; justify-content: center; font-size: 1rem; flex-shrink: 0; }
+        .footer-logo-text { font-size: 1.25rem; font-weight: 900; letter-spacing: 0.4px; color: var(--text-main); }
+        .footer-logo-text span { color: var(--primary-blue); }
+        .footer-desc { font-size: 0.84rem; color: var(--text-muted); line-height: 1.62; margin-bottom: 1rem; }
+        .footer-badges { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+        .footer-badges span { font-size: 0.72rem; font-weight: 700; padding: 0.25rem 0.72rem; border-radius: 999px; background: rgba(37, 99, 235, 0.1); color: var(--primary-blue); }
+        .footer-badges span:nth-child(2) { background: rgba(192, 38, 211, 0.11); color: var(--accent-pink); }
+        .footer-col h4 { font-size: 0.94rem; font-weight: 800; color: var(--text-main); margin-bottom: 0.9rem; }
+        .footer-links, .footer-contact-list { list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 0.58rem; }
+        .footer-links a { font-size: 0.83rem; font-weight: 600; color: var(--text-muted); text-decoration: none; transition: color 0.2s ease, transform 0.2s ease; display: inline-block; }
+        .footer-links a:hover { color: var(--primary-blue); transform: translateX(3px); }
+        .footer-contact-list li { display: flex; align-items: flex-start; gap: 9px; font-size: 0.82rem; color: var(--text-muted); line-height: 1.5; }
+        .footer-contact-list i { color: var(--primary-blue); font-size: 0.85rem; margin-top: 3px; width: 14px; text-align: center; flex-shrink: 0; }
+        .footer-bottom { padding-top: 1.25rem; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 0.8rem; font-size: 0.8rem; color: var(--text-muted); }
+        .footer-credit strong { color: var(--text-main); font-weight: 700; }
+        .footer-bottom-links { display: flex; align-items: center; gap: 0.6rem; }
+        .footer-bottom-links a { color: var(--text-muted); text-decoration: none; font-weight: 600; transition: color 0.2s ease; }
+        .footer-bottom-links a:hover { color: var(--primary-blue); }
+
+        @media (max-width: 992px) { .footer-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.6rem; } }
+        @media (max-width: 580px) {
+            .footer-container { padding: 2rem 5% 1.2rem; }
+            .footer-grid { grid-template-columns: 1fr; gap: 1.4rem; }
+            .footer-bottom { flex-direction: column; align-items: flex-start; }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navbar Start -->
+    <header class="site-header" id="siteHeader">
+        <nav class="navbar">
+            <a href="index.html" class="nav-brand">
+                <img src="images/logo.png" alt="ROOTS CLASSES Logo" class="nav-logo-img" onerror="this.style.display='none'; this.nextElementSibling.style.display='inline-flex';">
+                <span class="nav-logo-fallback" style="display: none;"><i class="fa-solid fa-seedling"></i></span>
+                <span class="nav-brand-text">
+                    <strong>ROOTS <span>CLASSES</span></strong>
+                    <small>Mashrakh (Saran), Bihar</small>
+                </span>
+            </a>
+
+            <ul class="nav-menu" id="navMenu">
+                <li class="nav-mobile-head">
+                    <span>Menu</span>
+                    <button type="button" class="nav-close-btn" id="navCloseBtn" aria-label="Close Menu"><i class="fa-solid fa-xmark"></i></button>
+                </li>
+                <li><a href="index.html" class="nav-link">Home</a></li>
+                <li><a href="about.html" class="nav-link">About</a></li>
+                <li><a href="courses.html" class="nav-link">Courses</a></li>
+                <li><a href="computer-course.html" class="nav-link active">Computer Course</a></li>
+                <li><a href="gallery.html" class="nav-link">Gallery</a></li>
+                <li><a href="contact.html" class="nav-link">Contact</a></li>
+            </ul>
+
+            <div class="nav-actions">
+                <button type="button" class="theme-toggle-btn" id="themeToggleBtn" aria-label="Toggle Theme">
+                    <i class="fa-solid fa-moon" id="themeIcon"></i>
+                    <span id="themeLabel">Dark</span>
+                </button>
+                <button type="button" class="nav-hamburger-btn" id="navHamburgerBtn" aria-label="Open Menu">
+                    <i class="fa-solid fa-bars"></i>
+                </button>
+            </div>
+        </nav>
+        <div class="nav-backdrop" id="navBackdrop"></div>
+    </header>
+    <!-- Navbar End -->
+
+    <!-- Main Content Shell (Sections will be added later) -->
+    <main class="page-main">
+        <div class="page-placeholder">
+            <h1>Computer Course</h1>
+            <p>Navbar and footer ready. Computer course sections will be added next.</p>
+        </div>
+    </main>
+
+    <!-- Footer Start -->
+    <footer id="footer" class="site-footer">
+        <div class="footer-container">
+            <div class="footer-grid">
+                <div class="footer-brand">
+                    <a href="index.html" class="footer-logo">
+                        <img src="images/logo.png" alt="ROOTS CLASSES Logo" class="footer-logo-img" onerror="this.style.display='none'; this.nextElementSibling.style.display='inline-flex';">
+                        <span class="footer-logo-fallback" style="display: none;"><i class="fa-solid fa-seedling"></i></span>
+                        <span class="footer-logo-text">ROOTS <span>CLASSES</span></span>
+                    </a>
+                    <p class="footer-desc">Focused academic coaching for Classes 8 to 12 (CBSE &amp; BSEB) along with practical Computer Training in a disciplined learning environment.</p>
+                    <div class="footer-badges">
+                        <span>CBSE &amp; BSEB</span>
+                        <span>Computer Lab</span>
+                    </div>
+                </div>
+
+                <div class="footer-col">
+                    <h4>Quick Links</h4>
+                    <ul class="footer-links">
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="about.html">About Us</a></li>
+                        <li><a href="courses.html">Courses</a></li>
+                        <li><a href="computer-course.html">Computer Course</a></li>
+                        <li><a href="gallery.html">Gallery</a></li>
+                        <li><a href="contact.html">Contact Us</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-col">
+                    <h4>Programs</h4>
+                    <ul class="footer-links">
+                        <li><a href="courses.html">Class 8 – 10 Foundation</a></li>
+                        <li><a href="courses.html">Class 11 – 12 Senior Wing</a></li>
+                        <li><a href="computer-course.html">Computer Courses</a></li>
+                        <li><a href="about.html">Why ROOTS CLASSES</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-col">
+                    <h4>Institute Details</h4>
+                    <ul class="footer-contact-list">
+                        <li><i class="fa-solid fa-location-dot"></i><span>Mashrakh (Saran), Bihar, India</span></li>
+                        <li><i class="fa-solid fa-phone"></i><span>+91 98765 43210</span></li>
+                        <li><i class="fa-solid fa-envelope"></i><span>info@rootsclasses.in</span></li>
+                        <li><i class="fa-regular fa-clock"></i><span>Mon – Sat: 7:00 AM – 6:00 PM</span></li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="footer-bottom">
+                <p>&copy; <span id="footerYear">2026</span> ROOTS CLASSES. All rights reserved.</p>
+                <p class="footer-credit">Designed &amp; Developed by <strong>Anup</strong></p>
+                <div class="footer-bottom-links">
+                    <a href="about.html">About</a>
+                    <span>•</span>
+                    <a href="courses.html">Courses</a>
+                    <span>•</span>
+                    <a href="contact.html">Contact</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+    <!-- Footer End -->
+
+    <script>
+        (function initPageShell() {
+            const siteHeader = document.getElementById("siteHeader") || document.querySelector(".site-header");
+            const navMenu = document.getElementById("navMenu");
+            const navHamburgerBtn = document.getElementById("navHamburgerBtn");
+            const navCloseBtn = document.getElementById("navCloseBtn");
+            const navBackdrop = document.getElementById("navBackdrop");
+            const themeToggleBtn = document.getElementById("themeToggleBtn");
+            const themeIcon = document.getElementById("themeIcon");
+            const themeLabel = document.getElementById("themeLabel");
+            const footerYearEl = document.getElementById("footerYear");
+
+            function openNavDrawer() {
+                if (navMenu) navMenu.classList.add("open");
+                if (navBackdrop) navBackdrop.classList.add("show");
+                document.body.style.overflow = "hidden";
+            }
+
+            function closeNavDrawer() {
+                if (navMenu) navMenu.classList.remove("open");
+                if (navBackdrop) navBackdrop.classList.remove("show");
+                document.body.style.overflow = "";
+            }
+
+            closeNavDrawer();
+
+            if (navHamburgerBtn) navHamburgerBtn.addEventListener("click", openNavDrawer);
+            if (navCloseBtn) navCloseBtn.addEventListener("click", closeNavDrawer);
+            if (navBackdrop) navBackdrop.addEventListener("click", closeNavDrawer);
+            document.querySelectorAll(".nav-link").forEach((link) => link.addEventListener("click", closeNavDrawer));
+
+            function syncThemeLabel() {
+                const isDark = document.body.classList.contains("dark-mode") || document.documentElement.getAttribute("data-theme") === "dark";
+                if (themeIcon) themeIcon.className = isDark ? "fa-solid fa-sun" : "fa-solid fa-moon";
+                if (themeLabel) themeLabel.textContent = isDark ? "Light" : "Dark";
+            }
+
+            if (themeToggleBtn) {
+                themeToggleBtn.addEventListener("click", () => {
+                    document.body.classList.toggle("dark-mode");
+                    const nowDark = document.body.classList.contains("dark-mode");
+                    document.documentElement.setAttribute("data-theme", nowDark ? "dark" : "light");
+                    localStorage.setItem("rootsTheme", nowDark ? "dark" : "light");
+                    syncThemeLabel();
+                });
+            }
+
+            if (localStorage.getItem("rootsTheme") === "dark") {
+                document.body.classList.add("dark-mode");
+                document.documentElement.setAttribute("data-theme", "dark");
+            }
+            syncThemeLabel();
+
+            function handleNavbarScroll() {
+                if (!siteHeader) return;
+                siteHeader.classList.toggle("scrolled", window.scrollY > 35);
+            }
+
+            window.addEventListener("scroll", handleNavbarScroll, { passive: true });
+            handleNavbarScroll();
+
+            if (footerYearEl) footerYearEl.textContent = new Date().getFullYear();
+        })();
+    </script>
+</body>
+</html>
