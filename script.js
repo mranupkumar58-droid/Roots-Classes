@@ -415,7 +415,7 @@ if (joinNowForm) {
         saveJoinRequest(record);
 
         try {
-            if (GOOGLE_SHEET_WEB_APP_URL && !GOOGLE_SHEET_WEB_APP_URL.includes("YOUR_COPIED_WEB_APP_URL")) {
+            if (GOOGLE_SHEET_WEB_APP_URL && !GOOGLE_SHEET_WEB_APP_URL.includes("https://script.google.com/macros/s/AKfycbwpA4CgjPMl92xExSqPc_wChP7AEEDlG0ur5NeQd_d-LL97s_rk_o9AnAu7KIMkwtMCPA/exec")) {
                 await fetch(GOOGLE_SHEET_WEB_APP_URL, {
                     method: "POST",
                     mode: "no-cors",

@@ -109,37 +109,257 @@
         .page-placeholder p { font-size: 0.9rem; color: var(--text-muted); }
 
         /* ================= FULL-WIDTH FOOTER ================= */
-        .site-footer { width: 100%; margin-top: 1.5rem; background: var(--card-bg); border-top: 1px solid var(--border-color); position: relative; }
-        .site-footer::before { content: ""; position: absolute; top: 0; left: 0; right: 0; height: 3px; background: linear-gradient(90deg, var(--primary-blue), var(--accent-pink)); }
-        .footer-container { max-width: 1240px; margin: 0 auto; padding: 3rem 4% 1.4rem; }
-        .footer-grid { display: grid; grid-template-columns: 1.35fr 0.85fr 0.95fr 1.15fr; gap: 2rem; padding-bottom: 2.2rem; border-bottom: 1px solid var(--border-color); }
-        .footer-logo { display: inline-flex; align-items: center; gap: 10px; text-decoration: none; margin-bottom: 0.75rem; }
-        .footer-logo-img { width: 38px; height: 38px; border-radius: 10px; object-fit: cover; border: 1px solid var(--border-color); background: var(--bg-gradient); flex-shrink: 0; }
-        .footer-logo-fallback { width: 38px; height: 38px; border-radius: 10px; background: rgba(37, 99, 235, 0.12); color: var(--primary-blue); align-items: center; justify-content: center; font-size: 1rem; flex-shrink: 0; }
-        .footer-logo-text { font-size: 1.25rem; font-weight: 900; letter-spacing: 0.4px; color: var(--text-main); }
-        .footer-logo-text span { color: var(--primary-blue); }
-        .footer-desc { font-size: 0.84rem; color: var(--text-muted); line-height: 1.62; margin-bottom: 1rem; }
-        .footer-badges { display: flex; flex-wrap: wrap; gap: 0.5rem; }
-        .footer-badges span { font-size: 0.72rem; font-weight: 700; padding: 0.25rem 0.72rem; border-radius: 999px; background: rgba(37, 99, 235, 0.1); color: var(--primary-blue); }
-        .footer-badges span:nth-child(2) { background: rgba(192, 38, 211, 0.11); color: var(--accent-pink); }
-        .footer-col h4 { font-size: 0.94rem; font-weight: 800; color: var(--text-main); margin-bottom: 0.9rem; }
-        .footer-links, .footer-contact-list { list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 0.58rem; }
-        .footer-links a { font-size: 0.83rem; font-weight: 600; color: var(--text-muted); text-decoration: none; transition: color 0.2s ease, transform 0.2s ease; display: inline-block; }
-        .footer-links a:hover { color: var(--primary-blue); transform: translateX(3px); }
-        .footer-contact-list li { display: flex; align-items: flex-start; gap: 9px; font-size: 0.82rem; color: var(--text-muted); line-height: 1.5; }
-        .footer-contact-list i { color: var(--primary-blue); font-size: 0.85rem; margin-top: 3px; width: 14px; text-align: center; flex-shrink: 0; }
-        .footer-bottom { padding-top: 1.25rem; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 0.8rem; font-size: 0.8rem; color: var(--text-muted); }
-        .footer-credit strong { color: var(--text-main); font-weight: 700; }
-        .footer-bottom-links { display: flex; align-items: center; gap: 0.6rem; }
-        .footer-bottom-links a { color: var(--text-muted); text-decoration: none; font-weight: 600; transition: color 0.2s ease; }
-        .footer-bottom-links a:hover { color: var(--primary-blue); }
+.site-footer {
+    width: 100%;
+    margin-top: 1.5rem;
+    background: var(--card-bg);
+    border-top: 1px solid var(--border-color);
+    position: relative;
+}
 
-        @media (max-width: 992px) { .footer-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.6rem; } }
-        @media (max-width: 580px) {
-            .footer-container { padding: 2rem 5% 1.2rem; }
-            .footer-grid { grid-template-columns: 1fr; gap: 1.4rem; }
-            .footer-bottom { flex-direction: column; align-items: flex-start; }
-        }
+.site-footer::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 3px;
+    background: linear-gradient(90deg, var(--primary-blue), var(--accent-pink));
+}
+
+.footer-container {
+    max-width: 1240px;
+    margin: 0 auto;
+    padding: 3rem 4% 1.4rem;
+}
+
+.footer-grid {
+    display: grid;
+    grid-template-columns: 1.35fr 0.85fr 0.95fr 1.15fr;
+    gap: 2rem;
+    padding-bottom: 2.2rem;
+    border-bottom: 1px solid var(--border-color);
+}
+
+.footer-logo {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    text-decoration: none;
+    margin-bottom: 0.75rem;
+}
+
+.footer-logo-img {
+    width: 38px;
+    height: 38px;
+    border-radius: 10px;
+    object-fit: cover;
+    border: 1px solid var(--border-color);
+    background: var(--bg-gradient);
+    flex-shrink: 0;
+}
+
+.footer-logo-fallback {
+    width: 38px;
+    height: 38px;
+    border-radius: 10px;
+    background: rgba(37, 99, 235, 0.12);
+    color: var(--primary-blue);
+    align-items: center;
+    justify-content: center;
+    font-size: 1rem;
+    flex-shrink: 0;
+}
+
+.footer-logo-text {
+    font-size: 1.25rem;
+    font-weight: 900;
+    letter-spacing: 0.4px;
+    color: var(--text-main);
+}
+
+.footer-logo-text span {
+    color: var(--primary-blue);
+}
+
+.footer-desc {
+    font-size: 0.84rem;
+    color: var(--text-muted);
+    line-height: 1.62;
+    margin-bottom: 1rem;
+}
+
+.footer-badges {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+}
+
+.footer-badges span {
+    font-size: 0.72rem;
+    font-weight: 700;
+    padding: 0.25rem 0.72rem;
+    border-radius: 999px;
+    background: rgba(37, 99, 235, 0.1);
+    color: var(--primary-blue);
+}
+
+.footer-badges span:nth-child(2) {
+    background: rgba(192, 38, 211, 0.11);
+    color: var(--accent-pink);
+}
+
+/* Footer Social Icons */
+.footer-social-links {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    margin-top: 0.9rem;
+}
+
+.footer-social-btn {
+    width: 36px;
+    height: 36px;
+    border-radius: 10px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    text-decoration: none;
+    font-size: 0.95rem;
+    color: var(--text-main);
+    background: var(--bg-gradient);
+    border: 1px solid var(--border-color);
+    transition: transform 0.22s ease, color 0.22s ease, border-color 0.22s ease, box-shadow 0.22s ease;
+}
+
+.footer-social-btn:hover {
+    transform: translateY(-3px);
+    color: #ffffff;
+    border-color: transparent;
+    box-shadow: 0 8px 18px rgba(15, 23, 42, 0.16);
+}
+
+.footer-social-btn.instagram:hover {
+    background: linear-gradient(135deg, #f58529, #dd2a7b, #8134af);
+}
+
+.footer-social-btn.facebook:hover {
+    background: #1877f2;
+}
+
+.footer-social-btn.youtube:hover {
+    background: #ff0000;
+}
+
+.footer-col h4 {
+    font-size: 0.94rem;
+    font-weight: 800;
+    color: var(--text-main);
+    margin-bottom: 0.9rem;
+}
+
+.footer-links,
+.footer-contact-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 0.58rem;
+}
+
+.footer-links a {
+    font-size: 0.83rem;
+    font-weight: 600;
+    color: var(--text-muted);
+    text-decoration: none;
+    transition: color 0.2s ease, transform 0.2s ease;
+    display: inline-block;
+}
+
+.footer-links a:hover {
+    color: var(--primary-blue);
+    transform: translateX(3px);
+}
+
+.footer-contact-list li {
+    display: flex;
+    align-items: flex-start;
+    gap: 9px;
+    font-size: 0.82rem;
+    color: var(--text-muted);
+    line-height: 1.5;
+}
+
+.footer-contact-list i {
+    color: var(--primary-blue);
+    font-size: 0.85rem;
+    margin-top: 3px;
+    width: 14px;
+    text-align: center;
+    flex-shrink: 0;
+}
+
+.footer-bottom {
+    padding-top: 1.25rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 0.8rem;
+    font-size: 0.8rem;
+    color: var(--text-muted);
+}
+
+.footer-credit {
+    color: var(--text-muted);
+    font-size: 0.8rem;
+}
+
+.footer-credit strong {
+    color: var(--text-main);
+    font-weight: 700;
+}
+
+.footer-bottom-links {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+}
+
+.footer-bottom-links a {
+    color: var(--text-muted);
+    text-decoration: none;
+    font-weight: 600;
+    transition: color 0.2s ease;
+}
+
+.footer-bottom-links a:hover {
+    color: var(--primary-blue);
+}
+
+@media (max-width: 992px) {
+    .footer-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 1.6rem;
+    }
+}
+
+@media (max-width: 580px) {
+    .footer-container {
+        padding: 2rem 5% 1.2rem;
+    }
+
+    .footer-grid {
+        grid-template-columns: 1fr;
+        gap: 1.4rem;
+    }
+
+    .footer-bottom {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+}
     </style>
 </head>
 <body>
@@ -191,70 +411,123 @@
     </main>
 
     <!-- Footer Start -->
-    <footer id="footer" class="site-footer">
-        <div class="footer-container">
-            <div class="footer-grid">
-                <div class="footer-brand">
-                    <a href="index.html" class="footer-logo">
-                        <img src="images/logo.png" alt="ROOTS CLASSES Logo" class="footer-logo-img" onerror="this.style.display='none'; this.nextElementSibling.style.display='inline-flex';">
-                        <span class="footer-logo-fallback" style="display: none;"><i class="fa-solid fa-seedling"></i></span>
-                        <span class="footer-logo-text">ROOTS <span>CLASSES</span></span>
+<footer id="footer" class="site-footer">
+    <div class="footer-container">
+        <div class="footer-grid">
+            <div class="footer-brand">
+                <a href="index.html" class="footer-logo">
+                    <img
+                        src="images/logo.png"
+                        alt="ROOTS CLASSES Logo"
+                        class="footer-logo-img"
+                        onerror="this.style.display='none'; this.nextElementSibling.style.display='inline-flex';"
+                    >
+                    <span class="footer-logo-fallback" style="display: none;">
+                        <i class="fa-solid fa-seedling"></i>
+                    </span>
+                    <span class="footer-logo-text">ROOTS <span>CLASSES</span></span>
+                </a>
+                <p class="footer-desc">
+                    Focused academic coaching for Classes 8 to 12 (CBSE &amp; BSEB) along with practical Computer Training in a disciplined learning environment.
+                </p>
+                <div class="footer-badges">
+                    <span>CBSE &amp; BSEB</span>
+                    <span>Computer Lab</span>
+                </div>
+
+                <div class="footer-social-links" aria-label="Social Media Links">
+                    <a
+                        href="https://instagram.com/"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        class="footer-social-btn instagram"
+                        aria-label="Instagram"
+                    >
+                        <i class="fa-brands fa-instagram"></i>
                     </a>
-                    <p class="footer-desc">Focused academic coaching for Classes 8 to 12 (CBSE &amp; BSEB) along with practical Computer Training in a disciplined learning environment.</p>
-                    <div class="footer-badges">
-                        <span>CBSE &amp; BSEB</span>
-                        <span>Computer Lab</span>
-                    </div>
-                </div>
-
-                <div class="footer-col">
-                    <h4>Quick Links</h4>
-                    <ul class="footer-links">
-                        <li><a href="index.html">Home</a></li>
-                        <li><a href="about.html">About Us</a></li>
-                        <li><a href="courses.html">Courses</a></li>
-                        <li><a href="computer-course.html">Computer Course</a></li>
-                        <li><a href="gallery.html">Gallery</a></li>
-                        <li><a href="contact.html">Contact Us</a></li>
-                    </ul>
-                </div>
-
-                <div class="footer-col">
-                    <h4>Programs</h4>
-                    <ul class="footer-links">
-                        <li><a href="courses.html">Class 8 – 10 Foundation</a></li>
-                        <li><a href="courses.html">Class 11 – 12 Senior Wing</a></li>
-                        <li><a href="computer-course.html">Computer Courses</a></li>
-                        <li><a href="about.html">Why ROOTS CLASSES</a></li>
-                    </ul>
-                </div>
-
-                <div class="footer-col">
-                    <h4>Institute Details</h4>
-                    <ul class="footer-contact-list">
-                        <li><i class="fa-solid fa-location-dot"></i><span>Mashrakh (Saran), Bihar, India</span></li>
-                        <li><i class="fa-solid fa-phone"></i><span>+91 98765 43210</span></li>
-                        <li><i class="fa-solid fa-envelope"></i><span>info@rootsclasses.in</span></li>
-                        <li><i class="fa-regular fa-clock"></i><span>Mon – Sat: 7:00 AM – 6:00 PM</span></li>
-                    </ul>
+                    <a
+                        href="https://facebook.com/"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        class="footer-social-btn facebook"
+                        aria-label="Facebook"
+                    >
+                        <i class="fa-brands fa-facebook-f"></i>
+                    </a>
+                    <a
+                        href="https://youtube.com/"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        class="footer-social-btn youtube"
+                        aria-label="YouTube"
+                    >
+                        <i class="fa-brands fa-youtube"></i>
+                    </a>
                 </div>
             </div>
 
-            <div class="footer-bottom">
-                <p>&copy; <span id="footerYear">2026</span> ROOTS CLASSES. All rights reserved.</p>
-                <p class="footer-credit">Designed &amp; Developed by <strong>Anup</strong></p>
-                <div class="footer-bottom-links">
-                    <a href="about.html">About</a>
-                    <span>•</span>
-                    <a href="courses.html">Courses</a>
-                    <span>•</span>
-                    <a href="contact.html">Contact</a>
-                </div>
+            <div class="footer-col">
+                <h4>Quick Links</h4>
+                <ul class="footer-links">
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="about.html">About Us</a></li>
+                    <li><a href="courses.html">Courses</a></li>
+                    <li><a href="computer-course.html">Computer Course</a></li>
+                    <li><a href="gallery.html">Gallery</a></li>
+                    <li><a href="contact.html">Contact Us</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-col">
+                <h4>Programs</h4>
+                <ul class="footer-links">
+                    <li><a href="courses.html">Class 8 – 10 Foundation</a></li>
+                    <li><a href="courses.html">Class 11 – 12 Senior Wing</a></li>
+                    <li><a href="computer-course.html">Computer Courses</a></li>
+                    <li><a href="about.html">Why ROOTS CLASSES</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-col">
+                <h4>Institute Details</h4>
+                <ul class="footer-contact-list">
+                    <li>
+                        <i class="fa-solid fa-location-dot"></i>
+                        <span>Mashrakh (Saran), Bihar, India</span>
+                    </li>
+                    <li>
+                        <i class="fa-solid fa-phone"></i>
+                        <span>+91 98765 43210</span>
+                    </li>
+                    <li>
+                        <i class="fa-solid fa-envelope"></i>
+                        <span>info@rootsclasses.in</span>
+                    </li>
+                    <li>
+                        <i class="fa-regular fa-clock"></i>
+                        <span>Mon – Sat: 7:00 AM – 6:00 PM</span>
+                    </li>
+                </ul>
             </div>
         </div>
-    </footer>
-    <!-- Footer End -->
 
+        <div class="footer-bottom">
+            <p>&copy; <span id="footerYear">2026</span> ROOTS CLASSES. All rights reserved.</p>
+            <p class="footer-credit">
+                Designed &amp; Developed by <strong>Anup</strong>
+            </p>
+            <div class="footer-bottom-links">
+                <a href="about.html">About</a>
+                <span>•</span>
+                <a href="courses.html">Courses</a>
+                <span>•</span>
+                <a href="contact.html">Contact</a>
+            </div>
+        </div>
+    </div>
+</footer>
+<!-- Footer End -->
+ 
     <script>
         (function initPageShell() {
             const siteHeader = document.getElementById("siteHeader") || document.querySelector(".site-header");

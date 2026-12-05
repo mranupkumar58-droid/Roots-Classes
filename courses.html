@@ -102,44 +102,376 @@
             .site-header.scrolled .theme-toggle-btn { width: 32px; height: 32px; }
         }
 
-        /* ================= PAGE SHELL ================= */
-        .page-main { max-width: 1240px; margin: 0 auto; padding: 2.5rem 4%; min-height: 55vh; }
-        .page-placeholder { background: var(--card-bg); border: 1px solid var(--border-color); border-radius: 20px; padding: 2.5rem 2rem; text-align: center; box-shadow: 0 12px 30px rgba(15, 23, 42, 0.05); }
-        .page-placeholder h1 { font-size: 1.9rem; font-weight: 800; margin-bottom: 0.4rem; }
-        .page-placeholder p { font-size: 0.9rem; color: var(--text-muted); }
+/* ==================== COURSES HERO =================== */
+@keyframes coursesHeroFadeUp { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: translateY(0); } }
+.courses-hero { position: relative; padding: 3.3rem 4% 2rem; text-align: center; overflow: hidden; background: radial-gradient(circle at 22% 18%, rgba(37, 99, 235, 0.14), transparent 44%), radial-gradient(circle at 78% 22%, rgba(192, 38, 211, 0.12), transparent 44%); }
+.courses-hero-box { max-width: 740px; margin: 0 auto; position: relative; z-index: 2; animation: coursesHeroFadeUp 0.65s cubic-bezier(0.22, 1, 0.36, 1) both; }
+.courses-hero-tag { display: inline-flex; align-items: center; gap: 7px; padding: 0.32rem 0.9rem; border-radius: 999px; background: rgba(37, 99, 235, 0.1); border: 1px solid rgba(37, 99, 235, 0.22); color: var(--primary-blue); font-size: 0.74rem; font-weight: 700; margin-bottom: 0.8rem; }
+.courses-hero h1 { font-size: 2.65rem; font-weight: 800; letter-spacing: -0.025em; line-height: 1.14; color: var(--text-main); margin-bottom: 0.8rem; }
+.courses-hero h1 span { background: linear-gradient(135deg, var(--primary-blue), var(--accent-pink)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+.courses-hero-divider { width: 64px; height: 3.5px; border-radius: 999px; margin: 0 auto 0.9rem; background: linear-gradient(90deg, var(--primary-blue), var(--accent-pink)); }
+.courses-sub-primary { font-size: 1.02rem; font-weight: 600; color: var(--text-main); line-height: 1.55; margin-bottom: 0.35rem; }
+.courses-sub-secondary { font-size: 0.88rem; color: var(--text-muted); line-height: 1.55; }
+@media (max-width: 640px) { .courses-hero h1 { font-size: 2rem; } }
 
-        /* ================= FULL-WIDTH FOOTER ================= */
-        .site-footer { width: 100%; margin-top: 1.5rem; background: var(--card-bg); border-top: 1px solid var(--border-color); position: relative; }
-        .site-footer::before { content: ""; position: absolute; top: 0; left: 0; right: 0; height: 3px; background: linear-gradient(90deg, var(--primary-blue), var(--accent-pink)); }
-        .footer-container { max-width: 1240px; margin: 0 auto; padding: 3rem 4% 1.4rem; }
-        .footer-grid { display: grid; grid-template-columns: 1.35fr 0.85fr 0.95fr 1.15fr; gap: 2rem; padding-bottom: 2.2rem; border-bottom: 1px solid var(--border-color); }
-        .footer-logo { display: inline-flex; align-items: center; gap: 10px; text-decoration: none; margin-bottom: 0.75rem; }
-        .footer-logo-img { width: 38px; height: 38px; border-radius: 10px; object-fit: cover; border: 1px solid var(--border-color); background: var(--bg-gradient); flex-shrink: 0; }
-        .footer-logo-fallback { width: 38px; height: 38px; border-radius: 10px; background: rgba(37, 99, 235, 0.12); color: var(--primary-blue); align-items: center; justify-content: center; font-size: 1rem; flex-shrink: 0; }
-        .footer-logo-text { font-size: 1.25rem; font-weight: 900; letter-spacing: 0.4px; color: var(--text-main); }
-        .footer-logo-text span { color: var(--primary-blue); }
-        .footer-desc { font-size: 0.84rem; color: var(--text-muted); line-height: 1.62; margin-bottom: 1rem; }
-        .footer-badges { display: flex; flex-wrap: wrap; gap: 0.5rem; }
-        .footer-badges span { font-size: 0.72rem; font-weight: 700; padding: 0.25rem 0.72rem; border-radius: 999px; background: rgba(37, 99, 235, 0.1); color: var(--primary-blue); }
-        .footer-badges span:nth-child(2) { background: rgba(192, 38, 211, 0.11); color: var(--accent-pink); }
-        .footer-col h4 { font-size: 0.94rem; font-weight: 800; color: var(--text-main); margin-bottom: 0.9rem; }
-        .footer-links, .footer-contact-list { list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 0.58rem; }
-        .footer-links a { font-size: 0.83rem; font-weight: 600; color: var(--text-muted); text-decoration: none; transition: color 0.2s ease, transform 0.2s ease; display: inline-block; }
-        .footer-links a:hover { color: var(--primary-blue); transform: translateX(3px); }
-        .footer-contact-list li { display: flex; align-items: flex-start; gap: 9px; font-size: 0.82rem; color: var(--text-muted); line-height: 1.5; }
-        .footer-contact-list i { color: var(--primary-blue); font-size: 0.85rem; margin-top: 3px; width: 14px; text-align: center; flex-shrink: 0; }
-        .footer-bottom { padding-top: 1.25rem; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 0.8rem; font-size: 0.8rem; color: var(--text-muted); }
-        .footer-credit strong { color: var(--text-main); font-weight: 700; }
-        .footer-bottom-links { display: flex; align-items: center; gap: 0.6rem; }
-        .footer-bottom-links a { color: var(--text-muted); text-decoration: none; font-weight: 600; transition: color 0.2s ease; }
-        .footer-bottom-links a:hover { color: var(--primary-blue); }
+/* ================= COURSES SECTION & JOIN NOW POPUP ================= */
+.class-programs-section { padding: 0.6rem 4% 3rem; }
+.courses-container { max-width: 1180px; margin: 0 auto; }
+.class-filter-bar { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 0.65rem; margin: 0 auto 1.6rem; width: 100%; }
+.class-tab-btn { font-family: inherit; flex-shrink: 0; padding: 0.5rem 1.25rem; border-radius: 999px; border: 1px solid var(--border-color); background: var(--card-bg); color: var(--text-muted); font-size: 0.82rem; font-weight: 700; cursor: pointer; transition: all 0.2s ease; }
+.class-tab-btn:hover { color: var(--text-main); border-color: rgba(37, 99, 235, 0.35); }
+.class-tab-btn.active { background: linear-gradient(135deg, #2563eb, #1d4ed8); color: #ffffff; border-color: transparent; box-shadow: 0 8px 18px rgba(37, 99, 235, 0.24); }
 
-        @media (max-width: 992px) { .footer-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.6rem; } }
-        @media (max-width: 580px) {
-            .footer-container { padding: 2rem 5% 1.2rem; }
-            .footer-grid { grid-template-columns: 1fr; gap: 1.4rem; }
-            .footer-bottom { flex-direction: column; align-items: flex-start; }
-        }
+.class-cards-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.15rem; align-items: start; }
+.class-box { background: var(--card-bg); border: 1px solid var(--border-color); border-radius: 20px; padding: 1.35rem; display: flex; flex-direction: column; box-shadow: 0 10px 26px rgba(15, 23, 42, 0.05); transition: transform 0.24s ease, border-color 0.24s ease, box-shadow 0.24s ease; }
+.class-box:hover { transform: translateY(-4px); border-color: rgba(37, 99, 235, 0.35); box-shadow: 0 16px 34px rgba(15, 23, 42, 0.1); }
+.class-box.hidden { display: none; }
+.class-box.popular { border-color: rgba(37, 99, 235, 0.3); }
+.class-box.computer-page-card { border-color: rgba(22, 163, 74, 0.35); }
+
+.class-box-head { display: flex; align-items: center; justify-content: space-between; gap: 0.5rem; margin-bottom: 0.65rem; }
+.class-level-chip { display: inline-flex; align-items: center; padding: 0.24rem 0.68rem; border-radius: 999px; background: rgba(37, 99, 235, 0.11); color: var(--primary-blue); font-size: 0.7rem; font-weight: 700; }
+.class-level-chip.highlight { background: rgba(192, 38, 211, 0.12); color: var(--accent-pink); }
+.class-level-chip.green { background: rgba(22, 163, 74, 0.14); color: #16a34a; }
+.class-session-pill { display: inline-flex; align-items: center; gap: 5px; font-size: 0.72rem; font-weight: 700; color: var(--text-muted); background: var(--bg-gradient); border: 1px solid var(--border-color); padding: 0.22rem 0.6rem; border-radius: 999px; }
+.class-title-row { display: flex; align-items: center; justify-content: space-between; gap: 0.5rem; margin-bottom: 0.2rem; }
+.class-box h3 { font-size: 1.3rem; font-weight: 800; color: var(--text-main); }
+.class-rating-badge { display: inline-flex; align-items: center; gap: 4px; padding: 0.22rem 0.58rem; border-radius: 999px; background: rgba(245, 158, 11, 0.14); color: #d97706; font-size: 0.75rem; font-weight: 800; flex-shrink: 0; }
+.class-subtitle { font-size: 0.8rem; font-weight: 700; color: var(--primary-blue); margin-bottom: 0.5rem; }
+.class-summary { font-size: 0.84rem; color: var(--text-muted); line-height: 1.5; margin-bottom: 0.75rem; }
+
+.class-stats-strip { display: flex; flex-wrap: wrap; gap: 0.45rem; margin-bottom: 0.7rem; }
+.class-stats-strip span { display: inline-flex; align-items: center; gap: 5px; font-size: 0.73rem; font-weight: 700; color: var(--text-main); background: var(--bg-gradient); border: 1px solid var(--border-color); padding: 0.28rem 0.62rem; border-radius: 8px; }
+.class-stats-strip i { color: var(--primary-blue); }
+
+.class-syllabus-toggle { font-family: inherit; width: 100%; display: flex; align-items: center; justify-content: space-between; padding: 0.5rem 0.72rem; border-radius: 10px; border: 1px dashed var(--border-color); background: transparent; color: var(--text-main); font-size: 0.78rem; font-weight: 700; cursor: pointer; margin-bottom: 0.5rem; }
+.class-syllabus-toggle i { transition: transform 0.22s ease; }
+.class-syllabus-toggle[aria-expanded="true"] i { transform: rotate(180deg); }
+.class-syllabus-panel { display: none; padding: 0.62rem 0.72rem; border-radius: 10px; background: var(--bg-gradient); border: 1px solid var(--border-color); font-size: 0.78rem; color: var(--text-muted); line-height: 1.46; margin-bottom: 0.7rem; }
+.class-syllabus-panel.open { display: block; }
+.class-syllabus-panel p + p { margin-top: 0.3rem; }
+
+.class-action-btn { font-family: inherit; width: 100%; display: inline-flex; align-items: center; justify-content: center; gap: 7px; padding: 0.64rem 1rem; border-radius: 12px; border: none; background: linear-gradient(135deg, #2563eb, #1d4ed8); color: #ffffff; font-size: 0.82rem; font-weight: 700; text-decoration: none; cursor: pointer; transition: transform 0.2s ease, box-shadow 0.2s ease; }
+.class-action-btn:hover { transform: translateY(-2px); box-shadow: 0 10px 20px rgba(37, 99, 235, 0.25); }
+.class-action-btn.computer-btn { background: linear-gradient(135deg, #16a34a, #15803d); }
+.class-action-btn.computer-btn:hover { box-shadow: 0 10px 20px rgba(22, 163, 74, 0.25); }
+
+.board-empty-box { grid-column: 1 / -1; text-align: center; padding: 2.2rem 1.2rem; border-radius: 20px; border: 1px dashed var(--border-color); background: var(--card-bg); color: var(--text-muted); }
+.board-empty-box i { font-size: 1.6rem; color: var(--primary-blue); margin-bottom: 0.5rem; display: inline-block; }
+.board-empty-box h3 { font-size: 1.1rem; font-weight: 800; color: var(--text-main); margin-bottom: 0.25rem; }
+.board-empty-box p { font-size: 0.84rem; max-width: 460px; margin: 0 auto; line-height: 1.5; }
+
+.join-modal-overlay { position: fixed; inset: 0; z-index: 5000; display: none; align-items: center; justify-content: center; padding: 1rem; background: rgba(15, 23, 42, 0.65); backdrop-filter: blur(5px); }
+.join-modal-overlay.show { display: flex; }
+.join-modal-card { position: relative; width: 100%; max-width: 450px; max-height: 92vh; overflow-y: auto; background: var(--card-bg); border: 1px solid var(--border-color); border-radius: 22px; padding: 1.4rem; box-shadow: 0 24px 55px rgba(15, 23, 42, 0.35); }
+.join-modal-close { position: absolute; top: 14px; right: 14px; width: 32px; height: 32px; border-radius: 9px; border: 1px solid var(--border-color); background: var(--bg-gradient); color: var(--text-main); font-size: 1.1rem; line-height: 1; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; }
+.join-brand-kicker { font-size: 0.72rem; font-weight: 800; letter-spacing: 0.06em; color: var(--primary-blue); text-transform: uppercase; margin-bottom: 0.2rem; }
+.join-modal-card h3 { font-size: 1.45rem; font-weight: 800; color: var(--text-main); margin-bottom: 0.15rem; }
+.join-batch-line { font-size: 0.84rem; font-weight: 600; color: var(--text-muted); margin-bottom: 0.75rem; }
+
+.join-card-detail-box { background: var(--bg-gradient); border: 1px solid var(--border-color); border-radius: 14px; padding: 0.72rem 0.85rem; margin-bottom: 0.9rem; display: flex; flex-direction: column; gap: 0.32rem; }
+.join-detail-top { display: flex; align-items: center; justify-content: space-between; gap: 0.5rem; }
+.join-detail-top strong { font-size: 0.86rem; font-weight: 800; color: var(--text-main); }
+.join-detail-top span { font-size: 0.72rem; font-weight: 700; color: var(--primary-blue); flex-shrink: 0; }
+.join-detail-summary { font-size: 0.77rem; color: var(--text-muted); line-height: 1.4; }
+.join-detail-tags { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-top: 0.15rem; }
+.join-detail-tags span { display: inline-flex; align-items: center; gap: 4px; font-size: 0.71rem; font-weight: 700; color: var(--text-main); background: var(--card-bg); border: 1px solid var(--border-color); padding: 0.2rem 0.52rem; border-radius: 7px; }
+.join-detail-tags i { color: #d97706; }
+
+.join-modal-form { display: flex; flex-direction: column; gap: 0.72rem; }
+.join-row-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.7rem; }
+.join-field { display: flex; flex-direction: column; gap: 0.28rem; }
+.join-field label { font-size: 0.78rem; font-weight: 700; color: var(--text-main); }
+.join-field input, .join-field textarea { font-family: inherit; width: 100%; padding: 0.58rem 0.75rem; border-radius: 10px; border: 1px solid var(--border-color); background: var(--bg-gradient); color: var(--text-main); font-size: 0.83rem; outline: none; resize: vertical; }
+.join-field input:focus, .join-field textarea:focus { border-color: var(--primary-blue); }
+
+.join-status-text { font-size: 0.78rem; font-weight: 700; color: #16a34a; min-height: 0.9rem; }
+.join-status-text.error { color: #dc2626; }
+.join-btn-row { display: flex; align-items: center; justify-content: flex-end; gap: 0.65rem; margin-top: 0.2rem; }
+.join-cancel-btn { font-family: inherit; padding: 0.6rem 1.05rem; border-radius: 10px; border: 1px solid var(--border-color); background: transparent; color: var(--text-main); font-size: 0.82rem; font-weight: 700; cursor: pointer; }
+.join-save-btn { font-family: inherit; padding: 0.62rem 1.15rem; border-radius: 10px; border: none; background: linear-gradient(135deg, #2563eb, #1d4ed8); color: #ffffff; font-size: 0.82rem; font-weight: 700; display: inline-flex; align-items: center; gap: 6px; cursor: pointer; }
+
+@media (max-width: 980px) { .class-cards-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 640px) { .class-cards-grid { grid-template-columns: 1fr; } .class-box { padding: 1.15rem; border-radius: 16px; } .join-row-2 { grid-template-columns: 1fr; } .join-modal-card { padding: 1.15rem; border-radius: 18px; } }
+
+/* Why Choose ROOTS CLASSES (Light & Dark Mode) */
+.rc-why-wrap { max-width: 1180px; margin: 36px auto 56px; padding: 0 18px; color: #0f172a; scroll-margin-top: 80px; }
+.rc-why-head { text-align: center; max-width: 680px; margin: 0 auto 26px; }
+.rc-why-tag { display: inline-block; padding: 5px 12px; border-radius: 999px; background: rgba(37, 99, 235, 0.12); color: #1d4ed8; font-size: 0.74rem; font-weight: 800; letter-spacing: 0.05em; text-transform: uppercase; margin-bottom: 10px; }
+.rc-why-title { margin: 0 0 8px; font-size: clamp(1.5rem, 3vw, 2.15rem); font-weight: 800; letter-spacing: -0.02em; color: inherit; }
+.rc-why-grad { background: linear-gradient(90deg, #2563eb 0%, #7c3aed 100%); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.rc-why-sub { margin: 0; font-size: 0.92rem; line-height: 1.55; color: #475569; }
+.rc-why-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 18px; }
+.rc-why-card { background: #ffffff; border: 1px solid #e2e8f0; border-radius: 18px; padding: 20px; box-shadow: 0 8px 22px rgba(15, 23, 42, 0.05); transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease; }
+.rc-why-card:hover { transform: translateY(-4px); border-color: #93c5fd; box-shadow: 0 14px 28px rgba(15, 23, 42, 0.09); }
+.rc-why-num { display: inline-block; font-size: 0.78rem; font-weight: 800; color: #2563eb; background: rgba(37, 99, 235, 0.1); padding: 4px 9px; border-radius: 8px; margin-bottom: 12px; }
+.rc-why-name { margin: 0 0 6px; font-size: 1.05rem; font-weight: 800; color: #0f172a; }
+.rc-why-desc { margin: 0; font-size: 0.86rem; line-height: 1.55; color: #475569; }
+
+/* Dark Mode Overrides */
+body.dark-mode .rc-why-wrap, [data-theme="dark"] .rc-why-wrap, .dark .rc-why-wrap { color: #f8fafc; }
+body.dark-mode .rc-why-tag, [data-theme="dark"] .rc-why-tag, .dark .rc-why-tag { background: rgba(59, 130, 246, 0.2); color: #93c5fd; }
+body.dark-mode .rc-why-grad, [data-theme="dark"] .rc-why-grad, .dark .rc-why-grad { background: linear-gradient(90deg, #60a5fa 0%, #c084fc 100%); -webkit-background-clip: text; background-clip: text; color: transparent; }
+body.dark-mode .rc-why-sub, [data-theme="dark"] .rc-why-sub, .dark .rc-why-sub { color: #94a3b8; }
+body.dark-mode .rc-why-card, [data-theme="dark"] .rc-why-card, .dark .rc-why-card { background: #111827; border-color: #334155; box-shadow: 0 10px 24px rgba(0, 0, 0, 0.28); }
+body.dark-mode .rc-why-card:hover, [data-theme="dark"] .rc-why-card:hover, .dark .rc-why-card:hover { border-color: #60a5fa; }
+body.dark-mode .rc-why-num, [data-theme="dark"] .rc-why-num, .dark .rc-why-num { color: #93c5fd; background: rgba(59, 130, 246, 0.18); }
+body.dark-mode .rc-why-name, [data-theme="dark"] .rc-why-name, .dark .rc-why-name { color: #f8fafc; }
+body.dark-mode .rc-why-desc, [data-theme="dark"] .rc-why-desc, .dark .rc-why-desc { color: #cbd5e1; }
+@media (max-width: 640px) { .rc-why-wrap { padding: 0 12px; margin: 28px auto 40px; } .rc-why-grid { grid-template-columns: 1fr; } .rc-why-card { padding: 18px; } }
+
+/* ================= FULL-WIDTH FOOTER ================= */
+.site-footer {
+    width: 100%;
+    margin-top: 1.5rem;
+    background: var(--card-bg);
+    border-top: 1px solid var(--border-color);
+    position: relative;
+}
+
+.site-footer::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 3px;
+    background: linear-gradient(90deg, var(--primary-blue), var(--accent-pink));
+}
+
+.footer-container {
+    max-width: 1240px;
+    margin: 0 auto;
+    padding: 3rem 4% 1.4rem;
+}
+
+.footer-grid {
+    display: grid;
+    grid-template-columns: 1.35fr 0.85fr 0.95fr 1.15fr;
+    gap: 2rem;
+    padding-bottom: 2.2rem;
+    border-bottom: 1px solid var(--border-color);
+}
+
+.footer-logo {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    text-decoration: none;
+    margin-bottom: 0.75rem;
+}
+
+.footer-logo-img {
+    width: 38px;
+    height: 38px;
+    border-radius: 10px;
+    object-fit: cover;
+    border: 1px solid var(--border-color);
+    background: var(--bg-gradient);
+    flex-shrink: 0;
+}
+
+.footer-logo-fallback {
+    width: 38px;
+    height: 38px;
+    border-radius: 10px;
+    background: rgba(37, 99, 235, 0.12);
+    color: var(--primary-blue);
+    align-items: center;
+    justify-content: center;
+    font-size: 1rem;
+    flex-shrink: 0;
+}
+
+.footer-logo-text {
+    font-size: 1.25rem;
+    font-weight: 900;
+    letter-spacing: 0.4px;
+    color: var(--text-main);
+}
+
+.footer-logo-text span {
+    color: var(--primary-blue);
+}
+
+.footer-desc {
+    font-size: 0.84rem;
+    color: var(--text-muted);
+    line-height: 1.62;
+    margin-bottom: 1rem;
+}
+
+.footer-badges {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+}
+
+.footer-badges span {
+    font-size: 0.72rem;
+    font-weight: 700;
+    padding: 0.25rem 0.72rem;
+    border-radius: 999px;
+    background: rgba(37, 99, 235, 0.1);
+    color: var(--primary-blue);
+}
+
+.footer-badges span:nth-child(2) {
+    background: rgba(192, 38, 211, 0.11);
+    color: var(--accent-pink);
+}
+
+/* Footer Social Icons */
+.footer-social-links {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    margin-top: 0.9rem;
+}
+
+.footer-social-btn {
+    width: 36px;
+    height: 36px;
+    border-radius: 10px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    text-decoration: none;
+    font-size: 0.95rem;
+    color: var(--text-main);
+    background: var(--bg-gradient);
+    border: 1px solid var(--border-color);
+    transition: transform 0.22s ease, color 0.22s ease, border-color 0.22s ease, box-shadow 0.22s ease;
+}
+
+.footer-social-btn:hover {
+    transform: translateY(-3px);
+    color: #ffffff;
+    border-color: transparent;
+    box-shadow: 0 8px 18px rgba(15, 23, 42, 0.16);
+}
+
+.footer-social-btn.instagram:hover {
+    background: linear-gradient(135deg, #f58529, #dd2a7b, #8134af);
+}
+
+.footer-social-btn.facebook:hover {
+    background: #1877f2;
+}
+
+.footer-social-btn.youtube:hover {
+    background: #ff0000;
+}
+
+.footer-col h4 {
+    font-size: 0.94rem;
+    font-weight: 800;
+    color: var(--text-main);
+    margin-bottom: 0.9rem;
+}
+
+.footer-links,
+.footer-contact-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 0.58rem;
+}
+
+.footer-links a {
+    font-size: 0.83rem;
+    font-weight: 600;
+    color: var(--text-muted);
+    text-decoration: none;
+    transition: color 0.2s ease, transform 0.2s ease;
+    display: inline-block;
+}
+
+.footer-links a:hover {
+    color: var(--primary-blue);
+    transform: translateX(3px);
+}
+
+.footer-contact-list li {
+    display: flex;
+    align-items: flex-start;
+    gap: 9px;
+    font-size: 0.82rem;
+    color: var(--text-muted);
+    line-height: 1.5;
+}
+
+.footer-contact-list i {
+    color: var(--primary-blue);
+    font-size: 0.85rem;
+    margin-top: 3px;
+    width: 14px;
+    text-align: center;
+    flex-shrink: 0;
+}
+
+.footer-bottom {
+    padding-top: 1.25rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 0.8rem;
+    font-size: 0.8rem;
+    color: var(--text-muted);
+}
+
+.footer-credit {
+    color: var(--text-muted);
+    font-size: 0.8rem;
+}
+
+.footer-credit strong {
+    color: var(--text-main);
+    font-weight: 700;
+}
+
+.footer-bottom-links {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+}
+
+.footer-bottom-links a {
+    color: var(--text-muted);
+    text-decoration: none;
+    font-weight: 600;
+    transition: color 0.2s ease;
+}
+
+.footer-bottom-links a:hover {
+    color: var(--primary-blue);
+}
+
+@media (max-width: 992px) {
+    .footer-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 1.6rem;
+    }
+}
+
+@media (max-width: 580px) {
+    .footer-container {
+        padding: 2rem 5% 1.2rem;
+    }
+
+    .footer-grid {
+        grid-template-columns: 1fr;
+        gap: 1.4rem;
+    }
+
+    .footer-bottom {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+}
     </style>
 </head>
 <body>
@@ -182,78 +514,432 @@
     </header>
     <!-- Navbar End -->
 
-    <!-- Main Content Shell (Sections will be added later) -->
-    <main class="page-main">
-        <div class="page-placeholder">
-            <h1>Courses</h1>
-            <p>Navbar and footer ready. Course sections will be added next.</p>
+   <!-- ================= COURSES HERO (SAME STYLE) ================= -->
+<section class="courses-hero">
+    <div class="courses-hero-box">
+        <span class="courses-hero-tag">
+            <i class="fa-solid fa-graduation-cap"></i> Academic &amp; Skill Programs
+        </span>
+        <h1>Our <span>Courses</span></h1>
+        <div class="courses-hero-divider"></div>
+        <p class="courses-sub-primary">
+            Classes 8–12 (CBSE &amp; BSEB) Coaching &amp; Practical Computer Training
+        </p>
+        <p class="courses-sub-secondary">
+            Structured concept building, regular tests, and hands-on learning at ROOTS CLASSES, Mashrakh.
+        </p>
+    </div>
+</section>
+
+<!-- ================= COURSES SECTION ================= -->
+<section class="class-programs-section" id="classPrograms">
+    <div class="courses-container">
+        <div class="class-filter-bar" role="tablist" aria-label="Filter Classes by Board">
+            <button type="button" class="class-tab-btn active" data-board="bseb">BSEB Board</button>
+            <button type="button" class="class-tab-btn" data-board="cbse">CBSE Board</button>
         </div>
-    </main>
+
+        <div class="class-cards-grid" id="classCardsGrid">
+            <!-- BSEB: Class 8 -->
+            <article class="class-box" data-board="bseb" data-batch="Class 8th (BSEB) - Session 2026–27" data-class="Class 8th (BSEB)">
+                <div class="class-box-head">
+                    <span class="class-level-chip">Middle School</span>
+                    <span class="class-session-pill"><i class="fa-regular fa-calendar"></i> 2026–27</span>
+                </div>
+                <div class="class-title-row">
+                    <h3>Class 8th</h3>
+                    <span class="class-rating-badge"><i class="fa-solid fa-star"></i> 4.8</span>
+                </div>
+                <p class="class-subtitle">BSEB • Foundation Base</p>
+                <p class="class-summary">Core concepts in Maths, Science, English &amp; SST with regular practice sheets.</p>
+                <div class="class-stats-strip">
+                    <span><i class="fa-solid fa-users"></i> 42 Students</span>
+                    <span><i class="fa-solid fa-pen-to-square"></i> Weekly Tests</span>
+                </div>
+                <button type="button" class="class-syllabus-toggle" aria-expanded="false">
+                    <span>Syllabus &amp; Features</span>
+                    <i class="fa-solid fa-chevron-down"></i>
+                </button>
+                <div class="class-syllabus-panel">
+                    <p><strong>Subjects:</strong> Maths, Science, English, SST</p>
+                    <p><strong>Session:</strong> 2026–27 • Doubt clearing &amp; neat notebook checks.</p>
+                </div>
+                <button type="button" class="class-action-btn open-course-inquiry">
+                    Inquiry Now <i class="fa-solid fa-arrow-right"></i>
+                </button>
+            </article>
+
+            <!-- BSEB: Class 9 -->
+            <article class="class-box" data-board="bseb" data-batch="Class 9th (BSEB) - Session 2026–27" data-class="Class 9th (BSEB)">
+                <div class="class-box-head">
+                    <span class="class-level-chip">Secondary Base</span>
+                    <span class="class-session-pill"><i class="fa-regular fa-calendar"></i> 2026–27</span>
+                </div>
+                <div class="class-title-row">
+                    <h3>Class 9th</h3>
+                    <span class="class-rating-badge"><i class="fa-solid fa-star"></i> 4.9</span>
+                </div>
+                <p class="class-subtitle">BSEB • Strong Concepts</p>
+                <p class="class-summary">Detailed chapter coverage in Maths &amp; Science for confident high-school growth.</p>
+                <div class="class-stats-strip">
+                    <span><i class="fa-solid fa-users"></i> 55 Students</span>
+                    <span><i class="fa-solid fa-chart-line"></i> Monthly Review</span>
+                </div>
+                <button type="button" class="class-syllabus-toggle" aria-expanded="false">
+                    <span>Syllabus &amp; Features</span>
+                    <i class="fa-solid fa-chevron-down"></i>
+                </button>
+                <div class="class-syllabus-panel">
+                    <p><strong>Subjects:</strong> Maths, Physics, Chemistry, Biology, English/SST</p>
+                    <p><strong>Session:</strong> 2026–27 • Numericals &amp; subjective answer practice.</p>
+                </div>
+                <button type="button" class="class-action-btn open-course-inquiry">
+                    Inquiry Now <i class="fa-solid fa-arrow-right"></i>
+                </button>
+            </article>
+
+            <!-- BSEB: Class 10 -->
+            <article class="class-box popular" data-board="bseb" data-batch="Class 10th Board (BSEB) - Session 2026–27" data-class="Class 10th (BSEB)">
+                <div class="class-box-head">
+                    <span class="class-level-chip highlight">Board Batch</span>
+                    <span class="class-session-pill"><i class="fa-regular fa-calendar"></i> 2026–27</span>
+                </div>
+                <div class="class-title-row">
+                    <h3>Class 10th</h3>
+                    <span class="class-rating-badge"><i class="fa-solid fa-star"></i> 4.9</span>
+                </div>
+                <p class="class-subtitle">BSEB • Matric Target</p>
+                <p class="class-summary">Full syllabus completion, model sets, objective drills, and regular board tests.</p>
+                <div class="class-stats-strip">
+                    <span><i class="fa-solid fa-users"></i> 78 Students</span>
+                    <span><i class="fa-solid fa-file-lines"></i> Mock Tests</span>
+                </div>
+                <button type="button" class="class-syllabus-toggle" aria-expanded="false">
+                    <span>Syllabus &amp; Features</span>
+                    <i class="fa-solid fa-chevron-down"></i>
+                </button>
+                <div class="class-syllabus-panel">
+                    <p><strong>Subjects:</strong> Maths, Science, SST, English &amp; Hindi</p>
+                    <p><strong>Session:</strong> 2026–27 • PYQs, test series &amp; exam strategy.</p>
+                </div>
+                <button type="button" class="class-action-btn open-course-inquiry">
+                    Inquiry Now <i class="fa-solid fa-arrow-right"></i>
+                </button>
+            </article>
+
+            <!-- BSEB: Class 11 -->
+            <article class="class-box" data-board="bseb" data-batch="Class 11th (BSEB) - Session 2026–27" data-class="Class 11th (BSEB)">
+                <div class="class-box-head">
+                    <span class="class-level-chip">Senior Wing</span>
+                    <span class="class-session-pill"><i class="fa-regular fa-calendar"></i> 2026–27</span>
+                </div>
+                <div class="class-title-row">
+                    <h3>Class 11th</h3>
+                    <span class="class-rating-badge"><i class="fa-solid fa-star"></i> 4.8</span>
+                </div>
+                <p class="class-subtitle">BSEB • Senior Foundation</p>
+                <p class="class-summary">Structured transition into higher secondary topics, numericals, and regular tests.</p>
+                <div class="class-stats-strip">
+                    <span><i class="fa-solid fa-users"></i> 48 Students</span>
+                    <span><i class="fa-solid fa-chalkboard"></i> Guided Practice</span>
+                </div>
+                <button type="button" class="class-syllabus-toggle" aria-expanded="false">
+                    <span>Syllabus &amp; Features</span>
+                    <i class="fa-solid fa-chevron-down"></i>
+                </button>
+                <div class="class-syllabus-panel">
+                    <p><strong>Subjects:</strong> Core Subjects &amp; Languages</p>
+                    <p><strong>Session:</strong> 2026–27 • Concept depth &amp; step-wise problem solving.</p>
+                </div>
+                <button type="button" class="class-action-btn open-course-inquiry">
+                    Inquiry Now <i class="fa-solid fa-arrow-right"></i>
+                </button>
+            </article>
+
+            <!-- BSEB: Class 12 -->
+            <article class="class-box popular" data-board="bseb" data-batch="Class 12th Board (BSEB) - Session 2026–27" data-class="Class 12th (BSEB)">
+                <div class="class-box-head">
+                    <span class="class-level-chip highlight">Senior Board</span>
+                    <span class="class-session-pill"><i class="fa-regular fa-calendar"></i> 2026–27</span>
+                </div>
+                <div class="class-title-row">
+                    <h3>Class 12th</h3>
+                    <span class="class-rating-badge"><i class="fa-solid fa-star"></i> 5.0</span>
+                </div>
+                <p class="class-subtitle">BSEB • Inter Board Focus</p>
+                <p class="class-summary">Intensive board preparation, revision cycles, test discussions, and practice papers.</p>
+                <div class="class-stats-strip">
+                    <span><i class="fa-solid fa-users"></i> 85 Students</span>
+                    <span><i class="fa-solid fa-rotate"></i> Full Revision</span>
+                </div>
+                <button type="button" class="class-syllabus-toggle" aria-expanded="false">
+                    <span>Syllabus &amp; Features</span>
+                    <i class="fa-solid fa-chevron-down"></i>
+                </button>
+                <div class="class-syllabus-panel">
+                    <p><strong>Subjects:</strong> Core Board Subjects &amp; Languages</p>
+                    <p><strong>Session:</strong> 2026–27 • High-weightage topics &amp; regular test series.</p>
+                </div>
+                <button type="button" class="class-action-btn open-course-inquiry">
+                    Inquiry Now <i class="fa-solid fa-arrow-right"></i>
+                </button>
+            </article>
+
+            <!-- Separate Computer Course Page Card -->
+            <article class="class-box computer-page-card" data-board="bseb">
+                <div class="class-box-head">
+                    <span class="class-level-chip green">Separate Page</span>
+                    <span class="class-session-pill"><i class="fa-regular fa-calendar"></i> 2026–27</span>
+                </div>
+                <div class="class-title-row">
+                    <h3>Computer Courses</h3>
+                    <span class="class-rating-badge"><i class="fa-solid fa-star"></i> 4.9</span>
+                </div>
+                <p class="class-subtitle">Practical Lab • Dedicated Page</p>
+                <p class="class-summary">View full computer syllabus, duration, and lab batches on our separate Computer Course page.</p>
+                <div class="class-stats-strip">
+                    <span><i class="fa-solid fa-users"></i> 60 Students</span>
+                    <span><i class="fa-solid fa-laptop-code"></i> Lab Sessions</span>
+                </div>
+                <button type="button" class="class-syllabus-toggle" aria-expanded="false">
+                    <span>Syllabus &amp; Features</span>
+                    <i class="fa-solid fa-chevron-down"></i>
+                </button>
+                <div class="class-syllabus-panel">
+                    <p><strong>Modules:</strong> Basics, Office Tools, Typing &amp; Practical Skills</p>
+                    <p><strong>Session:</strong> 2026–27 • Individual hands-on system practice.</p>
+                </div>
+                <a href="computer-course.html" class="class-action-btn computer-btn">
+                    Open Computer Course Page <i class="fa-solid fa-arrow-right"></i>
+                </a>
+            </article>
+
+            <!-- CBSE Cards Area: Baad mein yahan <article class="class-box" data-board="cbse">...</article> add karein -->
+        </div>
+
+        <div class="board-empty-box" id="boardEmptyState" style="display:none;">
+            <i class="fa-solid fa-folder-open"></i>
+            <h3>CBSE Batches Coming Soon</h3>
+            <p>CBSE class cards will be added here soon. Meanwhile, you can check BSEB batches or inquire with us.</p>
+        </div>
+    </div>
+</section>
+
+<!-- ================= JOIN NOW POPUP (BATCH -> CARD DETAIL -> FORM) ================= -->
+<div class="join-modal-overlay" id="joinBatchModal" aria-hidden="true">
+    <div class="join-modal-card" role="dialog" aria-modal="true" aria-labelledby="joinPopupTitle">
+        <button type="button" class="join-modal-close" id="closeJoinModal" aria-label="Close">&times;</button>
+        <div class="join-brand-kicker">ROOTS CLASSES</div>
+        <h3 id="joinPopupTitle">Join Now</h3>
+        <p class="join-batch-line" id="joinBatchLabel">Batch: Class 10th Board (BSEB) - Session 2026–27</p>
+
+        <!-- Batch ke baad jis class card par click hua uski card detail -->
+        <div class="join-card-detail-box" id="joinCardDetailBox">
+            <div class="join-detail-top">
+                <strong id="detailCardName">Class 10th • BSEB • Matric Target</strong>
+                <span id="detailCardSession">Session 2026–27</span>
+            </div>
+            <p class="join-detail-summary" id="detailCardSummary">Full syllabus completion, model sets, objective drills, and regular board tests.</p>
+            <div class="join-detail-tags">
+                <span id="detailCardStudents"><i class="fa-solid fa-users"></i> 78 Students</span>
+                <span id="detailCardRating"><i class="fa-solid fa-star"></i> 4.9</span>
+                <span id="detailCardSubjects">Maths, Science, SST, English &amp; Hindi</span>
+            </div>
+        </div>
+
+        <form id="courseJoinSheetForm" class="join-modal-form" novalidate>
+            <input type="hidden" id="joinBatchHidden" name="batch">
+
+            <div class="join-field">
+                <label for="joinName">Name</label>
+                <input type="text" id="joinName" name="name" placeholder="Enter your full name" required>
+            </div>
+
+            <div class="join-field">
+                <label for="joinFatherName">Father's Name</label>
+                <input type="text" id="joinFatherName" name="father_name" placeholder="Enter father's name" required>
+            </div>
+
+            <div class="join-row-2">
+                <div class="join-field">
+                    <label for="joinClass">Class</label>
+                    <input type="text" id="joinClass" name="class" readonly>
+                </div>
+                <div class="join-field">
+                    <label for="joinPhone">Phone Number</label>
+                    <input type="tel" id="joinPhone" name="phone" placeholder="Enter 10-digit phone number" required>
+                </div>
+            </div>
+
+            <div class="join-field">
+                <label for="joinAddress">Address</label>
+                <textarea id="joinAddress" name="address" rows="2" placeholder="Enter your complete address" required></textarea>
+            </div>
+
+            <p class="join-status-text" id="joinStatusMsg" role="status" aria-live="polite"></p>
+
+            <div class="join-btn-row">
+                <button type="button" class="join-cancel-btn" id="cancelJoinModal">Cancel</button>
+                <button type="submit" class="join-save-btn" id="submitJoinModal">
+                    <i class="fa-solid fa-floppy-disk"></i> Save &amp; Submit
+                </button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<!-- Why Choose ROOTS CLASSES Section -->
+<section class="rc-why-wrap" id="why-roots-section" aria-label="Why Choose ROOTS CLASSES">
+  <div class="rc-why-head">
+    <span class="rc-why-tag">ROOTS CLASSES • MASRAKH</span>
+    <h2 class="rc-why-title">Why Choose <span class="rc-why-grad">ROOTS CLASSES</span></h2>
+    <p class="rc-why-sub">Focused concept clarity, regular tests, and practical guidance for Class 8–12 (CBSE &amp; BSEB) and computer learners.</p>
+  </div>
+
+  <div class="rc-why-grid">
+    <article class="rc-why-card">
+      <div class="rc-why-num">01</div>
+      <h3 class="rc-why-name">Concept Clarity &amp; Basics</h3>
+      <p class="rc-why-desc">Topics are explained step by step from fundamentals so students build strong confidence without rote learning.</p>
+    </article>
+
+    <article class="rc-why-card">
+      <div class="rc-why-num">02</div>
+      <h3 class="rc-why-name">Regular Tests &amp; Practice</h3>
+      <p class="rc-why-desc">Consistent practice sheets, chapter tests, and doubt support help track progress before exams.</p>
+    </article>
+
+    <article class="rc-why-card">
+      <div class="rc-why-num">03</div>
+      <h3 class="rc-why-name">Hands-On Computer Lab</h3>
+      <p class="rc-why-desc">Practical system sessions in association with IACT so students learn real tools rather than theory alone.</p>
+    </article>
+
+    <article class="rc-why-card">
+      <div class="rc-why-num">04</div>
+      <h3 class="rc-why-name">Personal Attention &amp; Guidance</h3>
+      <p class="rc-why-desc">Manageable batches and approachable faculty ensure every student gets clear direction and support.</p>
+    </article>
+  </div>
+</section>
 
     <!-- Footer Start -->
-    <footer id="footer" class="site-footer">
-        <div class="footer-container">
-            <div class="footer-grid">
-                <div class="footer-brand">
-                    <a href="index.html" class="footer-logo">
-                        <img src="images/logo.png" alt="ROOTS CLASSES Logo" class="footer-logo-img" onerror="this.style.display='none'; this.nextElementSibling.style.display='inline-flex';">
-                        <span class="footer-logo-fallback" style="display: none;"><i class="fa-solid fa-seedling"></i></span>
-                        <span class="footer-logo-text">ROOTS <span>CLASSES</span></span>
+<footer id="footer" class="site-footer">
+    <div class="footer-container">
+        <div class="footer-grid">
+            <div class="footer-brand">
+                <a href="index.html" class="footer-logo">
+                    <img
+                        src="images/logo.png"
+                        alt="ROOTS CLASSES Logo"
+                        class="footer-logo-img"
+                        onerror="this.style.display='none'; this.nextElementSibling.style.display='inline-flex';"
+                    >
+                    <span class="footer-logo-fallback" style="display: none;">
+                        <i class="fa-solid fa-seedling"></i>
+                    </span>
+                    <span class="footer-logo-text">ROOTS <span>CLASSES</span></span>
+                </a>
+                <p class="footer-desc">
+                    Focused academic coaching for Classes 8 to 12 (CBSE &amp; BSEB) along with practical Computer Training in a disciplined learning environment.
+                </p>
+                <div class="footer-badges">
+                    <span>CBSE &amp; BSEB</span>
+                    <span>Computer Lab</span>
+                </div>
+
+                <div class="footer-social-links" aria-label="Social Media Links">
+                    <a
+                        href="https://instagram.com/"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        class="footer-social-btn instagram"
+                        aria-label="Instagram"
+                    >
+                        <i class="fa-brands fa-instagram"></i>
                     </a>
-                    <p class="footer-desc">Focused academic coaching for Classes 8 to 12 (CBSE &amp; BSEB) along with practical Computer Training in a disciplined learning environment.</p>
-                    <div class="footer-badges">
-                        <span>CBSE &amp; BSEB</span>
-                        <span>Computer Lab</span>
-                    </div>
-                </div>
-
-                <div class="footer-col">
-                    <h4>Quick Links</h4>
-                    <ul class="footer-links">
-                        <li><a href="index.html">Home</a></li>
-                        <li><a href="about.html">About Us</a></li>
-                        <li><a href="courses.html">Courses</a></li>
-                        <li><a href="computer-course.html">Computer Course</a></li>
-                        <li><a href="gallery.html">Gallery</a></li>
-                        <li><a href="contact.html">Contact Us</a></li>
-                    </ul>
-                </div>
-
-                <div class="footer-col">
-                    <h4>Programs</h4>
-                    <ul class="footer-links">
-                        <li><a href="courses.html">Class 8 – 10 Foundation</a></li>
-                        <li><a href="courses.html">Class 11 – 12 Senior Wing</a></li>
-                        <li><a href="computer-course.html">Computer Courses</a></li>
-                        <li><a href="about.html">Why ROOTS CLASSES</a></li>
-                    </ul>
-                </div>
-
-                <div class="footer-col">
-                    <h4>Institute Details</h4>
-                    <ul class="footer-contact-list">
-                        <li><i class="fa-solid fa-location-dot"></i><span>Mashrakh (Saran), Bihar, India</span></li>
-                        <li><i class="fa-solid fa-phone"></i><span>+91 98765 43210</span></li>
-                        <li><i class="fa-solid fa-envelope"></i><span>info@rootsclasses.in</span></li>
-                        <li><i class="fa-regular fa-clock"></i><span>Mon – Sat: 7:00 AM – 6:00 PM</span></li>
-                    </ul>
+                    <a
+                        href="https://facebook.com/"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        class="footer-social-btn facebook"
+                        aria-label="Facebook"
+                    >
+                        <i class="fa-brands fa-facebook-f"></i>
+                    </a>
+                    <a
+                        href="https://youtube.com/"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        class="footer-social-btn youtube"
+                        aria-label="YouTube"
+                    >
+                        <i class="fa-brands fa-youtube"></i>
+                    </a>
                 </div>
             </div>
 
-            <div class="footer-bottom">
-                <p>&copy; <span id="footerYear">2026</span> ROOTS CLASSES. All rights reserved.</p>
-                <p class="footer-credit">Designed &amp; Developed by <strong>Anup</strong></p>
-                <div class="footer-bottom-links">
-                    <a href="about.html">About</a>
-                    <span>•</span>
-                    <a href="courses.html">Courses</a>
-                    <span>•</span>
-                    <a href="contact.html">Contact</a>
-                </div>
+            <div class="footer-col">
+                <h4>Quick Links</h4>
+                <ul class="footer-links">
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="about.html">About Us</a></li>
+                    <li><a href="courses.html">Courses</a></li>
+                    <li><a href="computer-course.html">Computer Course</a></li>
+                    <li><a href="gallery.html">Gallery</a></li>
+                    <li><a href="contact.html">Contact Us</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-col">
+                <h4>Programs</h4>
+                <ul class="footer-links">
+                    <li><a href="courses.html">Class 8 – 10 Foundation</a></li>
+                    <li><a href="courses.html">Class 11 – 12 Senior Wing</a></li>
+                    <li><a href="computer-course.html">Computer Courses</a></li>
+                    <li><a href="about.html">Why ROOTS CLASSES</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-col">
+                <h4>Institute Details</h4>
+                <ul class="footer-contact-list">
+                    <li>
+                        <i class="fa-solid fa-location-dot"></i>
+                        <span>Mashrakh (Saran), Bihar, India</span>
+                    </li>
+                    <li>
+                        <i class="fa-solid fa-phone"></i>
+                        <span>+91 98765 43210</span>
+                    </li>
+                    <li>
+                        <i class="fa-solid fa-envelope"></i>
+                        <span>info@rootsclasses.in</span>
+                    </li>
+                    <li>
+                        <i class="fa-regular fa-clock"></i>
+                        <span>Mon – Sat: 7:00 AM – 6:00 PM</span>
+                    </li>
+                </ul>
             </div>
         </div>
-    </footer>
-    <!-- Footer End -->
+
+        <div class="footer-bottom">
+            <p>&copy; <span id="footerYear">2026</span> ROOTS CLASSES. All rights reserved.</p>
+            <p class="footer-credit">
+                Designed &amp; Developed by <strong>Anup</strong>
+            </p>
+            <div class="footer-bottom-links">
+                <a href="about.html">About</a>
+                <span>•</span>
+                <a href="courses.html">Courses</a>
+                <span>•</span>
+                <a href="contact.html">Contact</a>
+            </div>
+        </div>
+    </div>
+</footer>
+<!-- Footer End -->
 
     <script>
         (function initPageShell() {
@@ -318,6 +1004,196 @@
 
             if (footerYearEl) footerYearEl.textContent = new Date().getFullYear();
         })();
+// ================= CLASS CARDS, POPUP & GOOGLE SHEETS SUBMISSION =================
+document.addEventListener("DOMContentLoaded", function initCoursesComplete() {
+    const SHEET_URL = "https://script.google.com/macros/s/AKfycbyyfYGd6olO-6G_Qk__mh7wkVoFAKdqGVRwAuF_dl7px_mvCDKQLteT7e1FH3aC83cH5g/exec";
+
+    const tabs = document.querySelectorAll(".class-tab-btn");
+    const cards = document.querySelectorAll(".class-box");
+    const emptyState = document.getElementById("boardEmptyState");
+
+    function applyBoardFilter(selectedBoard) {
+        let visibleCount = 0;
+        tabs.forEach((t) => t.classList.toggle("active", t.getAttribute("data-board") === selectedBoard));
+        cards.forEach((card) => {
+            const boards = (card.getAttribute("data-board") || "").split(/\s+/);
+            const show = boards.includes(selectedBoard);
+            card.classList.toggle("hidden", !show);
+            if (show) visibleCount++;
+        });
+        if (emptyState) emptyState.style.display = visibleCount === 0 ? "block" : "none";
+    }
+
+    tabs.forEach((tab) => {
+        tab.addEventListener("click", () => applyBoardFilter(tab.getAttribute("data-board") || "bseb"));
+    });
+    applyBoardFilter("bseb");
+
+    document.querySelectorAll(".class-syllabus-toggle").forEach((btn) => {
+        btn.addEventListener("click", () => {
+            const expanded = btn.getAttribute("aria-expanded") === "true";
+            const panel = btn.closest(".class-box")?.querySelector(".class-syllabus-panel");
+            btn.setAttribute("aria-expanded", String(!expanded));
+            if (panel) panel.classList.toggle("open", !expanded);
+        });
+    });
+
+    const modal = document.getElementById("joinBatchModal");
+    const closeBtn = document.getElementById("closeJoinModal");
+    const cancelBtn = document.getElementById("cancelJoinModal");
+    const form = document.getElementById("courseJoinSheetForm");
+    const submitBtn = document.getElementById("submitJoinModal");
+    const statusMsg = document.getElementById("joinStatusMsg");
+
+    const batchLine = document.getElementById("joinBatchLabel");
+    const batchHidden = document.getElementById("joinBatchHidden");
+    const classInput = document.getElementById("joinClass");
+
+    const dName = document.getElementById("detailCardName");
+    const dSession = document.getElementById("detailCardSession");
+    const dSummary = document.getElementById("detailCardSummary");
+    const dStudents = document.getElementById("detailCardStudents");
+    const dRating = document.getElementById("detailCardRating");
+    const dSubjects = document.getElementById("detailCardSubjects");
+
+    function openJoinPopup(card) {
+        if (!modal || !card) return;
+
+        const title = card.querySelector("h3")?.textContent.trim() || "Class Batch";
+        const sub = card.querySelector(".class-subtitle")?.textContent.trim() || "";
+        const summary = card.querySelector(".class-summary")?.textContent.trim() || "";
+        const session = card.querySelector(".class-session-pill")?.textContent.trim() || "2026–27";
+        const students = card.querySelector(".class-stats-strip span")?.textContent.trim() || "";
+        const rating = card.querySelector(".class-rating-badge")?.textContent.trim() || "4.9";
+        const subjectsText = card.querySelector(".class-syllabus-panel p")?.textContent.replace(/^Subjects:\s*/i, "").trim() || "";
+
+        const batchValue = card.getAttribute("data-batch") || `${title} - Session ${session}`;
+        const classValue = card.getAttribute("data-class") || title;
+
+        if (batchLine) batchLine.textContent = `Batch: ${batchValue}`;
+        if (batchHidden) batchHidden.value = batchValue;
+        if (classInput) classInput.value = classValue;
+
+        if (dName) dName.textContent = `${title} • ${sub}`;
+        if (dSession) dSession.textContent = `Session ${session}`;
+        if (dSummary) dSummary.textContent = summary;
+        if (dStudents) dStudents.innerHTML = `<i class="fa-solid fa-users"></i> ${students}`;
+        if (dRating) dRating.innerHTML = `<i class="fa-solid fa-star"></i> ${rating}`;
+        if (dSubjects) dSubjects.textContent = subjectsText;
+
+        if (statusMsg) {
+            statusMsg.textContent = "";
+            statusMsg.classList.remove("error");
+        }
+
+        modal.classList.add("show");
+        modal.setAttribute("aria-hidden", "false");
+    }
+
+    function closeJoinPopup() {
+        if (!modal) return;
+        modal.classList.remove("show");
+        modal.setAttribute("aria-hidden", "true");
+    }
+
+    document.querySelectorAll(".open-course-inquiry").forEach((btn) => {
+        btn.addEventListener("click", () => openJoinPopup(btn.closest(".class-box")));
+    });
+
+    if (closeBtn) closeBtn.addEventListener("click", closeJoinPopup);
+    if (cancelBtn) cancelBtn.addEventListener("click", closeJoinPopup);
+    if (modal) {
+        modal.addEventListener("click", (e) => {
+            if (e.target === modal) closeJoinPopup();
+        });
+    }
+    document.addEventListener("keydown", (e) => {
+        if (e.key === "Escape" && modal && modal.classList.contains("show")) closeJoinPopup();
+    });
+
+    if (form) {
+        form.addEventListener("submit", async (e) => {
+            e.preventDefault();
+
+            const batch = batchHidden?.value.trim() || "";
+            const name = document.getElementById("joinName")?.value.trim() || "";
+            const fatherName = document.getElementById("joinFatherName")?.value.trim() || "";
+            const studentClass = classInput?.value.trim() || "";
+            const phone = document.getElementById("joinPhone")?.value.trim() || "";
+            const address = document.getElementById("joinAddress")?.value.trim() || "";
+
+            if (!name || !fatherName || !phone || !address) {
+                if (statusMsg) {
+                    statusMsg.textContent = "Please fill Name, Father's Name, Phone Number, and Address.";
+                    statusMsg.classList.add("error");
+                }
+                return;
+            }
+
+            if (submitBtn) submitBtn.disabled = true;
+            if (statusMsg) {
+                statusMsg.classList.remove("error");
+                statusMsg.textContent = "Saving...";
+            }
+
+            try {
+                const formData = new FormData();
+                formData.append("batch", batch);
+                formData.append("name", name);
+                formData.append("father_name", fatherName);
+                formData.append("fatherName", fatherName);
+                formData.append("class", studentClass);
+                formData.append("phone", phone);
+                formData.append("address", address);
+                formData.append("source", "courses.html");
+
+                await fetch(SHEET_URL, {
+                    method: "POST",
+                    mode: "no-cors",
+                    body: formData
+                });
+
+                if (statusMsg) statusMsg.textContent = "Send successfully!";
+                form.reset();
+                if (batchHidden) batchHidden.value = batch;
+                if (classInput) classInput.value = studentClass;
+
+                setTimeout(() => closeJoinPopup(), 1200);
+            } catch (err) {
+                if (statusMsg) {
+                    statusMsg.textContent = "Could not save right now. Please try again.";
+                    statusMsg.classList.add("error");
+                }
+            } finally {
+                if (submitBtn) submitBtn.disabled = false;
+            }
+        });
+    }
+});
+
+// Subtle Scroll Entrance For Why Choose Cards
+document.addEventListener("DOMContentLoaded", () => {
+  const cards = document.querySelectorAll(".rc-why-card");
+  if (!cards.length || !("IntersectionObserver" in window)) return;
+
+  cards.forEach((c, i) => {
+    c.style.opacity = "0";
+    c.style.transform = "translateY(14px)";
+    c.style.transitionDelay = `${i * 70}ms`;
+  });
+
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach((entry) => {
+      if (entry.isIntersecting) {
+        entry.target.style.opacity = "1";
+        entry.target.style.transform = "translateY(0)";
+        io.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.12 });
+
+  cards.forEach((c) => io.observe(c));
+});
     </script>
 </body>
 </html>

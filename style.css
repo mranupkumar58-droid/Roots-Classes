@@ -2104,7 +2104,7 @@ body.dark-mode .join-success-msg {
         justify-content: center;
     }
 }
-/* ================= FULL-WIDTH FOOTER SECTION ================= */
+/* ================= FULL-WIDTH FOOTER ================= */
 .site-footer {
     width: 100%;
     margin-top: 1.5rem;
@@ -2138,16 +2138,43 @@ body.dark-mode .join-success-msg {
 }
 
 .footer-logo {
-    display: inline-block;
-    font-size: 1.3rem;
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    text-decoration: none;
+    margin-bottom: 0.75rem;
+}
+
+.footer-logo-img {
+    width: 38px;
+    height: 38px;
+    border-radius: 10px;
+    object-fit: cover;
+    border: 1px solid var(--border-color);
+    background: var(--bg-gradient);
+    flex-shrink: 0;
+}
+
+.footer-logo-fallback {
+    width: 38px;
+    height: 38px;
+    border-radius: 10px;
+    background: rgba(37, 99, 235, 0.12);
+    color: var(--primary-blue);
+    align-items: center;
+    justify-content: center;
+    font-size: 1rem;
+    flex-shrink: 0;
+}
+
+.footer-logo-text {
+    font-size: 1.25rem;
     font-weight: 900;
     letter-spacing: 0.4px;
     color: var(--text-main);
-    text-decoration: none;
-    margin-bottom: 0.7rem;
 }
 
-.footer-logo span {
+.footer-logo-text span {
     color: var(--primary-blue);
 }
 
@@ -2176,6 +2203,48 @@ body.dark-mode .join-success-msg {
 .footer-badges span:nth-child(2) {
     background: rgba(192, 38, 211, 0.11);
     color: var(--accent-pink);
+}
+
+/* Footer Social Icons */
+.footer-social-links {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    margin-top: 0.9rem;
+}
+
+.footer-social-btn {
+    width: 36px;
+    height: 36px;
+    border-radius: 10px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    text-decoration: none;
+    font-size: 0.95rem;
+    color: var(--text-main);
+    background: var(--bg-gradient);
+    border: 1px solid var(--border-color);
+    transition: transform 0.22s ease, color 0.22s ease, border-color 0.22s ease, box-shadow 0.22s ease;
+}
+
+.footer-social-btn:hover {
+    transform: translateY(-3px);
+    color: #ffffff;
+    border-color: transparent;
+    box-shadow: 0 8px 18px rgba(15, 23, 42, 0.16);
+}
+
+.footer-social-btn.instagram:hover {
+    background: linear-gradient(135deg, #f58529, #dd2a7b, #8134af);
+}
+
+.footer-social-btn.facebook:hover {
+    background: #1877f2;
+}
+
+.footer-social-btn.youtube:hover {
+    background: #ff0000;
 }
 
 .footer-col h4 {
@@ -2238,6 +2307,16 @@ body.dark-mode .join-success-msg {
     color: var(--text-muted);
 }
 
+.footer-credit {
+    color: var(--text-muted);
+    font-size: 0.8rem;
+}
+
+.footer-credit strong {
+    color: var(--text-main);
+    font-weight: 700;
+}
+
 .footer-bottom-links {
     display: flex;
     align-items: center;
@@ -2255,7 +2334,6 @@ body.dark-mode .join-success-msg {
     color: var(--primary-blue);
 }
 
-/* Tablet */
 @media (max-width: 992px) {
     .footer-grid {
         grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -2263,7 +2341,6 @@ body.dark-mode .join-success-msg {
     }
 }
 
-/* Mobile */
 @media (max-width: 580px) {
     .footer-container {
         padding: 2rem 5% 1.2rem;
@@ -2278,54 +2355,4 @@ body.dark-mode .join-success-msg {
         flex-direction: column;
         align-items: flex-start;
     }
-}
-.footer-logo {
-    display: inline-flex;
-    align-items: center;
-    gap: 10px;
-    text-decoration: none;
-    margin-bottom: 0.75rem;
-}
-
-.footer-logo-img {
-    width: 38px;
-    height: 38px;
-    border-radius: 10px;
-    object-fit: cover;
-    border: 1px solid var(--border-color);
-    background: var(--bg-gradient);
-    flex-shrink: 0;
-}
-
-.footer-logo-fallback {
-    width: 38px;
-    height: 38px;
-    border-radius: 10px;
-    background: rgba(37, 99, 235, 0.12);
-    color: var(--primary-blue);
-    align-items: center;
-    justify-content: center;
-    font-size: 1rem;
-    flex-shrink: 0;
-}
-
-.footer-logo-text {
-    font-size: 1.25rem;
-    font-weight: 900;
-    letter-spacing: 0.4px;
-    color: var(--text-main);
-}
-
-.footer-logo-text span {
-    color: var(--primary-blue);
-}
-
-.footer-credit {
-    color: var(--text-muted);
-    font-size: 0.8rem;
-}
-
-.footer-credit strong {
-    color: var(--text-main);
-    font-weight: 700;
 }

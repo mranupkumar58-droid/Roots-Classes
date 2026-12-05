@@ -102,44 +102,627 @@
             .site-header.scrolled .theme-toggle-btn { width: 32px; height: 32px; }
         }
 
-        /* ================= PAGE SHELL ================= */
-        .page-main { max-width: 1240px; margin: 0 auto; padding: 2.5rem 4%; min-height: 55vh; }
-        .page-placeholder { background: var(--card-bg); border: 1px solid var(--border-color); border-radius: 20px; padding: 2.5rem 2rem; text-align: center; box-shadow: 0 12px 30px rgba(15, 23, 42, 0.05); }
-        .page-placeholder h1 { font-size: 1.9rem; font-weight: 800; margin-bottom: 0.4rem; }
-        .page-placeholder p { font-size: 0.9rem; color: var(--text-muted); }
+       /* ================= GALLERY HERO (MATCHING ABOUT HERO) ================= */
+@keyframes galleryHeroFadeUp {
+    from {
+        opacity: 0;
+        transform: translateY(16px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes galleryCardPop {
+    from {
+        opacity: 0;
+        transform: translateY(12px) scale(0.98);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+.gallery-hero {
+    position: relative;
+    padding: 3.3rem 4% 2rem;
+    text-align: center;
+    overflow: hidden;
+    background:
+        radial-gradient(circle at 22% 18%, rgba(37, 99, 235, 0.14), transparent 44%),
+        radial-gradient(circle at 78% 22%, rgba(192, 38, 211, 0.12), transparent 44%);
+}
+
+.gallery-hero-box {
+    max-width: 740px;
+    margin: 0 auto;
+    position: relative;
+    z-index: 2;
+    animation: galleryHeroFadeUp 0.65s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.gallery-hero-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    padding: 0.32rem 0.9rem;
+    border-radius: 999px;
+    background: rgba(37, 99, 235, 0.1);
+    border: 1px solid rgba(37, 99, 235, 0.22);
+    color: var(--primary-blue);
+    font-size: 0.74rem;
+    font-weight: 700;
+    margin-bottom: 0.8rem;
+}
+
+.gallery-hero h1 {
+    font-size: 2.65rem;
+    font-weight: 800;
+    letter-spacing: -0.025em;
+    line-height: 1.14;
+    color: var(--text-main);
+    margin-bottom: 0.8rem;
+}
+
+.gallery-hero h1 span {
+    background: linear-gradient(135deg, var(--primary-blue), var(--accent-pink));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.gallery-hero-divider {
+    width: 64px;
+    height: 3.5px;
+    border-radius: 999px;
+    margin: 0 auto 0.9rem;
+    background: linear-gradient(90deg, var(--primary-blue), var(--accent-pink));
+}
+
+.gallery-sub-primary {
+    font-size: 1.02rem;
+    font-weight: 600;
+    color: var(--text-main);
+    line-height: 1.55;
+    margin-bottom: 0.35rem;
+}
+
+.gallery-sub-secondary {
+    font-size: 0.88rem;
+    color: var(--text-muted);
+    line-height: 1.55;
+}
+
+/* ================= GALLERY GRID, HOVER LINE & LIGHTBOX ================= */
+@keyframes galleryCardFade {
+    from {
+        opacity: 0;
+        transform: translateY(10px) scale(0.97);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+.gallery-section {
+    padding: 0.4rem 4% 2.8rem;
+}
+
+.gallery-container {
+    max-width: 1140px;
+    margin: 0 auto;
+}
+
+.gallery-filters {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 0.55rem;
+    margin-bottom: 1.5rem;
+}
+
+.filter-btn {
+    font-family: inherit;
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    padding: 0.5rem 1.05rem;
+    border-radius: 999px;
+    border: 1px solid var(--border-color);
+    background: var(--card-bg);
+    color: var(--text-muted);
+    font-size: 0.82rem;
+    font-weight: 700;
+    cursor: pointer;
+    box-shadow: 0 6px 16px rgba(15, 23, 42, 0.04);
+    transition: transform 0.2s ease, color 0.2s ease, background 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.filter-btn:hover {
+    transform: translateY(-2px);
+    color: var(--text-main);
+    border-color: rgba(37, 99, 235, 0.35);
+}
+
+.filter-btn.active {
+    color: #ffffff;
+    background: linear-gradient(135deg, #2563eb, #1d4ed8);
+    border-color: transparent;
+    box-shadow: 0 8px 20px rgba(37, 99, 235, 0.26);
+}
+
+.gallery-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 0.95rem;
+}
+
+.gallery-card {
+    animation: galleryCardFade 0.36s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.gallery-card.hidden {
+    display: none;
+}
+
+.gallery-card-btn {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    padding: 0;
+    border-radius: 14px;
+    overflow: hidden;
+    border: 1px solid var(--border-color);
+    background: var(--card-bg);
+    cursor: pointer;
+    display: block;
+    box-shadow: 0 8px 20px rgba(15, 23, 42, 0.06);
+    transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+.gallery-card-btn:hover {
+    transform: translateY(-3px);
+    border-color: rgba(37, 99, 235, 0.45);
+    box-shadow: 0 14px 28px rgba(15, 23, 42, 0.14);
+}
+
+.gallery-card-btn img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.gallery-card-btn:hover img {
+    transform: scale(1.06);
+}
+
+/* Hover karne par image ke neeche aane wali halki line */
+.gallery-hover-line {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    padding: 0.45rem 0.7rem;
+    background: linear-gradient(to top, rgba(9, 13, 22, 0.84), rgba(9, 13, 22, 0.48));
+    backdrop-filter: blur(4px);
+    color: #f8fafc;
+    font-family: inherit;
+    font-size: 0.73rem;
+    font-weight: 700;
+    letter-spacing: 0.02em;
+    line-height: 1.25;
+    text-align: left;
+    border-top: 1px solid rgba(255, 255, 255, 0.16);
+    opacity: 0;
+    transform: translateY(100%);
+    transition: opacity 0.22s ease, transform 0.24s cubic-bezier(0.22, 1, 0.36, 1);
+    pointer-events: none;
+}
+
+.gallery-card-btn:hover .gallery-hover-line,
+.gallery-card-btn:focus-visible .gallery-hover-line {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.gallery-empty-msg {
+    text-align: center;
+    padding: 2rem 1rem;
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: var(--text-muted);
+}
+
+/* Lightbox */
+.lightbox-modal {
+    position: fixed;
+    inset: 0;
+    z-index: 3000;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 1.2rem;
+}
+
+.lightbox-modal.open {
+    display: flex;
+}
+
+.lightbox-backdrop {
+    position: fixed;
+    inset: 0;
+    background: rgba(9, 13, 22, 0.85);
+    backdrop-filter: blur(8px);
+}
+
+.lightbox-dialog {
+    position: relative;
+    z-index: 2;
+    max-width: 860px;
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.7rem;
+}
+
+.lightbox-stage {
+    width: 100%;
+    background: var(--card-bg);
+    border: 1px solid var(--border-color);
+    border-radius: 18px;
+    overflow: hidden;
+    box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
+}
+
+.lightbox-stage img {
+    width: 100%;
+    max-height: 75vh;
+    object-fit: contain;
+    background: #090d16;
+    display: block;
+}
+
+.lightbox-bar {
+    padding: 0.7rem 1.1rem;
+    border-top: 1px solid var(--border-color);
+}
+
+.lightbox-tag {
+    display: inline-block;
+    font-size: 0.76rem;
+    font-weight: 700;
+    color: var(--primary-blue);
+    background: rgba(37, 99, 235, 0.12);
+    padding: 0.25rem 0.75rem;
+    border-radius: 999px;
+}
+
+.lightbox-close {
+    position: fixed;
+    top: 16px;
+    right: 16px;
+    z-index: 4;
+    width: 40px;
+    height: 40px;
+    border-radius: 10px;
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    background: rgba(15, 23, 42, 0.78);
+    color: #ffffff;
+    font-size: 1rem;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+}
+
+.lightbox-close:hover {
+    background: #dc2626;
+}
+
+.lightbox-nav {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    background: rgba(15, 23, 42, 0.78);
+    color: #ffffff;
+    font-size: 0.9rem;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    flex-shrink: 0;
+}
+
+.lightbox-nav:hover {
+    background: var(--primary-blue);
+}
+
+@media (max-width: 960px) {
+    .gallery-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 640px) {
+    .gallery-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 0.7rem;
+    }
+
+    .lightbox-nav {
+        position: fixed;
+        bottom: 16px;
+        z-index: 4;
+    }
+
+    .lightbox-nav.prev {
+        left: 16px;
+    }
+
+    .lightbox-nav.next {
+        right: 16px;
+    }
+}
 
         /* ================= FULL-WIDTH FOOTER ================= */
-        .site-footer { width: 100%; margin-top: 1.5rem; background: var(--card-bg); border-top: 1px solid var(--border-color); position: relative; }
-        .site-footer::before { content: ""; position: absolute; top: 0; left: 0; right: 0; height: 3px; background: linear-gradient(90deg, var(--primary-blue), var(--accent-pink)); }
-        .footer-container { max-width: 1240px; margin: 0 auto; padding: 3rem 4% 1.4rem; }
-        .footer-grid { display: grid; grid-template-columns: 1.35fr 0.85fr 0.95fr 1.15fr; gap: 2rem; padding-bottom: 2.2rem; border-bottom: 1px solid var(--border-color); }
-        .footer-logo { display: inline-flex; align-items: center; gap: 10px; text-decoration: none; margin-bottom: 0.75rem; }
-        .footer-logo-img { width: 38px; height: 38px; border-radius: 10px; object-fit: cover; border: 1px solid var(--border-color); background: var(--bg-gradient); flex-shrink: 0; }
-        .footer-logo-fallback { width: 38px; height: 38px; border-radius: 10px; background: rgba(37, 99, 235, 0.12); color: var(--primary-blue); align-items: center; justify-content: center; font-size: 1rem; flex-shrink: 0; }
-        .footer-logo-text { font-size: 1.25rem; font-weight: 900; letter-spacing: 0.4px; color: var(--text-main); }
-        .footer-logo-text span { color: var(--primary-blue); }
-        .footer-desc { font-size: 0.84rem; color: var(--text-muted); line-height: 1.62; margin-bottom: 1rem; }
-        .footer-badges { display: flex; flex-wrap: wrap; gap: 0.5rem; }
-        .footer-badges span { font-size: 0.72rem; font-weight: 700; padding: 0.25rem 0.72rem; border-radius: 999px; background: rgba(37, 99, 235, 0.1); color: var(--primary-blue); }
-        .footer-badges span:nth-child(2) { background: rgba(192, 38, 211, 0.11); color: var(--accent-pink); }
-        .footer-col h4 { font-size: 0.94rem; font-weight: 800; color: var(--text-main); margin-bottom: 0.9rem; }
-        .footer-links, .footer-contact-list { list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 0.58rem; }
-        .footer-links a { font-size: 0.83rem; font-weight: 600; color: var(--text-muted); text-decoration: none; transition: color 0.2s ease, transform 0.2s ease; display: inline-block; }
-        .footer-links a:hover { color: var(--primary-blue); transform: translateX(3px); }
-        .footer-contact-list li { display: flex; align-items: flex-start; gap: 9px; font-size: 0.82rem; color: var(--text-muted); line-height: 1.5; }
-        .footer-contact-list i { color: var(--primary-blue); font-size: 0.85rem; margin-top: 3px; width: 14px; text-align: center; flex-shrink: 0; }
-        .footer-bottom { padding-top: 1.25rem; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 0.8rem; font-size: 0.8rem; color: var(--text-muted); }
-        .footer-credit strong { color: var(--text-main); font-weight: 700; }
-        .footer-bottom-links { display: flex; align-items: center; gap: 0.6rem; }
-        .footer-bottom-links a { color: var(--text-muted); text-decoration: none; font-weight: 600; transition: color 0.2s ease; }
-        .footer-bottom-links a:hover { color: var(--primary-blue); }
+.site-footer {
+    width: 100%;
+    margin-top: 1.5rem;
+    background: var(--card-bg);
+    border-top: 1px solid var(--border-color);
+    position: relative;
+}
 
-        @media (max-width: 992px) { .footer-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.6rem; } }
-        @media (max-width: 580px) {
-            .footer-container { padding: 2rem 5% 1.2rem; }
-            .footer-grid { grid-template-columns: 1fr; gap: 1.4rem; }
-            .footer-bottom { flex-direction: column; align-items: flex-start; }
-        }
+.site-footer::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 3px;
+    background: linear-gradient(90deg, var(--primary-blue), var(--accent-pink));
+}
+
+.footer-container {
+    max-width: 1240px;
+    margin: 0 auto;
+    padding: 3rem 4% 1.4rem;
+}
+
+.footer-grid {
+    display: grid;
+    grid-template-columns: 1.35fr 0.85fr 0.95fr 1.15fr;
+    gap: 2rem;
+    padding-bottom: 2.2rem;
+    border-bottom: 1px solid var(--border-color);
+}
+
+.footer-logo {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    text-decoration: none;
+    margin-bottom: 0.75rem;
+}
+
+.footer-logo-img {
+    width: 38px;
+    height: 38px;
+    border-radius: 10px;
+    object-fit: cover;
+    border: 1px solid var(--border-color);
+    background: var(--bg-gradient);
+    flex-shrink: 0;
+}
+
+.footer-logo-fallback {
+    width: 38px;
+    height: 38px;
+    border-radius: 10px;
+    background: rgba(37, 99, 235, 0.12);
+    color: var(--primary-blue);
+    align-items: center;
+    justify-content: center;
+    font-size: 1rem;
+    flex-shrink: 0;
+}
+
+.footer-logo-text {
+    font-size: 1.25rem;
+    font-weight: 900;
+    letter-spacing: 0.4px;
+    color: var(--text-main);
+}
+
+.footer-logo-text span {
+    color: var(--primary-blue);
+}
+
+.footer-desc {
+    font-size: 0.84rem;
+    color: var(--text-muted);
+    line-height: 1.62;
+    margin-bottom: 1rem;
+}
+
+.footer-badges {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+}
+
+.footer-badges span {
+    font-size: 0.72rem;
+    font-weight: 700;
+    padding: 0.25rem 0.72rem;
+    border-radius: 999px;
+    background: rgba(37, 99, 235, 0.1);
+    color: var(--primary-blue);
+}
+
+.footer-badges span:nth-child(2) {
+    background: rgba(192, 38, 211, 0.11);
+    color: var(--accent-pink);
+}
+
+/* Footer Social Icons */
+.footer-social-links {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    margin-top: 0.9rem;
+}
+
+.footer-social-btn {
+    width: 36px;
+    height: 36px;
+    border-radius: 10px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    text-decoration: none;
+    font-size: 0.95rem;
+    color: var(--text-main);
+    background: var(--bg-gradient);
+    border: 1px solid var(--border-color);
+    transition: transform 0.22s ease, color 0.22s ease, border-color 0.22s ease, box-shadow 0.22s ease;
+}
+
+.footer-social-btn:hover {
+    transform: translateY(-3px);
+    color: #ffffff;
+    border-color: transparent;
+    box-shadow: 0 8px 18px rgba(15, 23, 42, 0.16);
+}
+
+.footer-social-btn.instagram:hover {
+    background: linear-gradient(135deg, #f58529, #dd2a7b, #8134af);
+}
+
+.footer-social-btn.facebook:hover {
+    background: #1877f2;
+}
+
+.footer-social-btn.youtube:hover {
+    background: #ff0000;
+}
+
+.footer-col h4 {
+    font-size: 0.94rem;
+    font-weight: 800;
+    color: var(--text-main);
+    margin-bottom: 0.9rem;
+}
+
+.footer-links,
+.footer-contact-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 0.58rem;
+}
+
+.footer-links a {
+    font-size: 0.83rem;
+    font-weight: 600;
+    color: var(--text-muted);
+    text-decoration: none;
+    transition: color 0.2s ease, transform 0.2s ease;
+    display: inline-block;
+}
+
+.footer-links a:hover {
+    color: var(--primary-blue);
+    transform: translateX(3px);
+}
+
+.footer-contact-list li {
+    display: flex;
+    align-items: flex-start;
+    gap: 9px;
+    font-size: 0.82rem;
+    color: var(--text-muted);
+    line-height: 1.5;
+}
+
+.footer-contact-list i {
+    color: var(--primary-blue);
+    font-size: 0.85rem;
+    margin-top: 3px;
+    width: 14px;
+    text-align: center;
+    flex-shrink: 0;
+}
+
+.footer-bottom {
+    padding-top: 1.25rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 0.8rem;
+    font-size: 0.8rem;
+    color: var(--text-muted);
+}
+
+.footer-credit {
+    color: var(--text-muted);
+    font-size: 0.8rem;
+}
+
+.footer-credit strong {
+    color: var(--text-main);
+    font-weight: 700;
+}
+
+.footer-bottom-links {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+}
+
+.footer-bottom-links a {
+    color: var(--text-muted);
+    text-decoration: none;
+    font-weight: 600;
+    transition: color 0.2s ease;
+}
+
+.footer-bottom-links a:hover {
+    color: var(--primary-blue);
+}
+
+@media (max-width: 992px) {
+    .footer-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 1.6rem;
+    }
+}
+
+@media (max-width: 580px) {
+    .footer-container {
+        padding: 2rem 5% 1.2rem;
+    }
+
+    .footer-grid {
+        grid-template-columns: 1fr;
+        gap: 1.4rem;
+    }
+
+    .footer-bottom {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+}
     </style>
 </head>
 <body>
@@ -181,79 +764,269 @@
         <div class="nav-backdrop" id="navBackdrop"></div>
     </header>
     <!-- Navbar End -->
+<!-- ================= GALLERY HERO (ABOUT STYLE) ================= -->
+<section class="gallery-hero">
+    <div class="gallery-hero-box">
+        <span class="gallery-hero-tag">
+            <i class="fa-solid fa-images"></i> Campus Moments &amp; Highlights
+        </span>
+        <h1>ROOTS CLASSES <span>Gallery</span></h1>
+        <div class="gallery-hero-divider"></div>
+        <p class="gallery-sub-primary">
+            Classroom Sessions, Computer Lab Practice, Event Posters &amp; Batch Moments
+        </p>
+        <p class="gallery-sub-secondary">
+            Filter photos by category and click any image to view it in full size.
+        </p>
+    </div>
+</section>
 
-    <!-- Main Content Shell (Sections will be added later) -->
-    <main class="page-main">
-        <div class="page-placeholder">
-            <h1>Gallery</h1>
-            <p>Navbar and footer ready. Gallery sections will be added next.</p>
+<!-- ================= GALLERY FILTER & CATEGORY PHOTO BLOCKS ================= -->
+<section class="gallery-section">
+    <div class="gallery-container">
+        <!-- Filter Buttons -->
+        <div class="gallery-filters" role="tablist" aria-label="Gallery Categories">
+            <button type="button" class="filter-btn active" data-filter="all">
+                <i class="fa-solid fa-border-all"></i> All Photos
+            </button>
+            <button type="button" class="filter-btn" data-filter="computer">
+                <i class="fa-solid fa-laptop-code"></i> Computer Classes
+            </button>
+            <button type="button" class="filter-btn" data-filter="poster">
+                <i class="fa-solid fa-image"></i> Poster
+            </button>
+            <button type="button" class="filter-btn" data-filter="classes-8-12">
+                <i class="fa-solid fa-chalkboard-user"></i> 8-12th Classes
+            </button>
         </div>
-    </main>
+
+        <!-- Gallery Grid: Bas src="..." mein apni image ka path daalein -->
+        <div class="gallery-grid" id="galleryGrid">
+            <!-- ========== COMPUTER CLASSES ========== -->
+            <div class="gallery-card" data-category="computer">
+                <button type="button" class="gallery-card-btn">
+                    <img src="images/computer-1.jpg" alt="Computer Classes" onerror="this.src='https://placehold.co/640x420/0f172a/93c5fd?text=Computer+Classes'">
+                    <span class="gallery-hover-line"></span>
+                </button>
+            </div>
+            <div class="gallery-card" data-category="computer">
+                <button type="button" class="gallery-card-btn">
+                    <img src="images/computer-2.jpg" alt="Computer Classes" onerror="this.src='https://placehold.co/640x420/0f172a/93c5fd?text=Computer+Classes'">
+                    <span class="gallery-hover-line"></span>
+                </button>
+            </div>
+            <div class="gallery-card" data-category="computer">
+                <button type="button" class="gallery-card-btn">
+                    <img src="images/computer-3.jpg" alt="Computer Classes" onerror="this.src='https://placehold.co/640x420/0f172a/93c5fd?text=Computer+Classes'">
+                    <span class="gallery-hover-line"></span>
+                </button>
+            </div>
+            <div class="gallery-card" data-category="computer">
+                <button type="button" class="gallery-card-btn">
+                    <img src="images/computer-4.jpg" alt="Computer Classes" onerror="this.src='https://placehold.co/640x420/0f172a/93c5fd?text=Computer+Classes'">
+                    <span class="gallery-hover-line"></span>
+                </button>
+            </div>
+
+            <!-- ========== POSTER ========== -->
+            <div class="gallery-card" data-category="poster">
+                <button type="button" class="gallery-card-btn">
+                    <img src="images/poster-1.jpg" alt="Poster" onerror="this.src='https://placehold.co/640x420/1e1b4b/f5d0fe?text=Poster'">
+                    <span class="gallery-hover-line"></span>
+                </button>
+            </div>
+            <div class="gallery-card" data-category="poster">
+                <button type="button" class="gallery-card-btn">
+                    <img src="images/poster-2.jpg" alt="Poster" onerror="this.src='https://placehold.co/640x420/1e1b4b/f5d0fe?text=Poster'">
+                    <span class="gallery-hover-line"></span>
+                </button>
+            </div>
+            <div class="gallery-card" data-category="poster">
+                <button type="button" class="gallery-card-btn">
+                    <img src="images/poster-3.jpg" alt="Poster" onerror="this.src='https://placehold.co/640x420/1e1b4b/f5d0fe?text=Poster'">
+                    <span class="gallery-hover-line"></span>
+                </button>
+            </div>
+            <div class="gallery-card" data-category="poster">
+                <button type="button" class="gallery-card-btn">
+                    <img src="images/poster-4.jpg" alt="Poster" onerror="this.src='https://placehold.co/640x420/1e1b4b/f5d0fe?text=Poster'">
+                    <span class="gallery-hover-line"></span>
+                </button>
+            </div>
+
+            <!-- ========== 8-12TH CLASSES ========== -->
+            <div class="gallery-card" data-category="classes-8-12">
+                <button type="button" class="gallery-card-btn">
+                    <img src="images/class-8-12-1.jpg" alt="8-12th Classes" onerror="this.src='https://placehold.co/640x420/1e293b/ffffff?text=8-12th+Classes'">
+                    <span class="gallery-hover-line"></span>
+                </button>
+            </div>
+            <div class="gallery-card" data-category="classes-8-12">
+                <button type="button" class="gallery-card-btn">
+                    <img src="images/class-8-12-2.jpg" alt="8-12th Classes" onerror="this.src='https://placehold.co/640x420/1e293b/ffffff?text=8-12th+Classes'">
+                    <span class="gallery-hover-line"></span>
+                </button>
+            </div>
+            <div class="gallery-card" data-category="classes-8-12">
+                <button type="button" class="gallery-card-btn">
+                    <img src="images/class-8-12-3.jpg" alt="8-12th Classes" onerror="this.src='https://placehold.co/640x420/1e293b/ffffff?text=8-12th+Classes'">
+                    <span class="gallery-hover-line"></span>
+                </button>
+            </div>
+            <div class="gallery-card" data-category="classes-8-12">
+                <button type="button" class="gallery-card-btn">
+                    <img src="images/class-8-12-4.jpg" alt="8-12th Classes" onerror="this.src='https://placehold.co/640x420/1e293b/ffffff?text=8-12th+Classes'">
+                    <span class="gallery-hover-line"></span>
+                </button>
+            </div>
+        </div>
+
+        <p class="gallery-empty-msg" id="galleryEmptyMsg" style="display: none;">
+            No photos in this category yet.
+        </p>
+    </div>
+</section>
+
+<!-- ================= LIGHTBOX MODAL ================= -->
+<div class="lightbox-modal" id="lightboxModal" role="dialog" aria-modal="true" aria-label="Full Image Preview" aria-hidden="true">
+    <div class="lightbox-backdrop" id="lightboxBackdrop"></div>
+    <div class="lightbox-dialog">
+        <button type="button" class="lightbox-close" id="lightboxCloseBtn" aria-label="Close Preview">
+            <i class="fa-solid fa-xmark"></i>
+        </button>
+        <button type="button" class="lightbox-nav prev" id="lightboxPrevBtn" aria-label="Previous Image">
+            <i class="fa-solid fa-chevron-left"></i>
+        </button>
+        <div class="lightbox-stage">
+            <img src="" alt="" id="lightboxImg">
+            <div class="lightbox-bar">
+                <span class="lightbox-tag" id="lightboxCat"></span>
+            </div>
+        </div>
+        <button type="button" class="lightbox-nav next" id="lightboxNextBtn" aria-label="Next Image">
+            <i class="fa-solid fa-chevron-right"></i>
+        </button>
+    </div>
+</div>
+    
 
     <!-- Footer Start -->
-    <footer id="footer" class="site-footer">
-        <div class="footer-container">
-            <div class="footer-grid">
-                <div class="footer-brand">
-                    <a href="index.html" class="footer-logo">
-                        <img src="images/logo.png" alt="ROOTS CLASSES Logo" class="footer-logo-img" onerror="this.style.display='none'; this.nextElementSibling.style.display='inline-flex';">
-                        <span class="footer-logo-fallback" style="display: none;"><i class="fa-solid fa-seedling"></i></span>
-                        <span class="footer-logo-text">ROOTS <span>CLASSES</span></span>
+<footer id="footer" class="site-footer">
+    <div class="footer-container">
+        <div class="footer-grid">
+            <div class="footer-brand">
+                <a href="index.html" class="footer-logo">
+                    <img
+                        src="images/logo.png"
+                        alt="ROOTS CLASSES Logo"
+                        class="footer-logo-img"
+                        onerror="this.style.display='none'; this.nextElementSibling.style.display='inline-flex';"
+                    >
+                    <span class="footer-logo-fallback" style="display: none;">
+                        <i class="fa-solid fa-seedling"></i>
+                    </span>
+                    <span class="footer-logo-text">ROOTS <span>CLASSES</span></span>
+                </a>
+                <p class="footer-desc">
+                    Focused academic coaching for Classes 8 to 12 (CBSE &amp; BSEB) along with practical Computer Training in a disciplined learning environment.
+                </p>
+                <div class="footer-badges">
+                    <span>CBSE &amp; BSEB</span>
+                    <span>Computer Lab</span>
+                </div>
+
+                <div class="footer-social-links" aria-label="Social Media Links">
+                    <a
+                        href="https://instagram.com/"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        class="footer-social-btn instagram"
+                        aria-label="Instagram"
+                    >
+                        <i class="fa-brands fa-instagram"></i>
                     </a>
-                    <p class="footer-desc">Focused academic coaching for Classes 8 to 12 (CBSE &amp; BSEB) along with practical Computer Training in a disciplined learning environment.</p>
-                    <div class="footer-badges">
-                        <span>CBSE &amp; BSEB</span>
-                        <span>Computer Lab</span>
-                    </div>
-                </div>
-
-                <div class="footer-col">
-                    <h4>Quick Links</h4>
-                    <ul class="footer-links">
-                        <li><a href="index.html">Home</a></li>
-                        <li><a href="about.html">About Us</a></li>
-                        <li><a href="courses.html">Courses</a></li>
-                        <li><a href="computer-course.html">Computer Course</a></li>
-                        <li><a href="gallery.html">Gallery</a></li>
-                        <li><a href="contact.html">Contact Us</a></li>
-                    </ul>
-                </div>
-
-                <div class="footer-col">
-                    <h4>Programs</h4>
-                    <ul class="footer-links">
-                        <li><a href="courses.html">Class 8 – 10 Foundation</a></li>
-                        <li><a href="courses.html">Class 11 – 12 Senior Wing</a></li>
-                        <li><a href="computer-course.html">Computer Courses</a></li>
-                        <li><a href="about.html">Why ROOTS CLASSES</a></li>
-                    </ul>
-                </div>
-
-                <div class="footer-col">
-                    <h4>Institute Details</h4>
-                    <ul class="footer-contact-list">
-                        <li><i class="fa-solid fa-location-dot"></i><span>Mashrakh (Saran), Bihar, India</span></li>
-                        <li><i class="fa-solid fa-phone"></i><span>+91 98765 43210</span></li>
-                        <li><i class="fa-solid fa-envelope"></i><span>info@rootsclasses.in</span></li>
-                        <li><i class="fa-regular fa-clock"></i><span>Mon – Sat: 7:00 AM – 6:00 PM</span></li>
-                    </ul>
+                    <a
+                        href="https://facebook.com/"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        class="footer-social-btn facebook"
+                        aria-label="Facebook"
+                    >
+                        <i class="fa-brands fa-facebook-f"></i>
+                    </a>
+                    <a
+                        href="https://youtube.com/"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        class="footer-social-btn youtube"
+                        aria-label="YouTube"
+                    >
+                        <i class="fa-brands fa-youtube"></i>
+                    </a>
                 </div>
             </div>
 
-            <div class="footer-bottom">
-                <p>&copy; <span id="footerYear">2026</span> ROOTS CLASSES. All rights reserved.</p>
-                <p class="footer-credit">Designed &amp; Developed by <strong>Anup</strong></p>
-                <div class="footer-bottom-links">
-                    <a href="about.html">About</a>
-                    <span>•</span>
-                    <a href="courses.html">Courses</a>
-                    <span>•</span>
-                    <a href="contact.html">Contact</a>
-                </div>
+            <div class="footer-col">
+                <h4>Quick Links</h4>
+                <ul class="footer-links">
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="about.html">About Us</a></li>
+                    <li><a href="courses.html">Courses</a></li>
+                    <li><a href="computer-course.html">Computer Course</a></li>
+                    <li><a href="gallery.html">Gallery</a></li>
+                    <li><a href="contact.html">Contact Us</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-col">
+                <h4>Programs</h4>
+                <ul class="footer-links">
+                    <li><a href="courses.html">Class 8 – 10 Foundation</a></li>
+                    <li><a href="courses.html">Class 11 – 12 Senior Wing</a></li>
+                    <li><a href="computer-course.html">Computer Courses</a></li>
+                    <li><a href="about.html">Why ROOTS CLASSES</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-col">
+                <h4>Institute Details</h4>
+                <ul class="footer-contact-list">
+                    <li>
+                        <i class="fa-solid fa-location-dot"></i>
+                        <span>Mashrakh (Saran), Bihar, India</span>
+                    </li>
+                    <li>
+                        <i class="fa-solid fa-phone"></i>
+                        <span>+91 98765 43210</span>
+                    </li>
+                    <li>
+                        <i class="fa-solid fa-envelope"></i>
+                        <span>info@rootsclasses.in</span>
+                    </li>
+                    <li>
+                        <i class="fa-regular fa-clock"></i>
+                        <span>Mon – Sat: 7:00 AM – 6:00 PM</span>
+                    </li>
+                </ul>
             </div>
         </div>
-    </footer>
-    <!-- Footer End -->
+
+        <div class="footer-bottom">
+            <p>&copy; <span id="footerYear">2026</span> ROOTS CLASSES. All rights reserved.</p>
+            <p class="footer-credit">
+                Designed &amp; Developed by <strong>Anup</strong>
+            </p>
+            <div class="footer-bottom-links">
+                <a href="about.html">About</a>
+                <span>•</span>
+                <a href="courses.html">Courses</a>
+                <span>•</span>
+                <a href="contact.html">Contact</a>
+            </div>
+        </div>
+    </div>
+</footer>
+<!-- Footer End -->
 
     <script>
         (function initPageShell() {
@@ -318,6 +1091,130 @@
 
             if (footerYearEl) footerYearEl.textContent = new Date().getFullYear();
         })();
+
+// ================= AUTO LABEL, FILTER & LIGHTBOX =================
+(function initGallerySystem() {
+    const CATEGORY_LABELS = {
+        "computer": "Computer Classes",
+        "poster": "Poster",
+        "classes-8-12": "8-12th Classes"
+    };
+
+    const filterButtons = Array.from(document.querySelectorAll(".filter-btn"));
+    const cards = Array.from(document.querySelectorAll(".gallery-card"));
+    const emptyMsg = document.getElementById("galleryEmptyMsg");
+
+    const modal = document.getElementById("lightboxModal");
+    const backdrop = document.getElementById("lightboxBackdrop");
+    const closeBtn = document.getElementById("lightboxCloseBtn");
+    const prevBtn = document.getElementById("lightboxPrevBtn");
+    const nextBtn = document.getElementById("lightboxNextBtn");
+    const lbImg = document.getElementById("lightboxImg");
+    const lbCat = document.getElementById("lightboxCat");
+
+    let activeIndex = 0;
+
+    function getCategoryLabel(card) {
+        const key = (card.getAttribute("data-category") || "").trim();
+        return CATEGORY_LABELS[key] || "Gallery";
+    }
+
+    cards.forEach((card) => {
+        const label = getCategoryLabel(card);
+        const lineEl = card.querySelector(".gallery-hover-line");
+        const btnEl = card.querySelector(".gallery-card-btn");
+        if (lineEl) lineEl.textContent = label;
+        if (btnEl) btnEl.setAttribute("aria-label", label);
+    });
+
+    function getVisibleCards() {
+        return cards.filter((card) => !card.classList.contains("hidden"));
+    }
+
+    function applyFilter(category) {
+        let visibleCount = 0;
+
+        cards.forEach((card) => {
+            const cardCat = card.getAttribute("data-category");
+            const show = category === "all" || cardCat === category;
+
+            if (show) {
+                card.classList.remove("hidden");
+                card.style.animation = "none";
+                void card.offsetWidth;
+                card.style.animation = "";
+                visibleCount++;
+            } else {
+                card.classList.add("hidden");
+            }
+        });
+
+        if (emptyMsg) {
+            emptyMsg.style.display = visibleCount === 0 ? "block" : "none";
+        }
+    }
+
+    filterButtons.forEach((btn) => {
+        btn.addEventListener("click", () => {
+            filterButtons.forEach((b) => b.classList.remove("active"));
+            btn.classList.add("active");
+            applyFilter(btn.getAttribute("data-filter") || "all");
+        });
+    });
+
+    function renderLightboxAt(index) {
+        const visible = getVisibleCards();
+        if (!visible.length || !modal || !lbImg) return;
+
+        activeIndex = ((index % visible.length) + visible.length) % visible.length;
+        const targetCard = visible[activeIndex];
+        const imgEl = targetCard.querySelector("img");
+        const label = getCategoryLabel(targetCard);
+
+        lbImg.src = imgEl ? imgEl.currentSrc || imgEl.src : "";
+        lbImg.alt = label;
+        if (lbCat) lbCat.textContent = label;
+
+        const showNav = visible.length > 1;
+        if (prevBtn) prevBtn.style.display = showNav ? "inline-flex" : "none";
+        if (nextBtn) nextBtn.style.display = showNav ? "inline-flex" : "none";
+    }
+
+    function openLightbox(card) {
+        const visible = getVisibleCards();
+        const idx = visible.indexOf(card);
+        if (idx === -1 || !modal) return;
+
+        renderLightboxAt(idx);
+        modal.classList.add("open");
+        modal.setAttribute("aria-hidden", "false");
+        document.body.style.overflow = "hidden";
+    }
+
+    function closeLightbox() {
+        if (!modal) return;
+        modal.classList.remove("open");
+        modal.setAttribute("aria-hidden", "true");
+        document.body.style.overflow = "";
+    }
+
+    cards.forEach((card) => {
+        const btn = card.querySelector(".gallery-card-btn");
+        if (btn) btn.addEventListener("click", () => openLightbox(card));
+    });
+
+    if (closeBtn) closeBtn.addEventListener("click", closeLightbox);
+    if (backdrop) backdrop.addEventListener("click", closeLightbox);
+    if (prevBtn) prevBtn.addEventListener("click", () => renderLightboxAt(activeIndex - 1));
+    if (nextBtn) nextBtn.addEventListener("click", () => renderLightboxAt(activeIndex + 1));
+
+    document.addEventListener("keydown", (e) => {
+        if (!modal || !modal.classList.contains("open")) return;
+        if (e.key === "Escape") closeLightbox();
+        if (e.key === "ArrowLeft") renderLightboxAt(activeIndex - 1);
+        if (e.key === "ArrowRight") renderLightboxAt(activeIndex + 1);
+    });
+})();
     </script>
 </body>
 </html>
