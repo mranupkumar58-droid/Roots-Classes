@@ -12,7 +12,7 @@
 </head>
 <body>
 
-   <!-- Navbar Start -->
+<!-- Navbar Start -->
 <header class="site-header" id="siteHeader">
     <nav class="navbar">
         <!-- Brand Logo -->
@@ -32,18 +32,12 @@
             </span>
         </a>
 
-        <!-- Desktop & Mobile Nav Links -->
-        <ul class="nav-menu" id="navMenu">
-            <li class="nav-mobile-head">
-                <span>Menu</span>
-                <button type="button" class="nav-close-btn" id="navCloseBtn" aria-label="Close Menu">
-                    <i class="fa-solid fa-xmark"></i>
-                </button>
-            </li>
+        <!-- Desktop Nav Links -->
+        <ul class="nav-menu nav-desktop-menu">
             <li><a href="index.html" class="nav-link active">Home</a></li>
             <li><a href="about.html" class="nav-link">About</a></li>
             <li><a href="courses.html" class="nav-link">Courses</a></li>
-            <li><a href="computer-course.html" class="nav-link">Computer Course</a></li>
+            <li><a href="computer.html" class="nav-link">Computer</a></li>
             <li><a href="gallery.html" class="nav-link">Gallery</a></li>
             <li><a href="contact.html" class="nav-link">Contact</a></li>
         </ul>
@@ -55,14 +49,37 @@
                 <span id="themeLabel">Dark</span>
             </button>
 
-            <button type="button" class="nav-hamburger-btn" id="navHamburgerBtn" aria-label="Open Menu">
-                <i class="fa-solid fa-bars"></i>
+            <button
+                type="button"
+                class="nav-hamburger-btn"
+                id="navHamburgerBtn"
+                aria-label="Toggle Menu"
+                aria-expanded="false"
+                aria-controls="navMenu"
+            >
+                <i class="fa-solid fa-bars" id="navHamburgerIcon"></i>
             </button>
         </div>
     </nav>
-    <div class="nav-backdrop" id="navBackdrop"></div>
 </header>
-<!-- Navbar End -->
+
+<!-- Mobile Right Drawer & Backdrop (Header ke bahar taaki fixed position kabhi clip na ho) -->
+<div class="nav-backdrop" id="navBackdrop"></div>
+<ul class="nav-menu nav-mobile-menu" id="navMenu" aria-hidden="true">
+    <li class="nav-mobile-head">
+        <span>Menu</span>
+        <button type="button" class="nav-close-btn" id="navCloseBtn" aria-label="Close Menu">
+            <i class="fa-solid fa-xmark"></i>
+        </button>
+    </li>
+    <li><a href="index.html" class="nav-link active">Home</a></li>
+    <li><a href="about.html" class="nav-link">About</a></li>
+    <li><a href="courses.html" class="nav-link">Courses</a></li>
+    <li><a href="computer.html" class="nav-link">Computer</a></li>
+    <li><a href="gallery.html" class="nav-link">Gallery</a></li>
+    <li><a href="contact.html" class="nav-link">Contact</a></li>
+</ul>
+
 <!-- Hero Section Start -->
 <section id="home" class="hero-section">
     <div class="hero-inner">
@@ -150,7 +167,7 @@
         </div>
     </div>
 </section>
-<!-- Hero Section End -->
+
 
 <!-- Latest Updates & New Batches Section Start -->
 <section id="latest-updates" class="updates-section">
@@ -313,7 +330,7 @@
         </div>
     </div>
 </section>
-<!-- Our Teachers Section End -->
+
 
 <!-- Home About Section Start -->
 <section id="about" class="home-about-section">
@@ -481,7 +498,7 @@
                 <span class="course-tag">CBSE &amp; BSEB</span>
                 <h3>Class 8 – 10 Foundation</h3>
                 <p>Core subject concepts, regular tests, and strong exam basics.</p>
-                <a href="courses.html#class-8-10" class="course-link">
+                <a href="courses.html" class="course-link">
                     View Details <i class="fa-solid fa-arrow-right"></i>
                 </a>
             </article>
@@ -491,7 +508,7 @@
                 <span class="course-tag">CBSE &amp; BSEB</span>
                 <h3>Class 11 – 12 Senior Wing</h3>
                 <p>Subject-wise board preparation, practice sets, and guidance.</p>
-                <a href="courses.html#class-11-12" class="course-link">
+                <a href="courses.html" class="course-link">
                     View Details <i class="fa-solid fa-arrow-right"></i>
                 </a>
             </article>
@@ -501,7 +518,7 @@
                 <span class="course-tag computer">Skill Wing</span>
                 <h3>Computer Courses</h3>
                 <p>Hands-on lab training for essential software and computer skills.</p>
-                <a href="courses.html#computer-courses" class="course-link">
+                <a href="courses.html" class="course-link">
                     View Details <i class="fa-solid fa-arrow-right"></i>
                 </a>
             </article>
@@ -603,7 +620,7 @@
                     <li><a href="index.html">Home</a></li>
                     <li><a href="about.html">About Us</a></li>
                     <li><a href="courses.html">Courses</a></li>
-                    <li><a href="computer-course.html">Computer Course</a></li>
+                    <li><a href="computer.html">Computer</a></li>
                     <li><a href="gallery.html">Gallery</a></li>
                     <li><a href="contact.html">Contact Us</a></li>
                 </ul>
@@ -614,7 +631,7 @@
                 <ul class="footer-links">
                     <li><a href="courses.html">Class 8 – 10 Foundation</a></li>
                     <li><a href="courses.html">Class 11 – 12 Senior Wing</a></li>
-                    <li><a href="computer-course.html">Computer Courses</a></li>
+                    <li><a href="computer.html">Computer course</a></li>
                     <li><a href="about.html">Why ROOTS CLASSES</a></li>
                 </ul>
             </div>

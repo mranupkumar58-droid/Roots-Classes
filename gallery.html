@@ -39,7 +39,7 @@
             transition: background 0.25s ease, color 0.25s ease;
         }
 
-        /* ================= NAVBAR ================= */
+/* ================= NAVBAR ================= */
         .site-header {
             position: sticky; top: 0; z-index: 1000; width: 100%;
             padding: 0.65rem 4%; background: rgba(255, 255, 255, 0.88);
@@ -64,7 +64,7 @@
         .nav-brand-text small { font-size: 0.64rem; font-weight: 600; color: var(--text-muted); white-space: nowrap; }
         .site-header.scrolled .nav-brand-text small { display: none; }
         .nav-menu { list-style: none; display: flex; align-items: center; gap: 0.25rem; margin: 0; padding: 0; }
-        .nav-mobile-head { display: none; }
+        .nav-mobile-menu, .nav-mobile-head, .nav-backdrop { display: none; }
         .nav-link { display: inline-flex; align-items: center; padding: 0.45rem 0.8rem; border-radius: 999px; text-decoration: none; font-size: 0.84rem; font-weight: 600; color: var(--text-muted); white-space: nowrap; transition: color 0.2s ease, background 0.2s ease, padding 0.25s ease; }
         .site-header.scrolled .nav-link { padding: 0.34rem 0.72rem; font-size: 0.8rem; }
         .nav-link:hover { color: var(--text-main); background: rgba(37, 99, 235, 0.08); }
@@ -75,25 +75,26 @@
         .theme-toggle-btn:hover { border-color: var(--primary-blue); color: var(--primary-blue); }
         .nav-hamburger-btn { display: none; width: 36px; height: 36px; border-radius: 10px; border: 1px solid var(--border-color); background: var(--card-bg); color: var(--text-main); font-size: 0.98rem; align-items: center; justify-content: center; cursor: pointer; }
         .site-header.scrolled .nav-hamburger-btn { width: 32px; height: 32px; font-size: 0.9rem; }
-        .nav-backdrop { display: none; }
 
         @media (max-width: 920px) {
+            .nav-desktop-menu { display: none; }
             .nav-hamburger-btn { display: inline-flex; }
-            .nav-menu {
-                position: fixed; top: 0; right: 0; width: 265px; max-width: 80vw; height: 100vh;
+            .nav-backdrop { display: block; position: fixed; inset: 0; background: rgba(15, 23, 42, 0.45); z-index: 1500; opacity: 0; visibility: hidden; pointer-events: none; transition: opacity 0.25s ease, visibility 0.25s ease; }
+            .nav-backdrop.show { opacity: 1; visibility: visible; pointer-events: auto; }
+            .nav-mobile-menu {
+                display: flex; position: fixed; top: 0; right: 0; width: 265px; max-width: 80vw; height: 100dvh; overflow-y: auto;
                 background: #ffffff; border-left: 1px solid var(--border-color);
                 flex-direction: column; align-items: stretch; justify-content: flex-start; gap: 0.3rem; padding: 1rem;
                 z-index: 2000; box-shadow: -10px 0 28px rgba(15, 23, 42, 0.16);
-                transform: translateX(105%); visibility: hidden; pointer-events: none;
-                transition: transform 0.28s ease, visibility 0.28s ease;
+                transform: translateX(100%); visibility: hidden; pointer-events: none;
+                transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), visibility 0.28s ease;
             }
-            body.dark-mode .nav-menu, [data-theme="dark"] .nav-menu { background: #0f172a; }
-            .nav-menu.open { transform: translateX(0); visibility: visible; pointer-events: auto; }
-            .nav-menu > li { width: 100%; }
+            body.dark-mode .nav-mobile-menu, [data-theme="dark"] .nav-mobile-menu { background: #0f172a; }
+            .nav-mobile-menu.open { transform: translateX(0); visibility: visible; pointer-events: auto; }
+            .nav-mobile-menu > li { width: 100%; }
             .nav-mobile-head { display: flex; align-items: center; justify-content: space-between; padding-bottom: 0.7rem; margin-bottom: 0.35rem; border-bottom: 1px solid var(--border-color); font-size: 0.92rem; font-weight: 800; color: var(--text-main); }
             .nav-close-btn { width: 32px; height: 32px; border-radius: 8px; border: 1px solid var(--border-color); background: transparent; color: var(--text-main); display: inline-flex; align-items: center; justify-content: center; cursor: pointer; }
-            .nav-link { width: 100%; border-radius: 10px; padding: 0.65rem 0.85rem; font-size: 0.88rem; }
-            .nav-backdrop.show { display: block; position: fixed; inset: 0; background: rgba(15, 23, 42, 0.42); z-index: 1500; }
+            .nav-mobile-menu .nav-link { width: 100%; border-radius: 10px; padding: 0.65rem 0.85rem; font-size: 0.88rem; }
         }
 
         @media (max-width: 480px) {
@@ -726,44 +727,53 @@
     </style>
 </head>
 <body>
-    <!-- Navbar Start -->
-    <header class="site-header" id="siteHeader">
-        <nav class="navbar">
-            <a href="index.html" class="nav-brand">
-                <img src="images/logo.png" alt="ROOTS CLASSES Logo" class="nav-logo-img" onerror="this.style.display='none'; this.nextElementSibling.style.display='inline-flex';">
-                <span class="nav-logo-fallback" style="display: none;"><i class="fa-solid fa-seedling"></i></span>
-                <span class="nav-brand-text">
-                    <strong>ROOTS <span>CLASSES</span></strong>
-                    <small>Mashrakh (Saran), Bihar</small>
-                </span>
-            </a>
+<!-- Navbar Start -->
+<header class="site-header" id="siteHeader">
+    <nav class="navbar">
+        <a href="index.html" class="nav-brand">
+            <img src="images/logo.png" alt="ROOTS CLASSES Logo" class="nav-logo-img" onerror="this.style.display='none'; this.nextElementSibling.style.display='inline-flex';">
+            <span class="nav-logo-fallback" style="display: none;"><i class="fa-solid fa-seedling"></i></span>
+            <span class="nav-brand-text">
+                <strong>ROOTS <span>CLASSES</span></strong>
+                <small>Mashrakh (Saran), Bihar</small>
+            </span>
+        </a>
 
-            <ul class="nav-menu" id="navMenu">
-                <li class="nav-mobile-head">
-                    <span>Menu</span>
-                    <button type="button" class="nav-close-btn" id="navCloseBtn" aria-label="Close Menu"><i class="fa-solid fa-xmark"></i></button>
-                </li>
-                <li><a href="index.html" class="nav-link">Home</a></li>
-                <li><a href="about.html" class="nav-link">About</a></li>
-                <li><a href="courses.html" class="nav-link">Courses</a></li>
-                <li><a href="computer-course.html" class="nav-link">Computer Course</a></li>
-                <li><a href="gallery.html" class="nav-link active">Gallery</a></li>
-                <li><a href="contact.html" class="nav-link">Contact</a></li>
-            </ul>
+        <ul class="nav-menu nav-desktop-menu">
+            <li><a href="index.html" class="nav-link">Home</a></li>
+            <li><a href="about.html" class="nav-link">About</a></li>
+            <li><a href="courses.html" class="nav-link">Courses</a></li>
+            <li><a href="computer.html" class="nav-link">Computer</a></li>
+            <li><a href="gallery.html" class="nav-link active">Gallery</a></li>
+            <li><a href="contact.html" class="nav-link">Contact</a></li>
+        </ul>
 
-            <div class="nav-actions">
-                <button type="button" class="theme-toggle-btn" id="themeToggleBtn" aria-label="Toggle Theme">
-                    <i class="fa-solid fa-moon" id="themeIcon"></i>
-                    <span id="themeLabel">Dark</span>
-                </button>
-                <button type="button" class="nav-hamburger-btn" id="navHamburgerBtn" aria-label="Open Menu">
-                    <i class="fa-solid fa-bars"></i>
-                </button>
-            </div>
-        </nav>
-        <div class="nav-backdrop" id="navBackdrop"></div>
-    </header>
-    <!-- Navbar End -->
+        <div class="nav-actions">
+            <button type="button" class="theme-toggle-btn" id="themeToggleBtn" aria-label="Toggle Theme">
+                <i class="fa-solid fa-moon" id="themeIcon"></i>
+                <span id="themeLabel">Dark</span>
+            </button>
+            <button type="button" class="nav-hamburger-btn" id="navHamburgerBtn" aria-label="Toggle Menu" aria-expanded="false" aria-controls="navMenu">
+                <i class="fa-solid fa-bars" id="navHamburgerIcon"></i>
+            </button>
+        </div>
+    </nav>
+</header>
+
+<div class="nav-backdrop" id="navBackdrop"></div>
+<ul class="nav-menu nav-mobile-menu" id="navMenu" aria-hidden="true">
+    <li class="nav-mobile-head">
+        <span>Menu</span>
+        <button type="button" class="nav-close-btn" id="navCloseBtn" aria-label="Close Menu"><i class="fa-solid fa-xmark"></i></button>
+    </li>
+    <li><a href="index.html" class="nav-link">Home</a></li>
+    <li><a href="about.html" class="nav-link">About</a></li>
+    <li><a href="courses.html" class="nav-link">Courses</a></li>
+    <li><a href="computer.html" class="nav-link">Computer</a></li>
+    <li><a href="gallery.html" class="nav-link active">Gallery</a></li>
+    <li><a href="contact.html" class="nav-link">Contact</a></li>
+</ul>
+<!-- Navbar End -->
 <!-- ================= GALLERY HERO (ABOUT STYLE) ================= -->
 <section class="gallery-hero">
     <div class="gallery-hero-box">
@@ -859,6 +869,7 @@
                 <button type="button" class="gallery-card-btn">
                     <img src="images/classes.jpeg" alt="8-12th Classes" onerror="this.src='https://placehold.co/640x420/1e293b/ffffff?text=8-12th+Classes'">
                     <span class="gallery-hover-line"></span>
+                    <strong>claass 8 to 12</strong>
                 </button>
             </div>
             <div class="gallery-card" data-category="classes-8-12">
@@ -972,7 +983,7 @@
                     <li><a href="index.html">Home</a></li>
                     <li><a href="about.html">About Us</a></li>
                     <li><a href="courses.html">Courses</a></li>
-                    <li><a href="computer-course.html">Computer Course</a></li>
+                    <li><a href="computer.html">Computer</a></li>
                     <li><a href="gallery.html">Gallery</a></li>
                     <li><a href="contact.html">Contact Us</a></li>
                 </ul>
@@ -983,7 +994,7 @@
                 <ul class="footer-links">
                     <li><a href="courses.html">Class 8 – 10 Foundation</a></li>
                     <li><a href="courses.html">Class 11 – 12 Senior Wing</a></li>
-                    <li><a href="computer-course.html">Computer Courses</a></li>
+                    <li><a href="computer.html">Computer Courses</a></li>
                     <li><a href="about.html">Why ROOTS CLASSES</a></li>
                 </ul>
             </div>
@@ -1033,6 +1044,7 @@
             const siteHeader = document.getElementById("siteHeader") || document.querySelector(".site-header");
             const navMenu = document.getElementById("navMenu");
             const navHamburgerBtn = document.getElementById("navHamburgerBtn");
+            const navHamburgerIcon = document.getElementById("navHamburgerIcon");
             const navCloseBtn = document.getElementById("navCloseBtn");
             const navBackdrop = document.getElementById("navBackdrop");
             const themeToggleBtn = document.getElementById("themeToggleBtn");
@@ -1040,24 +1052,52 @@
             const themeLabel = document.getElementById("themeLabel");
             const footerYearEl = document.getElementById("footerYear");
 
+            function isDrawerOpen() {
+                return Boolean(navMenu && navMenu.classList.contains("open"));
+            }
+
             function openNavDrawer() {
-                if (navMenu) navMenu.classList.add("open");
+                if (!navMenu) return;
+                navMenu.classList.add("open");
+                navMenu.setAttribute("aria-hidden", "false");
                 if (navBackdrop) navBackdrop.classList.add("show");
-                document.body.style.overflow = "hidden";
+                if (navHamburgerBtn) navHamburgerBtn.setAttribute("aria-expanded", "true");
+                if (navHamburgerIcon) navHamburgerIcon.className = "fa-solid fa-xmark";
+               
             }
 
             function closeNavDrawer() {
-                if (navMenu) navMenu.classList.remove("open");
+                if (!navMenu) return;
+                navMenu.classList.remove("open");
+                navMenu.setAttribute("aria-hidden", "true");
                 if (navBackdrop) navBackdrop.classList.remove("show");
-                document.body.style.overflow = "";
+                if (navHamburgerBtn) navHamburgerBtn.setAttribute("aria-expanded", "false");
+                if (navHamburgerIcon) navHamburgerIcon.className = "fa-solid fa-bars";
+                
             }
 
             closeNavDrawer();
 
-            if (navHamburgerBtn) navHamburgerBtn.addEventListener("click", openNavDrawer);
+            if (navHamburgerBtn) {
+                navHamburgerBtn.addEventListener("click", () => {
+                    if (isDrawerOpen()) {
+                        closeNavDrawer();
+                    } else {
+                        openNavDrawer();
+                    }
+                });
+            }
             if (navCloseBtn) navCloseBtn.addEventListener("click", closeNavDrawer);
             if (navBackdrop) navBackdrop.addEventListener("click", closeNavDrawer);
-            document.querySelectorAll(".nav-link").forEach((link) => link.addEventListener("click", closeNavDrawer));
+            document.querySelectorAll("#navMenu .nav-link").forEach((link) => link.addEventListener("click", closeNavDrawer));
+
+            document.addEventListener("keydown", (event) => {
+                if (event.key === "Escape" && isDrawerOpen()) closeNavDrawer();
+            });
+
+            window.addEventListener("resize", () => {
+                if (window.innerWidth > 920 && isDrawerOpen()) closeNavDrawer();
+            });
 
             function syncThemeLabel() {
                 const isDark = document.body.classList.contains("dark-mode") || document.documentElement.getAttribute("data-theme") === "dark";
