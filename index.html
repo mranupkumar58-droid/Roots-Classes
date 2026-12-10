@@ -1,0 +1,681 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ROOTS CLASSES | Be The Best With The Best</title>
+    <link rel="stylesheet" href="style.css">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+
+<!-- Navbar Start -->
+<header class="site-header" id="siteHeader">
+    <nav class="navbar">
+        <!-- Brand Logo -->
+        <a href="index.html" class="nav-brand">
+            <img
+                src="images/logo.png"
+                alt="ROOTS CLASSES Logo"
+                class="nav-logo-img"
+                onerror="this.style.display='none'; this.nextElementSibling.style.display='inline-flex';"
+            >
+            <span class="nav-logo-fallback" style="display: none;">
+                <i class="fa-solid fa-seedling"></i>
+            </span>
+            <span class="nav-brand-text">
+                <strong>ROOTS <span>CLASSES</span></strong>
+                <small>Mashrakh (Saran), Bihar</small>
+            </span>
+        </a>
+
+        <!-- Desktop Nav Links -->
+        <ul class="nav-menu nav-desktop-menu">
+            <li><a href="index.html" class="nav-link active">Home</a></li>
+            <li><a href="about.html" class="nav-link">About</a></li>
+            <li><a href="courses.html" class="nav-link">Courses</a></li>
+            <li><a href="computer.html" class="nav-link">Computer</a></li>
+            <li><a href="gallery.html" class="nav-link">Gallery</a></li>
+            <li><a href="contact.html" class="nav-link">Contact</a></li>
+        </ul>
+
+        <!-- Right Controls: Theme Toggle + Mobile Hamburger -->
+        <div class="nav-actions">
+            <button type="button" class="theme-toggle-btn" id="themeToggleBtn" aria-label="Toggle Theme">
+                <i class="fa-solid fa-moon" id="themeIcon"></i>
+                <span id="themeLabel">Dark</span>
+            </button>
+
+            <button
+                type="button"
+                class="nav-hamburger-btn"
+                id="navHamburgerBtn"
+                aria-label="Toggle Menu"
+                aria-expanded="false"
+                aria-controls="navMenu"
+            >
+                <i class="fa-solid fa-bars" id="navHamburgerIcon"></i>
+            </button>
+        </div>
+    </nav>
+</header>
+
+<!-- Mobile Right Drawer & Backdrop (Header ke bahar taaki fixed position kabhi clip na ho) -->
+<div class="nav-backdrop" id="navBackdrop"></div>
+<ul class="nav-menu nav-mobile-menu" id="navMenu" aria-hidden="true">
+    <li class="nav-mobile-head">
+        <span>Menu</span>
+        <button type="button" class="nav-close-btn" id="navCloseBtn" aria-label="Close Menu">
+            <i class="fa-solid fa-xmark"></i>
+        </button>
+    </li>
+    <li><a href="index.html" class="nav-link active">Home</a></li>
+    <li><a href="about.html" class="nav-link">About</a></li>
+    <li><a href="courses.html" class="nav-link">Courses</a></li>
+    <li><a href="computer.html" class="nav-link">Computer</a></li>
+    <li><a href="gallery.html" class="nav-link">Gallery</a></li>
+    <li><a href="contact.html" class="nav-link">Contact</a></li>
+</ul>
+
+<!-- Hero Section Start -->
+<section id="home" class="hero-section">
+    <div class="hero-inner">
+        <!-- Left Open Content -->
+        <div class="hero-left">
+            <span class="hero-pill">
+                <i class="fa-solid fa-graduation-cap"></i> CBSE &amp; BSEB Board • Computer Classes
+            </span>
+
+            <p class="hero-welcome">Welcome to</p>
+            <h1 class="hero-title">ROOTS <span>CLASSES</span></h1>
+
+            <p class="hero-subtitle">
+                Focused coaching for <strong>Classes 8 to 12 (CBSE &amp; BSEB)</strong> and practical <strong>Computer Courses</strong> built on clear concepts, regular tests, and personal guidance.
+            </p>
+
+            <div class="hero-features">
+                <span><i class="fa-solid fa-circle-check"></i> Board Pattern Focus</span>
+                <span><i class="fa-solid fa-circle-check"></i> Weekly Tests &amp; Doubt Support</span>
+                <span><i class="fa-solid fa-circle-check"></i> Practical Computer Lab</span>
+            </div>
+
+            <div class="hero-actions">
+                <a href="courses.html" class="hero-primary-btn">
+                    Explore Courses <i class="fa-solid fa-arrow-right"></i>
+                </a>
+                <button type="button" class="hero-secondary-btn" onclick="openJoinModal('Admission Enquiry')">
+                    Admission Enquiry
+                </button>
+            </div>
+
+            <div class="hero-stats-strip">
+                <div class="hero-stat">
+                    <strong>1000+</strong>
+                    <span>Students Enrolled</span>
+                </div>
+                <div class="hero-stat-divider"></div>
+                <div class="hero-stat">
+                    <strong>95%+</strong>
+                    <span>Board Results</span>
+                </div>
+                <div class="hero-stat-divider"></div>
+                <div class="hero-stat">
+                    <strong>8th–12th</strong>
+                    <span>+ Computer Lab</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Right Clean Animated Image Box (No Text, Hover Switch Icons) -->
+        <div class="hero-right">
+            <div class="hero-slider" id="heroSlider">
+                <div class="hero-slide active">
+                    <img
+                        src="https://images.unsplash.com/photo-1523050854058-8df90110c9f1?auto=format&fit=crop&w=1000&q=80"
+                        alt="ROOTS CLASSES Study"
+                        onerror="this.src='https://placehold.co/900x680/1e293b/ffffff?text=ROOTS+CLASSES'"
+                    >
+                </div>
+
+                <div class="hero-slide">
+                    <img
+                        src="https://images.unsplash.com/photo-1517694712202-14dd9538aa97?auto=format&fit=crop&w=1000&q=80"
+                        alt="ROOTS CLASSES Computer Training"
+                        onerror="this.src='https://placehold.co/900x680/1d4ed8/ffffff?text=Computer+Lab'"
+                    >
+                </div>
+
+                <div class="hero-slide">
+                    <img
+                        src="https://images.unsplash.com/photo-1456513080510-7bf3a84b82f8?auto=format&fit=crop&w=1000&q=80"
+                        alt="ROOTS CLASSES Notes and Preparation"
+                        onerror="this.src='https://placehold.co/900x680/7e22ce/ffffff?text=Study+Session'"
+                    >
+                </div>
+
+                <!-- Hover Switch Icons -->
+                <button type="button" class="hero-switch-btn prev" id="heroPrevBtn" aria-label="Previous Image">
+                    <i class="fa-solid fa-chevron-left"></i>
+                </button>
+                <button type="button" class="hero-switch-btn next" id="heroNextBtn" aria-label="Next Image">
+                    <i class="fa-solid fa-chevron-right"></i>
+                </button>
+            </div>
+        </div>
+    </div>
+</section>
+
+
+<!-- Latest Updates & New Batches Section Start -->
+<section id="latest-updates" class="updates-section">
+    <div class="updates-container">
+        <div class="updates-header">
+            <div class="updates-title-group">
+                <span class="updates-badge">
+                    <span class="live-dot"></span> Latest Updates &amp; New Batches
+                </span>
+                <h2>Upcoming &amp; <span>New Batches</span></h2>
+                <p>New batches for Classes 8 to 12 (CBSE &amp; BSEB Board) and Computer Classes appear here.</p>
+            </div>
+
+            <div class="batch-tabs" id="batchTabs">
+                <button type="button" class="batch-tab active" data-type="all">All Batches</button>
+                <button type="button" class="batch-tab" data-type="board">CBSE &amp; BSEB</button>
+                <button type="button" class="batch-tab" data-type="computer">Computer</button>
+            </div>
+        </div>
+
+        <!-- Slider Wrapper + Side Arrows + Batches Track -->
+        <div class="batch-slider-wrapper" id="batchSliderWrapper">
+            <button type="button" class="batch-nav-btn prev-batch-btn" id="prevBatchBtn" aria-label="Previous Batches">
+                <i class="fa-solid fa-chevron-left"></i>
+            </button>
+
+            <div class="batch-viewport" id="batchViewport">
+                <div class="new-batch-grid" id="newBatchGrid"></div>
+            </div>
+
+            <button type="button" class="batch-nav-btn next-batch-btn" id="nextBatchBtn" aria-label="Next Batches">
+                <i class="fa-solid fa-chevron-right"></i>
+            </button>
+        </div>
+    </div>
+</section>
+<!-- Latest Updates & New Batches Section End -->
+
+<!-- Join Now Popup Modal Start -->
+<div class="join-modal-overlay" id="joinModalOverlay" aria-hidden="true">
+    <div class="join-modal-card" role="dialog" aria-modal="true" aria-labelledby="joinModalTitle">
+        <div class="join-modal-header">
+            <div>
+                <span class="join-modal-tag">ROOTS CLASSES</span>
+                <h3 id="joinModalTitle">Join Now</h3>
+                <p id="joinSelectedBatch">Fill in your details to request admission.</p>
+            </div>
+            <button type="button" class="join-close-btn" id="closeJoinModal" aria-label="Close popup">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+        </div>
+
+        <form class="join-form" id="joinNowForm">
+            <div class="join-field">
+                <label for="studentName">Name</label>
+                <input type="text" id="studentName" name="studentName" placeholder="Enter your full name" required>
+            </div>
+
+            <div class="join-field">
+                <label for="fatherName">Father's Name</label>
+                <input type="text" id="fatherName" name="fatherName" placeholder="Enter father's name" required>
+            </div>
+
+            <div class="join-row-2">
+                <div class="join-field">
+                    <label for="studentClass">Class</label>
+                    <input type="text" id="studentClass" name="studentClass" placeholder="e.g. Class 10 / 12 / Computer" required>
+                </div>
+
+                <div class="join-field">
+                    <label for="studentPhone">Phone Number</label>
+                    <input type="tel" id="studentPhone" name="studentPhone" placeholder="Enter 10-digit phone number" pattern="[0-9]{10}" required>
+                </div>
+            </div>
+
+            <div class="join-field">
+                <label for="studentAddress">Address</label>
+                <textarea id="studentAddress" name="studentAddress" rows="2" placeholder="Enter your complete address" required></textarea>
+            </div>
+
+            <div class="join-modal-actions">
+                <button type="button" class="join-cancel-btn" id="cancelJoinModal">Cancel</button>
+                <button type="submit" class="join-submit-btn">
+                    Save &amp; Submit <i class="fa-solid fa-floppy-disk"></i>
+                </button>
+            </div>
+
+            <div class="join-success-msg" id="joinSuccessMsg">
+                <i class="fa-solid fa-circle-check"></i>
+                <span>Your details have been saved. We will contact you soon.</span>
+            </div>
+        </form>
+    </div>
+</div>
+<!-- Join Now Popup Modal End -->
+
+<!-- Our Teachers Section Start -->
+<section id="teachers" class="faculty-section">
+    <div class="faculty-container">
+        <div class="faculty-top-bar">
+            <div class="faculty-header">
+                <span class="faculty-eyebrow">Academic &amp; Lab Mentors</span>
+                <h2>Guided by <span>Dedicated Faculty</span></h2>
+                <p>Experienced educators helping students build strong fundamentals across school boards and computer skills.</p>
+            </div>
+        </div>
+
+        <div class="faculty-grid">
+            <!-- Teacher 1 -->
+            <article class="faculty-card">
+                <div class="faculty-photo-frame">
+                    <img src="teacher1.jpeg" alt="Faculty Member 1" onerror="this.src='https://placehold.co/600x800/e2e8f0/1e293b?text=3:4+Photo+1'">
+                    <span class="faculty-chip">Mathematics</span>
+                </div>
+                <div class="faculty-content">
+                    <h3 class="faculty-name">Faculty Name 1</h3>
+                    <span class="faculty-degree">M.Sc. Mathematics • 6+ Yrs Exp.</span>
+                    <p class="faculty-desc">Board-focused problem solving and concept clarity for Classes 8–12 (CBSE &amp; BSEB).</p>
+                </div>
+            </article>
+
+            <!-- Teacher 2 -->
+            <article class="faculty-card">
+                <div class="faculty-photo-frame">
+                    <img src="images/teacher-2.jpg" alt="Faculty Member 2" onerror="this.src='https://placehold.co/600x800/e2e8f0/1e293b?text=3:4+Photo+2'">
+                    <span class="faculty-chip">Physics &amp; Science</span>
+                </div>
+                <div class="faculty-content">
+                    <h3 class="faculty-name">Faculty Name 2</h3>
+                    <span class="faculty-degree">M.Sc. Physics • 5+ Yrs Exp.</span>
+                    <p class="faculty-desc">Clear fundamentals, numerical practice, and exam-ready preparation.</p>
+                </div>
+            </article>
+
+            <!-- Teacher 3 -->
+            <article class="faculty-card">
+                <div class="faculty-photo-frame">
+                    <img src="images/teacher-3.jpg" alt="Faculty Member 3" onerror="this.src='https://placehold.co/600x800/e2e8f0/1e293b?text=3:4+Photo+3'">
+                    <span class="faculty-chip">Chemistry &amp; Core</span>
+                </div>
+                <div class="faculty-content">
+                    <h3 class="faculty-name">Faculty Name 3</h3>
+                    <span class="faculty-degree">M.Sc. / B.Ed. • 5+ Yrs Exp.</span>
+                    <p class="faculty-desc">Structured notes, regular revision, and consistent test evaluation.</p>
+                </div>
+            </article>
+
+            <!-- Teacher 4 -->
+            <article class="faculty-card">
+                <div class="faculty-photo-frame">
+                    <img src="images/teacher-4.jpg" alt="Faculty Member 4" onerror="this.src='https://placehold.co/600x800/e2e8f0/1e293b?text=3:4+Photo+4'">
+                    <span class="faculty-chip computer">Computer Lab</span>
+                </div>
+                <div class="faculty-content">
+                    <h3 class="faculty-name">Faculty Name 4</h3>
+                    <span class="faculty-degree">BCA / ADCA • 4+ Yrs Exp.</span>
+                    <p class="faculty-desc">Practical computer training in office tools, typing, and digital skills.</p>
+                </div>
+            </article>
+        </div>
+    </div>
+</section>
+
+
+<!-- Home About Section Start -->
+<section id="about" class="home-about-section">
+    <div class="home-about-container">
+        <!-- Left Side -->
+        <div class="home-about-left">
+            <span class="home-about-pill">
+                <i class="fa-solid fa-graduation-cap"></i> About ROOTS CLASSES
+            </span>
+            <h2>Strong Roots for <span>Academic &amp; Digital Success</span></h2>
+            <p class="home-about-desc">
+                ROOTS CLASSES is dedicated to building clear concepts and practical confidence for <strong>Classes 8 to 12 (CBSE &amp; BSEB)</strong> alongside hands-on <strong>Computer Education</strong> in a disciplined, student-friendly environment.
+            </p>
+
+            <div class="home-about-points">
+                <div class="about-point">
+                    <i class="fa-solid fa-circle-check"></i>
+                    <span>Concept-Driven Board Preparation</span>
+                </div>
+                <div class="about-point">
+                    <i class="fa-solid fa-circle-check"></i>
+                    <span>Practical Computer Lab Sessions</span>
+                </div>
+                <div class="about-point">
+                    <i class="fa-solid fa-circle-check"></i>
+                    <span>Regular Tests &amp; Personal Doubt Support</span>
+                </div>
+            </div>
+
+            <a href="about.html" class="home-about-btn">
+                Know More About Us <i class="fa-solid fa-arrow-right"></i>
+            </a>
+        </div>
+
+        <!-- Right Side -->
+        <div class="home-about-right">
+            <div class="home-about-card">
+                <div class="about-card-icon">
+                    <i class="fa-solid fa-book-open-reader"></i>
+                </div>
+                <div class="about-card-info">
+                    <span class="about-card-badge">Classes 8 – 12</span>
+                    <h4>CBSE &amp; BSEB Coaching</h4>
+                    <p>Step-by-step syllabus coverage, notes, and regular practice tests for strong board results.</p>
+                </div>
+            </div>
+
+            <div class="home-about-card computer">
+                <div class="about-card-icon">
+                    <i class="fa-solid fa-laptop-code"></i>
+                </div>
+                <div class="about-card-info">
+                    <span class="about-card-badge">Skill Development</span>
+                    <h4>Computer Courses &amp; Lab</h4>
+                    <p>Hands-on computer training focused on practical digital skills for school and future careers.</p>
+                </div>
+            </div>
+
+            <div class="home-about-strip">
+                <div>
+                    <strong>8th – 12th</strong>
+                    <span>CBSE &amp; BSEB</span>
+                </div>
+                <span class="strip-divider"></span>
+                <div>
+                    <strong>100%</strong>
+                    <span>Practical Focus</span>
+                </div>
+                <span class="strip-divider"></span>
+                <div>
+                    <strong>Weekly</strong>
+                    <span>Progress Tests</span>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+<!-- Home About Section End -->
+
+<!-- Why Choose Us Section Start -->
+<section id="why-choose-us" class="why-section">
+    <div class="why-container">
+        <div class="why-header">
+            <span class="why-eyebrow">Why Choose ROOTS CLASSES</span>
+            <h2>Built for <span>Clarity, Consistency &amp; Real Results</span></h2>
+            <p>A focused learning environment combining board-level academic guidance with practical computer training.</p>
+        </div>
+
+        <div class="why-grid">
+            <!-- Point 1 -->
+            <article class="why-card">
+                <div class="why-icon-box">
+                    <i class="fa-solid fa-chalkboard-user"></i>
+                </div>
+                <h3>Experienced Faculty</h3>
+                <p>Concept-focused teaching by dedicated mentors for CBSE, BSEB, and practical computer lab sessions.</p>
+            </article>
+
+            <!-- Point 2 -->
+            <article class="why-card">
+                <div class="why-icon-box">
+                    <i class="fa-solid fa-clipboard-check"></i>
+                </div>
+                <h3>Regular Tests &amp; Evaluation</h3>
+                <p>Weekly tests, practice sheets, and timely feedback to track progress and improve exam speed.</p>
+            </article>
+
+            <!-- Point 3 -->
+            <article class="why-card">
+                <div class="why-icon-box">
+                    <i class="fa-solid fa-comments"></i>
+                </div>
+                <h3>Personal Doubt Support</h3>
+                <p>Dedicated doubt-clearing sessions and individual attention so no student is left behind.</p>
+            </article>
+
+            <!-- Point 4 -->
+            <article class="why-card">
+                <div class="why-icon-box">
+                    <i class="fa-solid fa-laptop-code"></i>
+                </div>
+                <h3>Practical Computer Training</h3>
+                <p>Hands-on lab practice covering essential software, typing, and everyday digital skills.</p>
+            </article>
+
+            <!-- Point 5 -->
+            <article class="why-card">
+                <div class="why-icon-box">
+                    <i class="fa-solid fa-book-open-reader"></i>
+                </div>
+                <h3>Board-Aligned Notes</h3>
+                <p>Structured study material, key formulas, and exam-oriented practice tailored to syllabus needs.</p>
+            </article>
+
+            <!-- Point 6 -->
+            <article class="why-card">
+                <div class="why-icon-box">
+                    <i class="fa-solid fa-shield-halved"></i>
+                </div>
+                <h3>Disciplined &amp; Supportive Campus</h3>
+                <p>A calm, motivating study atmosphere that builds self-discipline, confidence, and consistency.</p>
+            </article>
+        </div>
+    </div>
+</section>
+<!-- Why Choose Us Section End -->
+
+<!-- Courses Section Start -->
+<section id="courses" class="courses-section">
+    <div class="courses-container">
+        <div class="courses-header">
+            <div>
+                <span class="courses-eyebrow">Our Programs</span>
+                <h2>Explore <span>Courses</span></h2>
+                <p>Focused programs for school boards and practical computer skills.</p>
+            </div>
+            <a href="courses.html" class="courses-all-btn">
+                All Courses <i class="fa-solid fa-arrow-right"></i>
+            </a>
+        </div>
+
+        <div class="courses-grid">
+            <!-- Course 1 -->
+            <article class="course-card">
+                <span class="course-tag">CBSE &amp; BSEB</span>
+                <h3>Class 8 – 10 Foundation</h3>
+                <p>Core subject concepts, regular tests, and strong exam basics.</p>
+                <a href="courses.html" class="course-link">
+                    View Details <i class="fa-solid fa-arrow-right"></i>
+                </a>
+            </article>
+
+            <!-- Course 2 -->
+            <article class="course-card">
+                <span class="course-tag">CBSE &amp; BSEB</span>
+                <h3>Class 11 – 12 Senior Wing</h3>
+                <p>Subject-wise board preparation, practice sets, and guidance.</p>
+                <a href="courses.html" class="course-link">
+                    View Details <i class="fa-solid fa-arrow-right"></i>
+                </a>
+            </article>
+
+            <!-- Course 3 -->
+            <article class="course-card">
+                <span class="course-tag computer">Skill Wing</span>
+                <h3>Computer Courses</h3>
+                <p>Hands-on lab training for essential software and computer skills.</p>
+                <a href="courses.html" class="course-link">
+                    View Details <i class="fa-solid fa-arrow-right"></i>
+                </a>
+            </article>
+        </div>
+    </div>
+</section>
+<!-- Courses Section End -->
+
+<!-- Floating Call & WhatsApp Buttons -->
+    <div class="floating-actions">
+        <a href="tel:+919876543210" class="float-btn call-btn" title="Call Us">
+            <i class="fa-solid fa-phone"></i>
+        </a>
+        <a href="https://wa.me/919876543210?text=Hello%20ROOTS%20CLASSES,%20mujhe%20course%20aur%20admission%20ki%20jankari%20chahiye." target="_blank" class="float-btn whatsapp-btn" title="WhatsApp Us">
+            <i class="fa-brands fa-whatsapp"></i>
+        </a>
+    </div>
+
+<!-- Contact CTA Section Start -->
+<section id="contact-cta" class="contact-cta-section">
+    <div class="contact-cta-container">
+        <div class="contact-cta-content">
+            <span class="contact-cta-pill">
+                <i class="fa-solid fa-headset"></i> Have Questions?
+            </span>
+            <h2>Ready to Start Your Learning Journey with <span>ROOTS CLASSES?</span></h2>
+            <p>
+                Get complete details about batch timings, fee structure, or admission for Classes 8–12 (CBSE &amp; BSEB) and Computer Courses.
+            </p>
+        </div>
+
+        <div class="contact-cta-action">
+            <a href="contact.html" class="contact-cta-btn">
+                Contact Us <i class="fa-solid fa-arrow-right"></i>
+            </a>
+        </div>
+    </div>
+</section>
+<!-- Contact CTA Section End -->
+ <!-- Footer Start -->
+<footer id="footer" class="site-footer">
+    <div class="footer-container">
+        <div class="footer-grid">
+            <div class="footer-brand">
+                <a href="index.html" class="footer-logo">
+                    <img
+                        src="images/logo.png"
+                        alt="ROOTS CLASSES Logo"
+                        class="footer-logo-img"
+                        onerror="this.style.display='none'; this.nextElementSibling.style.display='inline-flex';"
+                    >
+                    <span class="footer-logo-fallback" style="display: none;">
+                        <i class="fa-solid fa-seedling"></i>
+                    </span>
+                    <span class="footer-logo-text">ROOTS <span>CLASSES</span></span>
+                </a>
+                <p class="footer-desc">
+                    Focused academic coaching for Classes 8 to 12 (CBSE &amp; BSEB) along with practical Computer Training in a disciplined learning environment.
+                </p>
+                <div class="footer-badges">
+                    <span>CBSE &amp; BSEB</span>
+                    <span>Computer Lab</span>
+                </div>
+
+                <div class="footer-social-links" aria-label="Social Media Links">
+                    <a
+                        href="https://instagram.com/"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        class="footer-social-btn instagram"
+                        aria-label="Instagram"
+                    >
+                        <i class="fa-brands fa-instagram"></i>
+                    </a>
+                    <a
+                        href="https://facebook.com/"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        class="footer-social-btn facebook"
+                        aria-label="Facebook"
+                    >
+                        <i class="fa-brands fa-facebook-f"></i>
+                    </a>
+                    <a
+                        href="https://youtube.com/"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        class="footer-social-btn youtube"
+                        aria-label="YouTube"
+                    >
+                        <i class="fa-brands fa-youtube"></i>
+                    </a>
+                </div>
+            </div>
+
+            <div class="footer-col">
+                <h4>Quick Links</h4>
+                <ul class="footer-links">
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="about.html">About Us</a></li>
+                    <li><a href="courses.html">Courses</a></li>
+                    <li><a href="computer.html">Computer</a></li>
+                    <li><a href="gallery.html">Gallery</a></li>
+                    <li><a href="contact.html">Contact Us</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-col">
+                <h4>Programs</h4>
+                <ul class="footer-links">
+                    <li><a href="courses.html">Class 8 – 10 Foundation</a></li>
+                    <li><a href="courses.html">Class 11 – 12 Senior Wing</a></li>
+                    <li><a href="computer.html">Computer course</a></li>
+                    <li><a href="about.html">Why ROOTS CLASSES</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-col">
+                <h4>Institute Details</h4>
+                <ul class="footer-contact-list">
+                    <li>
+                        <i class="fa-solid fa-location-dot"></i>
+                        <span>Mashrakh (Saran), Bihar, India</span>
+                    </li>
+                    <li>
+                        <i class="fa-solid fa-phone"></i>
+                        <span>+91 98765 43210</span>
+                    </li>
+                    <li>
+                        <i class="fa-solid fa-envelope"></i>
+                        <span>info@rootsclasses.in</span>
+                    </li>
+                    <li>
+                        <i class="fa-regular fa-clock"></i>
+                        <span>Mon – Sat: 7:00 AM – 6:00 PM</span>
+                    </li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="footer-bottom">
+            <p>&copy; <span id="footerYear">2026</span> ROOTS CLASSES. All rights reserved.</p>
+            <p class="footer-credit">
+                Designed &amp; Developed by <strong>Anup</strong>
+            </p>
+            <div class="footer-bottom-links">
+                <a href="about.html">About</a>
+                <span>•</span>
+                <a href="courses.html">Courses</a>
+                <span>•</span>
+                <a href="contact.html">Contact</a>
+            </div>
+        </div>
+    </div>
+</footer>
+<!-- Footer End -->
+
+    <script src="script.js"></script>
+</body>
+</html>
