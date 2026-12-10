@@ -162,7 +162,9 @@ body.dark-mode .site-header,
     padding: 0;
 }
 
-.nav-mobile-head {
+.nav-mobile-menu,
+.nav-mobile-head,
+.nav-backdrop {
     display: none;
 }
 
@@ -248,23 +250,42 @@ body.dark-mode .site-header,
     font-size: 0.9rem;
 }
 
-.nav-backdrop {
-    display: none;
-}
-
-/* Mobile Drawer: Strictly hidden off-canvas until .open is added */
 @media (max-width: 920px) {
+    .nav-desktop-menu {
+        display: none;
+    }
+
     .nav-hamburger-btn {
         display: inline-flex;
     }
 
-    .nav-menu {
+    .nav-backdrop {
+        display: block;
+        position: fixed;
+        inset: 0;
+        background: rgba(15, 23, 42, 0.45);
+        z-index: 1500;
+        opacity: 0;
+        visibility: hidden;
+        pointer-events: none;
+        transition: opacity 0.25s ease, visibility 0.25s ease;
+    }
+
+    .nav-backdrop.show {
+        opacity: 1;
+        visibility: visible;
+        pointer-events: auto;
+    }
+
+    .nav-mobile-menu {
+        display: flex;
         position: fixed;
         top: 0;
         right: 0;
         width: 265px;
         max-width: 80vw;
-        height: 100vh;
+        height: 100dvh;
+        overflow-y: auto;
         background: #ffffff;
         border-left: 1px solid var(--border-color);
         flex-direction: column;
@@ -274,24 +295,24 @@ body.dark-mode .site-header,
         padding: 1rem;
         z-index: 2000;
         box-shadow: -10px 0 28px rgba(15, 23, 42, 0.16);
-        transform: translateX(105%);
+        transform: translateX(100%);
         visibility: hidden;
         pointer-events: none;
-        transition: transform 0.28s ease, visibility 0.28s ease;
+        transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), visibility 0.28s ease;
     }
 
-    body.dark-mode .nav-menu,
-    [data-theme="dark"] .nav-menu {
+    body.dark-mode .nav-mobile-menu,
+    [data-theme="dark"] .nav-mobile-menu {
         background: #0f172a;
     }
 
-    .nav-menu.open {
+    .nav-mobile-menu.open {
         transform: translateX(0);
         visibility: visible;
         pointer-events: auto;
     }
 
-    .nav-menu > li {
+    .nav-mobile-menu > li {
         width: 100%;
     }
 
@@ -320,19 +341,11 @@ body.dark-mode .site-header,
         cursor: pointer;
     }
 
-    .nav-link {
+    .nav-mobile-menu .nav-link {
         width: 100%;
         border-radius: 10px;
         padding: 0.65rem 0.85rem;
         font-size: 0.88rem;
-    }
-
-    .nav-backdrop.show {
-        display: block;
-        position: fixed;
-        inset: 0;
-        background: rgba(15, 23, 42, 0.42);
-        z-index: 1500;
     }
 }
 

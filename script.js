@@ -3,33 +3,67 @@
     const siteHeader = document.getElementById("siteHeader") || document.querySelector(".site-header");
     const navMenu = document.getElementById("navMenu");
     const navHamburgerBtn = document.getElementById("navHamburgerBtn");
+    const navHamburgerIcon = document.getElementById("navHamburgerIcon");
     const navCloseBtn = document.getElementById("navCloseBtn");
     const navBackdrop = document.getElementById("navBackdrop");
     const themeToggleBtn = document.getElementById("themeToggleBtn");
     const themeIcon = document.getElementById("themeIcon");
     const themeLabel = document.getElementById("themeLabel");
 
+    function isDrawerOpen() {
+        return Boolean(navMenu && navMenu.classList.contains("open"));
+    }
+
     function openNavDrawer() {
-        if (navMenu) navMenu.classList.add("open");
+        if (!navMenu) return;
+        navMenu.classList.add("open");
+        navMenu.setAttribute("aria-hidden", "false");
         if (navBackdrop) navBackdrop.classList.add("show");
-        document.body.style.overflow = "hidden";
+        if (navHamburgerBtn) navHamburgerBtn.setAttribute("aria-expanded", "true");
+        if (navHamburgerIcon) navHamburgerIcon.className = "fa-solid fa-xmark";
+        
     }
 
     function closeNavDrawer() {
-        if (navMenu) navMenu.classList.remove("open");
+        if (!navMenu) return;
+        navMenu.classList.remove("open");
+        navMenu.setAttribute("aria-hidden", "true");
         if (navBackdrop) navBackdrop.classList.remove("show");
-        document.body.style.overflow = "";
+        if (navHamburgerBtn) navHamburgerBtn.setAttribute("aria-expanded", "false");
+        if (navHamburgerIcon) navHamburgerIcon.className = "fa-solid fa-bars";
+        
     }
 
     // Page load par drawer hamesha band rahe
     closeNavDrawer();
 
-    if (navHamburgerBtn) navHamburgerBtn.addEventListener("click", openNavDrawer);
+    if (navHamburgerBtn) {
+        navHamburgerBtn.addEventListener("click", () => {
+            if (isDrawerOpen()) {
+                closeNavDrawer();
+            } else {
+                openNavDrawer();
+            }
+        });
+    }
+
     if (navCloseBtn) navCloseBtn.addEventListener("click", closeNavDrawer);
     if (navBackdrop) navBackdrop.addEventListener("click", closeNavDrawer);
 
-    document.querySelectorAll(".nav-link").forEach((link) => {
+    document.querySelectorAll("#navMenu .nav-link").forEach((link) => {
         link.addEventListener("click", closeNavDrawer);
+    });
+
+    document.addEventListener("keydown", (event) => {
+        if (event.key === "Escape" && isDrawerOpen()) {
+            closeNavDrawer();
+        }
+    });
+
+    window.addEventListener("resize", () => {
+        if (window.innerWidth > 920 && isDrawerOpen()) {
+            closeNavDrawer();
+        }
     });
 
     function syncThemeLabel() {
@@ -64,7 +98,8 @@
 
     function handleNavbarScroll() {
         if (!siteHeader) return;
-        if (window.scrollY > 35) {
+        const currentScroll = window.scrollY || window.pageYOffset || 0;
+        if (currentScroll > 35) {
             siteHeader.classList.add("scrolled");
         } else {
             siteHeader.classList.remove("scrolled");
@@ -74,6 +109,7 @@
     window.addEventListener("scroll", handleNavbarScroll, { passive: true });
     handleNavbarScroll();
 })();
+
 
 // ================= HERO AUTOMATIC SLIDER + HOVER ARROW SWITCH =================
 const heroSlides = document.querySelectorAll(".hero-slide");
