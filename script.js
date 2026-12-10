@@ -110,7 +110,69 @@
     handleNavbarScroll();
 })();
 
+/* ================= PREMIUM GLASS PRELOADER LOGIC ================= */
+(function initRootsPreloader() {
+    const preloader = document.getElementById("rootsPreloader");
+    const barFill = document.getElementById("preloaderBarFill");
+    const percentText = document.getElementById("preloaderPercent");
 
+    if (!preloader) return;
+
+    document.body.style.overflow = "hidden";
+
+    const minDisplayTime = 1350; // ~1.35s me smooth aur fast complete hoga
+    const maxDisplayTime = 2400; // Kisi bhi halat me 2.4s se zyada nahi rukega
+    const startTime = performance.now();
+    let isWindowLoaded = document.readyState === "complete";
+    let isHidden = false;
+
+    window.addEventListener("load", () => {
+        isWindowLoaded = true;
+    });
+
+    function closePreloader() {
+        if (isHidden) return;
+        isHidden = true;
+
+        preloader.classList.add("is-hidden");
+        preloader.setAttribute("aria-hidden", "true");
+        document.body.style.overflow = "";
+
+        setTimeout(() => {
+            if (preloader.parentNode) {
+                preloader.parentNode.removeChild(preloader);
+            }
+        }, 480);
+    }
+
+    function updateProgress(now) {
+        const elapsed = now - startTime;
+        let timeProgress = Math.min((elapsed / minDisplayTime) * 100, 100);
+
+        if (!isWindowLoaded && elapsed < maxDisplayTime && timeProgress > 92) {
+            timeProgress = 92;
+        }
+
+        const displayPercent = Math.floor(timeProgress);
+
+        if (barFill) {
+            barFill.style.width = `${displayPercent}%`;
+        }
+        if (percentText) {
+            percentText.textContent = `${displayPercent}%`;
+        }
+
+        if (displayPercent >= 100 || elapsed >= maxDisplayTime) {
+            if (barFill) barFill.style.width = "100%";
+            if (percentText) percentText.textContent = "100%";
+            setTimeout(closePreloader, 140);
+        } else {
+            requestAnimationFrame(updateProgress);
+        }
+    }
+
+    requestAnimationFrame(updateProgress);
+})();
 // ================= HERO AUTOMATIC SLIDER + HOVER ARROW SWITCH =================
 const heroSlides = document.querySelectorAll(".hero-slide");
 const heroSlider = document.getElementById("heroSlider");
