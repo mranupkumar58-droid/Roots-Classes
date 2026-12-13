@@ -1,0 +1,689 @@
+// navbar
+    (function initPageShell() {
+            const siteHeader = document.getElementById("siteHeader") || document.querySelector(".site-header");
+            const navMenu = document.getElementById("navMenu");
+            const navHamburgerBtn = document.getElementById("navHamburgerBtn");
+            const navHamburgerIcon = document.getElementById("navHamburgerIcon");
+            const navCloseBtn = document.getElementById("navCloseBtn");
+            const navBackdrop = document.getElementById("navBackdrop");
+            const themeToggleBtn = document.getElementById("themeToggleBtn");
+            const themeIcon = document.getElementById("themeIcon");
+            const themeLabel = document.getElementById("themeLabel");
+            const footerYearEl = document.getElementById("footerYear");
+
+            function isDrawerOpen() {
+                return Boolean(navMenu && navMenu.classList.contains("open"));
+            }
+
+            function openNavDrawer() {
+                if (!navMenu) return;
+                navMenu.classList.add("open");
+                navMenu.setAttribute("aria-hidden", "false");
+                if (navBackdrop) navBackdrop.classList.add("show");
+                if (navHamburgerBtn) navHamburgerBtn.setAttribute("aria-expanded", "true");
+                if (navHamburgerIcon) navHamburgerIcon.className = "fa-solid fa-xmark";
+                
+            }
+
+            function closeNavDrawer() {
+                if (!navMenu) return;
+                navMenu.classList.remove("open");
+                navMenu.setAttribute("aria-hidden", "true");
+                if (navBackdrop) navBackdrop.classList.remove("show");
+                if (navHamburgerBtn) navHamburgerBtn.setAttribute("aria-expanded", "false");
+                if (navHamburgerIcon) navHamburgerIcon.className = "fa-solid fa-bars";
+               
+            }
+
+            closeNavDrawer();
+
+            if (navHamburgerBtn) {
+                navHamburgerBtn.addEventListener("click", () => {
+                    if (isDrawerOpen()) {
+                        closeNavDrawer();
+                    } else {
+                        openNavDrawer();
+                    }
+                });
+            }
+            if (navCloseBtn) navCloseBtn.addEventListener("click", closeNavDrawer);
+            if (navBackdrop) navBackdrop.addEventListener("click", closeNavDrawer);
+            document.querySelectorAll("#navMenu .nav-link").forEach((link) => link.addEventListener("click", closeNavDrawer));
+
+            document.addEventListener("keydown", (event) => {
+                if (event.key === "Escape" && isDrawerOpen()) closeNavDrawer();
+            });
+
+            window.addEventListener("resize", () => {
+                if (window.innerWidth > 920 && isDrawerOpen()) closeNavDrawer();
+            });
+
+            function syncThemeLabel() {
+                const isDark = document.body.classList.contains("dark-mode") || document.documentElement.getAttribute("data-theme") === "dark";
+                if (themeIcon) themeIcon.className = isDark ? "fa-solid fa-sun" : "fa-solid fa-moon";
+                if (themeLabel) themeLabel.textContent = isDark ? "Light" : "Dark";
+            }
+
+            if (themeToggleBtn) {
+                themeToggleBtn.addEventListener("click", () => {
+                    document.body.classList.toggle("dark-mode");
+                    const nowDark = document.body.classList.contains("dark-mode");
+                    document.documentElement.setAttribute("data-theme", nowDark ? "dark" : "light");
+                    localStorage.setItem("rootsTheme", nowDark ? "dark" : "light");
+                    syncThemeLabel();
+                });
+            }
+
+            if (localStorage.getItem("rootsTheme") === "dark") {
+                document.body.classList.add("dark-mode");
+                document.documentElement.setAttribute("data-theme", "dark");
+            }
+            syncThemeLabel();
+
+            function handleNavbarScroll() {
+                if (!siteHeader) return;
+                siteHeader.classList.toggle("scrolled", window.scrollY > 35);
+            }
+
+            window.addEventListener("scroll", handleNavbarScroll, { passive: true });
+            handleNavbarScroll();
+
+            if (footerYearEl) footerYearEl.textContent = new Date().getFullYear();
+        })();
+        
+const rcStudyTree = [
+  {
+    id: "ncert-books",
+    title: "NCERT Books",
+    subtitle: "Class 8 se 12 tak sabhi classes aur subjects ki NCERT books",
+    icon: "📘",
+    children: [
+      {
+        id: "class-8",
+        title: "Class 8",
+        subtitle: "Class 8 NCERT All Subjects",
+        icon: "🎓",
+        children: [
+          {
+            id: "c8-science",
+            title: "Science",
+            subtitle: "Class 8 Science NCERT",
+            icon: "🔬",
+            files: [
+              { name: "Class 8 Science NCERT Book PDF", meta: "PDF • NCERT", url: "https://drive.google.com/file/d/1HFLZ_UfSuyKoraSLdyuhRfoWEfXCkQCp/view?usp=drivesdk" }
+            ]
+          },
+          {
+            id: "c8-maths",
+            title: "Mathematics",
+            subtitle: "Class 8 Mathematics NCERT",
+            icon: "📐",
+            files: [
+              { name: "Class 8 Mathematics NCERT Book PDF", meta: "PDF • NCERT", url: "PASTE_ID_HERE" }
+            ]
+          },
+          {
+            id: "c8-sst",
+            title: "Social Science",
+            subtitle: "Class 8 Social Science NCERT",
+            icon: "🌍",
+            files: [
+              { name: "Class 8 Social Science NCERT Book PDF", meta: "PDF • NCERT", url: "PASTE_ID_HERE" }
+            ]
+          },
+          {
+            id: "c8-hindi",
+            title: "Hindi",
+            subtitle: "Class 8 Hindi NCERT",
+            icon: "📖",
+            files: [
+              { name: "Class 8 Hindi NCERT Book PDF", meta: "PDF • NCERT", url: "PASTE_ID_HERE" }
+            ]
+          },
+          {
+            id: "c8-english",
+            title: "English",
+            subtitle: "Class 8 English NCERT",
+            icon: "🔤",
+            files: [
+              { name: "Class 8 English NCERT Book PDF", meta: "PDF • NCERT", url: "PASTE_ID_HERE" }
+            ]
+          }
+        ]
+      },
+      {
+        id: "class-9",
+        title: "Class 9",
+        subtitle: "Class 9 NCERT All Subjects",
+        icon: "🎓",
+        children: [
+          {
+            id: "c9-science",
+            title: "Science",
+            subtitle: "Class 9 Science NCERT",
+            icon: "🧪",
+            files: [{ name: "Class 9 Science NCERT Book PDF", meta: "PDF • NCERT", url: "PASTE_ID_HERE" }]
+          },
+          {
+            id: "c9-maths",
+            title: "Mathematics",
+            subtitle: "Class 9 Mathematics NCERT",
+            icon: "📐",
+            files: [{ name: "Class 9 Mathematics NCERT Book PDF", meta: "PDF • NCERT", url: "PASTE_ID_HERE" }]
+          },
+          {
+            id: "c9-sst",
+            title: "Social Science",
+            subtitle: "Class 9 Social Science NCERT",
+            icon: "🗺️",
+            files: [{ name: "Class 9 Social Science NCERT Book PDF", meta: "PDF • NCERT", url: "PASTE_ID_HERE" }]
+          },
+          {
+            id: "c9-hindi",
+            title: "Hindi",
+            subtitle: "Class 9 Hindi NCERT",
+            icon: "📖",
+            files: [{ name: "Class 9 Hindi NCERT Book PDF", meta: "PDF • NCERT", url: "PASTE_ID_HERE" }]
+          },
+          {
+            id: "c9-english",
+            title: "English",
+            subtitle: "Class 9 English NCERT",
+            icon: "🔤",
+            files: [{ name: "Class 9 English NCERT Book PDF", meta: "PDF • NCERT", url: "PASTE_ID_HERE" }]
+          }
+        ]
+      },
+      {
+        id: "class-10",
+        title: "Class 10",
+        subtitle: "Class 10 NCERT All Subjects",
+        icon: "🎓",
+        children: [
+          {
+            id: "c10-science",
+            title: "Science",
+            subtitle: "Class 10 Science NCERT",
+            icon: "⚗️",
+            files: [{ name: "Class 10 Science NCERT Book PDF", meta: "PDF • NCERT", url: "PASTE_ID_HERE" }]
+          },
+          {
+            id: "c10-maths",
+            title: "Mathematics",
+            subtitle: "Class 10 Mathematics NCERT",
+            icon: "📐",
+            files: [{ name: "Class 10 Mathematics NCERT Book PDF", meta: "PDF • NCERT", url: "PASTE_ID_HERE" }]
+          },
+          {
+            id: "c10-sst",
+            title: "Social Science",
+            subtitle: "Class 10 Social Science NCERT",
+            icon: "🌍",
+            files: [{ name: "Class 10 Social Science NCERT Book PDF", meta: "PDF • NCERT", url: "PASTE_ID_HERE" }]
+          },
+          {
+            id: "c10-hindi",
+            title: "Hindi",
+            subtitle: "Class 10 Hindi NCERT",
+            icon: "📖",
+            files: [{ name: "Class 10 Hindi NCERT Book PDF", meta: "PDF • NCERT", url: "PASTE_ID_HERE" }]
+          },
+          {
+            id: "c10-english",
+            title: "English",
+            subtitle: "Class 10 English NCERT",
+            icon: "🔤",
+            files: [{ name: "Class 10 English NCERT Book PDF", meta: "PDF • NCERT", url: "PASTE_ID_HERE" }]
+          }
+        ]
+      },
+      {
+        id: "class-11",
+        title: "Class 11",
+        subtitle: "Class 11 NCERT All Subjects",
+        icon: "🎓",
+        children: [
+          {
+            id: "c11-physics",
+            title: "Physics",
+            subtitle: "Class 11 Physics NCERT",
+            icon: "⚡",
+            files: [
+              { name: "Class 11 Physics Part 1 PDF", meta: "PDF • NCERT", url: "PASTE_ID_HERE" },
+              { name: "Class 11 Physics Part 2 PDF", meta: "PDF • NCERT", url: "PASTE_ID_HERE" }
+            ]
+          },
+          {
+            id: "c11-chemistry",
+            title: "Chemistry",
+            subtitle: "Class 11 Chemistry NCERT",
+            icon: "🧪",
+            files: [
+              { name: "Class 11 Chemistry Part 1 PDF", meta: "PDF • NCERT", url: "PASTE_ID_HERE" },
+              { name: "Class 11 Chemistry Part 2 PDF", meta: "PDF • NCERT", url: "PASTE_ID_HERE" }
+            ]
+          },
+          {
+            id: "c11-maths",
+            title: "Mathematics",
+            subtitle: "Class 11 Mathematics NCERT",
+            icon: "📐",
+            files: [{ name: "Class 11 Mathematics NCERT PDF", meta: "PDF • NCERT", url: "PASTE_ID_HERE" }]
+          },
+          {
+            id: "c11-biology",
+            title: "Biology",
+            subtitle: "Class 11 Biology NCERT",
+            icon: "🧬",
+            files: [{ name: "Class 11 Biology NCERT PDF", meta: "PDF • NCERT", url: "PASTE_ID_HERE" }]
+          },
+          {
+            id: "c11-english",
+            title: "English",
+            subtitle: "Class 11 English NCERT",
+            icon: "🔤",
+            files: [{ name: "Class 11 English NCERT PDF", meta: "PDF • NCERT", url: "PASTE_ID_HERE" }]
+          },
+          {
+            id: "c11-hindi",
+            title: "Hindi",
+            subtitle: "Class 11 Hindi NCERT",
+            icon: "📖",
+            files: [{ name: "Class 11 Hindi NCERT PDF", meta: "PDF • NCERT", url: "PASTE_ID_HERE" }]
+          }
+        ]
+      },
+      {
+        id: "class-12",
+        title: "Class 12",
+        subtitle: "Class 12 NCERT All Subjects",
+        icon: "🎓",
+        children: [
+          {
+            id: "c12-physics",
+            title: "Physics",
+            subtitle: "Class 12 Physics NCERT",
+            icon: "⚡",
+            files: [
+              { name: "Class 12 Physics Part 1 PDF", meta: "PDF • NCERT", url: "PASTE_ID_HERE" },
+              { name: "Class 12 Physics Part 2 PDF", meta: "PDF • NCERT", url: "PASTE_ID_HERE" }
+            ]
+          },
+          {
+            id: "c12-chemistry",
+            title: "Chemistry",
+            subtitle: "Class 12 Chemistry NCERT",
+            icon: "🧪",
+            files: [
+              { name: "Class 12 Chemistry Part 1 PDF", meta: "PDF • NCERT", url: "PASTE_ID_HERE" },
+              { name: "Class 12 Chemistry Part 2 PDF", meta: "PDF • NCERT", url: "PASTE_ID_HERE" }
+            ]
+          },
+          {
+            id: "c12-maths",
+            title: "Mathematics",
+            subtitle: "Class 12 Mathematics NCERT",
+            icon: "📐",
+            files: [
+              { name: "Class 12 Maths Part 1 PDF", meta: "PDF • NCERT", url: "PASTE_ID_HERE" },
+              { name: "Class 12 Maths Part 2 PDF", meta: "PDF • NCERT", url: "PASTE_ID_HERE" }
+            ]
+          },
+          {
+            id: "c12-biology",
+            title: "Biology",
+            subtitle: "Class 12 Biology NCERT",
+            icon: "🧬",
+            files: [{ name: "Class 12 Biology NCERT PDF", meta: "PDF • NCERT", url: "PASTE_ID_HERE" }]
+          },
+          {
+            id: "c12-english",
+            title: "English",
+            subtitle: "Class 12 English NCERT",
+            icon: "🔤",
+            files: [{ name: "Class 12 English NCERT PDF", meta: "PDF • NCERT", url: "PASTE_ID_HERE" }]
+          },
+          {
+            id: "c12-hindi",
+            title: "Hindi",
+            subtitle: "Class 12 Hindi NCERT",
+            icon: "📖",
+            files: [{ name: "Class 12 Hindi NCERT PDF", meta: "PDF • NCERT", url: "PASTE_ID_HERE" }]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    id: "model-paper",
+    title: "Model Paper",
+    subtitle: "Class 10 & 12 Model Papers",
+    icon: "📝",
+    children: [
+      {
+        id: "mp-class-12",
+        title: "Class 12 Model Paper",
+        subtitle: "Class 12 Practice Sets",
+        icon: "📄",
+        files: [
+          { name: "Class 12 Physics Model Set 1", meta: "PDF • Model Paper", url: "PASTE_ID_HERE" },
+          { name: "Class 12 Chemistry Model Set 1", meta: "PDF • Model Paper", url: "PASTE_ID_HERE" },
+          { name: "Class 12 Maths Model Set 1", meta: "PDF • Model Paper", url: "PASTE_ID_HERE" }
+        ]
+      },
+      {
+        id: "mp-class-10",
+        title: "Class 10 Model Paper",
+        subtitle: "Class 10 Practice Sets",
+        icon: "📄",
+        files: [
+          { name: "Class 10 Science Model Set 1", meta: "PDF • Model Paper", url: "PASTE_ID_HERE" },
+          { name: "Class 10 Maths Model Set 1", meta: "PDF • Model Paper", url: "PASTE_ID_HERE" }
+        ]
+      }
+    ]
+  },
+  {
+    id: "question-bank",
+    title: "Question Bank",
+    subtitle: "Previous Year Questions & Important Sets",
+    icon: "🗂️",
+    children: [
+      {
+        id: "qb-class-12",
+        title: "Class 12 Question Bank",
+        subtitle: "Class 12 PYQ & VVI Questions",
+        icon: "📌",
+        files: [{ name: "Class 12 Science Question Bank PDF", meta: "PDF • PYQ", url: "PASTE_ID_HERE" }]
+      },
+      {
+        id: "qb-class-10",
+        title: "Class 10 Question Bank",
+        subtitle: "Class 10 PYQ & VVI Questions",
+        icon: "📌",
+        files: [{ name: "Class 10 All Subjects Question Bank PDF", meta: "PDF • PYQ", url: "PASTE_ID_HERE" }]
+      }
+    ]
+  }
+];
+
+let pathStack = [];
+
+const viewIconSvg = `
+  <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+    <circle cx="12" cy="12" r="3"></circle>
+  </svg>
+`;
+
+const downloadIconSvg = `
+  <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+    <polyline points="7 10 12 15 17 10"></polyline>
+    <line x1="12" y1="15" x2="12" y2="3"></line>
+  </svg>
+`;
+
+function extractDriveId(rawUrl) {
+  if (!rawUrl || typeof rawUrl !== "string") return null;
+  const trimmed = rawUrl.trim();
+  if (!trimmed || trimmed === "PASTE_ID_HERE" || trimmed === "#") return null;
+
+  const matchD = trimmed.match(/\/file\/d\/([a-zA-Z0-9_-]+)/);
+  if (matchD && matchD[1]) return matchD[1];
+
+  const matchId = trimmed.match(/[?&]id=([a-zA-Z0-9_-]+)/);
+  if (matchId && matchId[1]) return matchId[1];
+
+  // Agar user ne seedha Drive ID hi paste kiya hai
+  if (/^[a-zA-Z0-9_-]{15,}$/.test(trimmed)) return trimmed;
+
+  return null;
+}
+
+function getDriveUrls(file) {
+  const raw = (file.url || "").trim();
+  const driveId = extractDriveId(raw);
+
+  if (driveId) {
+    return {
+      viewUrl: `https://drive.google.com/file/d/${driveId}/view`,
+      downloadUrl: `https://drive.google.com/uc?export=download&id=${driveId}`
+    };
+  }
+
+  return {
+    viewUrl: raw || "#",
+    downloadUrl: raw || "#"
+  };
+}
+
+function renderPdfRow(file, subtitleText) {
+  const { viewUrl, downloadUrl } = getDriveUrls(file);
+  const isReady = viewUrl !== "#" && !viewUrl.includes("PASTE_ID_HERE");
+
+  return `
+    <div class="rc-sm-file">
+      <div class="rc-sm-file-left">
+        <span class="rc-sm-tag">PDF</span>
+        <div>
+          <div class="rc-sm-file-name">${file.name}</div>
+          <div class="rc-sm-file-meta">${subtitleText || file.meta || "Study Material"}</div>
+        </div>
+      </div>
+      <div class="rc-sm-actions">
+        <a
+          href="${isReady ? viewUrl : "javascript:void(0)"}"
+          ${isReady ? 'target="_blank" rel="noopener"' : 'onclick="alert(\'Is PDF ki Google Drive ID abhi add nahi hui hai.\')"'}
+          class="rc-sm-icon-btn"
+          title="View PDF"
+          aria-label="View PDF"
+        >
+          ${viewIconSvg}
+        </a>
+        <a
+          href="${isReady ? downloadUrl : "javascript:void(0)"}"
+          ${isReady ? 'target="_blank" rel="noopener" download' : 'onclick="alert(\'Is PDF ki Google Drive ID abhi add nahi hui hai.\')"'}
+          class="rc-sm-icon-btn dl"
+          title="Download PDF"
+          aria-label="Download PDF"
+        >
+          ${downloadIconSvg}
+        </a>
+      </div>
+    </div>
+  `;
+}
+
+function getEls() {
+  return {
+    breadcrumbEl: document.getElementById("rcBreadcrumb"),
+    itemsContainerEl: document.getElementById("rcItemsContainer"),
+    searchInputEl: document.getElementById("rcSearchInput")
+  };
+}
+
+function getCurrentFolders() {
+  if (pathStack.length === 0) return rcStudyTree;
+  return pathStack[pathStack.length - 1].children || [];
+}
+
+function getCurrentFiles() {
+  if (pathStack.length === 0) return [];
+  return pathStack[pathStack.length - 1].files || [];
+}
+
+function countSubItems(folder) {
+  const fCount = folder.children ? folder.children.length : 0;
+  const pCount = folder.files ? folder.files.length : 0;
+  const parts = [];
+  if (fCount) parts.push(`${fCount} folder${fCount > 1 ? "s" : ""}`);
+  if (pCount) parts.push(`${pCount} PDF${pCount > 1 ? "s" : ""}`);
+  return parts.join(" • ") || "Empty";
+}
+
+function openFolderById(id) {
+  const target = getCurrentFolders().find((item) => item.id === id);
+  if (!target) return;
+  pathStack.push(target);
+  const { searchInputEl } = getEls();
+  if (searchInputEl) searchInputEl.value = "";
+  renderView();
+}
+
+function jumpToLevel(index) {
+  pathStack = index < 0 ? [] : pathStack.slice(0, index + 1);
+  const { searchInputEl } = getEls();
+  if (searchInputEl) searchInputEl.value = "";
+  renderView();
+}
+
+function renderBreadcrumb() {
+  const { breadcrumbEl } = getEls();
+  if (!breadcrumbEl) return;
+
+  let html = `<button type="button" class="rc-sm-crumb ${pathStack.length === 0 ? "active" : ""}" onclick="jumpToLevel(-1)">All Materials</button>`;
+  pathStack.forEach((node, idx) => {
+    const isLast = idx === pathStack.length - 1;
+    html += `<span class="rc-sm-sep">/</span>`;
+    html += `<button type="button" class="rc-sm-crumb ${isLast ? "active" : ""}" onclick="jumpToLevel(${idx})">${node.title}</button>`;
+  });
+  breadcrumbEl.innerHTML = html;
+}
+
+function renderView() {
+  renderBreadcrumb();
+  const { itemsContainerEl } = getEls();
+  if (!itemsContainerEl) return;
+
+  const folders = getCurrentFolders();
+  const files = getCurrentFiles();
+  let html = "";
+
+  if (pathStack.length > 0) {
+    html += `<button type="button" class="rc-sm-back" onclick="jumpToLevel(${pathStack.length - 2})">← Back</button>`;
+  }
+
+  if (folders.length > 0) {
+    html += `<div class="rc-sm-grid">` + folders.map((f) => `
+      <div class="rc-sm-card" onclick="openFolderById('${f.id}')">
+        <div class="rc-sm-icon">${f.icon || "📁"}</div>
+        <div class="rc-sm-body">
+          <h3 class="rc-sm-title">${f.title}</h3>
+          <p class="rc-sm-sub">${f.subtitle || ""}</p>
+          <span class="rc-sm-count">${countSubItems(f)}</span>
+        </div>
+        <div class="rc-sm-arrow">›</div>
+      </div>
+    `).join("") + `</div>`;
+  }
+
+  if (files.length > 0) {
+    html += `<div class="rc-sm-files">` + files.map((file) => renderPdfRow(file)).join("") + `</div>`;
+  }
+
+  if (folders.length === 0 && files.length === 0) {
+    html += `<div class="rc-sm-empty">Is folder mein abhi files add nahi hui hain.</div>`;
+  }
+
+  itemsContainerEl.innerHTML = html;
+}
+
+function collectMatches(nodes, trail, query, results) {
+  for (const node of nodes) {
+    const nextTrail = [...trail, node.title];
+    if (node.title.toLowerCase().includes(query) || (node.subtitle || "").toLowerCase().includes(query)) {
+      results.push({ kind: "folder", node, trail: nextTrail });
+    }
+    if (node.files) {
+      for (const file of node.files) {
+        if (file.name.toLowerCase().includes(query)) {
+          results.push({ kind: "file", file, trail: nextTrail });
+        }
+      }
+    }
+    if (node.children) {
+      collectMatches(node.children, nextTrail, query, results);
+    }
+  }
+}
+
+function handleSearch(rawQuery) {
+  const q = rawQuery.trim().toLowerCase();
+  const { breadcrumbEl, itemsContainerEl } = getEls();
+
+  if (!q) {
+    renderView();
+    return;
+  }
+
+  const matches = [];
+  collectMatches(rcStudyTree, [], q, matches);
+  if (breadcrumbEl) {
+    breadcrumbEl.innerHTML = `<span class="rc-sm-crumb active">Search: "${rawQuery}"</span>`;
+  }
+
+  if (!itemsContainerEl) return;
+
+  if (matches.length === 0) {
+    itemsContainerEl.innerHTML = `<div class="rc-sm-empty">"${rawQuery}" ke liye koi result nahi mila.</div>`;
+    return;
+  }
+
+  itemsContainerEl.innerHTML = `<div class="rc-sm-files">` + matches.map((m) => {
+    if (m.kind === "file") {
+      return renderPdfRow(m.file, m.trail.join(" / "));
+    }
+    return `
+      <div class="rc-sm-file" onclick="openFolderByTrail(${JSON.stringify(m.trail).replace(/"/g, "&quot;")})">
+        <div class="rc-sm-file-left">
+          <span class="rc-sm-tag folder">FOLDER</span>
+          <div>
+            <div class="rc-sm-file-name">${m.node.title}</div>
+            <div class="rc-sm-file-meta">${m.trail.join(" / ")}</div>
+          </div>
+        </div>
+        <span class="rc-sm-open">Open ›</span>
+      </div>
+    `;
+  }).join("") + `</div>`;
+}
+
+function openFolderByTrail(trail) {
+  let currentList = rcStudyTree;
+  const nextStack = [];
+  for (const title of trail) {
+    const found = currentList.find((n) => n.title === title);
+    if (!found) break;
+    nextStack.push(found);
+    currentList = found.children || [];
+  }
+  pathStack = nextStack;
+  const { searchInputEl } = getEls();
+  if (searchInputEl) searchInputEl.value = "";
+  renderView();
+}
+
+if (document.readyState === "loading") {
+  document.addEventListener("DOMContentLoaded", renderView);
+} else {
+  renderView();
+}
+
+/* =========================================================
+   JAVASCRIPT CODE: CTA Section Smooth Navigation Guard
+   File: study-materials.js (Sabse neeche add karein)
+========================================================= */
+(function initRootsCtaSection() {
+  const section = document.getElementById("rcJourneyCtaSection");
+  if (!section) return;
+
+  section.querySelectorAll("a.rc-cta-btn").forEach((link) => {
+    link.addEventListener("click", () => {
+      try {
+        sessionStorage.setItem("rcLastFrom", "study-materials");
+      } catch (_) {}
+    });
+  });
+})();
+/* ================= END OF JAVASCRIPT CODE ================= */
