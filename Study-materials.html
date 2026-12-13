@@ -564,7 +564,7 @@
   border: 1px solid var(--border-color, #e2e8f0);
   border-radius: 18px;
   padding: 24px 26px;
-  box-shadow: 0 10px 28px rgba(15, 23, 42, 0.06);
+  box-shadow: 0 10px 28px rgba(15, 23, 42, 0.08);
 }
 
 .rc-cta-content {
@@ -579,7 +579,7 @@
   text-transform: uppercase;
   padding: 4px 10px;
   border-radius: 999px;
-  background: rgba(79, 70, 229, 0.12);
+  background: rgba(79, 70, 229, 0.14);
   color: #4f46e5;
   margin-bottom: 8px;
 }
@@ -589,13 +589,14 @@
   font-size: 22px;
   font-weight: 800;
   line-height: 1.25;
+  color: var(--text-color, #0f172a);
 }
 
 .rc-cta-sub {
   margin: 0;
   font-size: 14px;
   line-height: 1.55;
-  opacity: 0.85;
+  color: var(--text-muted, #475569);
 }
 
 .rc-cta-actions {
@@ -641,7 +642,62 @@
 }
 
 .rc-cta-btn-secondary:hover {
-  background: rgba(148, 163, 184, 0.12);
+  background: rgba(148, 163, 184, 0.14);
+}
+
+/* Explicit Dark Mode Support (Class / Attribute / System) */
+body.dark .rc-cta-card,
+body.dark-mode .rc-cta-card,
+html.dark .rc-cta-card,
+html.dark-mode .rc-cta-card,
+[data-theme="dark"] .rc-cta-card {
+  background: #111827;
+  color: #f8fafc;
+  border-color: #1f2937;
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.45);
+}
+
+body.dark .rc-cta-badge,
+body.dark-mode .rc-cta-badge,
+html.dark .rc-cta-badge,
+html.dark-mode .rc-cta-badge,
+[data-theme="dark"] .rc-cta-badge {
+  background: rgba(129, 140, 248, 0.18);
+  color: #a5b4fc;
+}
+
+body.dark .rc-cta-title,
+body.dark-mode .rc-cta-title,
+html.dark .rc-cta-title,
+html.dark-mode .rc-cta-title,
+[data-theme="dark"] .rc-cta-title {
+  color: #f8fafc;
+}
+
+body.dark .rc-cta-sub,
+body.dark-mode .rc-cta-sub,
+html.dark .rc-cta-sub,
+html.dark-mode .rc-cta-sub,
+[data-theme="dark"] .rc-cta-sub {
+  color: #cbd5e1;
+}
+
+body.dark .rc-cta-btn-secondary,
+body.dark-mode .rc-cta-btn-secondary,
+html.dark .rc-cta-btn-secondary,
+html.dark-mode .rc-cta-btn-secondary,
+[data-theme="dark"] .rc-cta-btn-secondary {
+  background: #1f2937;
+  color: #f8fafc;
+  border-color: #374151;
+}
+
+body.dark .rc-cta-btn-secondary:hover,
+body.dark-mode .rc-cta-btn-secondary:hover,
+html.dark .rc-cta-btn-secondary:hover,
+html.dark-mode .rc-cta-btn-secondary:hover,
+[data-theme="dark"] .rc-cta-btn-secondary:hover {
+  background: #374151;
 }
 
 @media (max-width: 820px) {
