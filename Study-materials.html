@@ -6,6 +6,22 @@
     <title>Study-Materials</title>
     <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+<script>
+(function () {
+    try {
+        if (localStorage.getItem("rootsTheme") === "dark") {
+            document.documentElement.classList.add("dark-mode", "dark");
+            document.documentElement.setAttribute("data-theme", "dark");
+            if (document.body) {
+                document.body.classList.add("dark-mode", "dark");
+            }
+        } else {
+            document.documentElement.setAttribute("data-theme", "light");
+        }
+    } catch (e) {}
+})();
+</script>
 <style>   
   :root {
     --bg-gradient: linear-gradient(135deg, #f8fafc 0%, #eff6ff 55%, #fdf4ff 100%);
