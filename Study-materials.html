@@ -7,14 +7,27 @@
     <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 
-<script>
+    <script>
 (function () {
     try {
         if (localStorage.getItem("rootsTheme") === "dark") {
-            document.documentElement.classList.add("dark-mode", "dark");
-            document.documentElement.setAttribute("data-theme", "dark");
-            if (document.body) {
-                document.body.classList.add("dark-mode", "dark");
+            var html = document.documentElement;
+            html.classList.add("dark-mode", "dark");
+            html.setAttribute("data-theme", "dark");
+
+            var applyBodyDark = function () {
+                if (document.body) {
+                    document.body.classList.add("dark-mode", "dark");
+                    return true;
+                }
+                return false;
+            };
+
+            if (!applyBodyDark()) {
+                var obs = new MutationObserver(function () {
+                    if (applyBodyDark()) obs.disconnect();
+                });
+                obs.observe(html, { childList: true, subtree: true });
             }
         } else {
             document.documentElement.setAttribute("data-theme", "light");
