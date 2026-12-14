@@ -110,7 +110,7 @@ const rcStudyTree = [
             subtitle: "Class 8 Science NCERT",
             icon: "🔬",
             files: [
-              { name: "Class 8 Science NCERT Book PDF", meta: "PDF • NCERT", url: "https://drive.google.com/file/d/1HFLZ_UfSuyKoraSLdyuhRfoWEfXCkQCp/view?usp=drivesdk" }
+              { name: "Class 8 Science NCERT Book PDF", meta: "PDF • NCERT", url: "" }
             ]
           },
           {

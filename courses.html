@@ -104,16 +104,23 @@
         }
 
 /* ==================== COURSES HERO =================== */
-@keyframes coursesHeroFadeUp { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: translateY(0); } }
-.courses-hero { position: relative; padding: 3.3rem 4% 2rem; text-align: center; overflow: hidden; background: radial-gradient(circle at 22% 18%, rgba(37, 99, 235, 0.14), transparent 44%), radial-gradient(circle at 78% 22%, rgba(192, 38, 211, 0.12), transparent 44%); }
-.courses-hero-box { max-width: 740px; margin: 0 auto; position: relative; z-index: 2; animation: coursesHeroFadeUp 0.65s cubic-bezier(0.22, 1, 0.36, 1) both; }
-.courses-hero-tag { display: inline-flex; align-items: center; gap: 7px; padding: 0.32rem 0.9rem; border-radius: 999px; background: rgba(37, 99, 235, 0.1); border: 1px solid rgba(37, 99, 235, 0.22); color: var(--primary-blue); font-size: 0.74rem; font-weight: 700; margin-bottom: 0.8rem; }
-.courses-hero h1 { font-size: 2.65rem; font-weight: 800; letter-spacing: -0.025em; line-height: 1.14; color: var(--text-main); margin-bottom: 0.8rem; }
-.courses-hero h1 span { background: linear-gradient(135deg, var(--primary-blue), var(--accent-pink)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
-.courses-hero-divider { width: 64px; height: 3.5px; border-radius: 999px; margin: 0 auto 0.9rem; background: linear-gradient(90deg, var(--primary-blue), var(--accent-pink)); }
-.courses-sub-primary { font-size: 1.02rem; font-weight: 600; color: var(--text-main); line-height: 1.55; margin-bottom: 0.35rem; }
-.courses-sub-secondary { font-size: 0.88rem; color: var(--text-muted); line-height: 1.55; }
+@keyframes coursesHeroReveal { 0% { opacity: 0; transform: translateY(18px) scale(0.99); } 100% { opacity: 1; transform: translateY(0) scale(1); } }
+@keyframes coursesHeroTagIn { 0% { opacity: 0; transform: translateY(10px); letter-spacing: 0.04em; } 100% { opacity: 1; transform: translateY(0); letter-spacing: normal; } }
+@keyframes coursesHeroLineSweep { 0% { opacity: 0; transform: scaleX(0.25); } 100% { opacity: 1; transform: scaleX(1); } }
+@keyframes coursesHeroAmbientDrift { 0%, 100% { transform: translate3d(0, 0, 0) scale(1); opacity: 0.85; } 50% { transform: translate3d(18px, -10px, 0) scale(1.06); opacity: 1; } }
+@keyframes coursesHeroGradientFlow { 0%, 100% { background-position: 0% 50%; } 50% { background-position: 100% 50%; } }
+.courses-hero { position: relative; padding: 3.3rem 4% 2rem; text-align: center; overflow: hidden; isolation: isolate; background: radial-gradient(circle at 22% 18%, rgba(37, 99, 235, 0.14), transparent 44%), radial-gradient(circle at 78% 22%, rgba(192, 38, 211, 0.12), transparent 44%); }
+.courses-hero::before { content: ""; position: absolute; inset: -20%; z-index: 0; pointer-events: none; background: radial-gradient(circle at 28% 26%, rgba(37, 99, 235, 0.16), transparent 42%), radial-gradient(circle at 72% 24%, rgba(192, 38, 211, 0.14), transparent 42%); filter: blur(22px); animation: coursesHeroAmbientDrift 10s ease-in-out infinite; }
+.courses-hero-box { max-width: 740px; margin: 0 auto; position: relative; z-index: 2; }
+.courses-hero-tag { display: inline-flex; align-items: center; gap: 7px; padding: 0.34rem 0.95rem; border-radius: 999px; background: rgba(37, 99, 235, 0.1); border: 1px solid rgba(37, 99, 235, 0.24); color: var(--primary-blue); font-size: 0.74rem; font-weight: 700; margin-bottom: 0.85rem; backdrop-filter: blur(6px); transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.25s ease, background-color 0.25s ease; animation: coursesHeroTagIn 0.55s cubic-bezier(0.22, 1, 0.36, 1) 0.06s both; }
+.courses-hero-tag:hover { transform: translateY(-2px); border-color: rgba(37, 99, 235, 0.45); background: rgba(37, 99, 235, 0.15); }
+.courses-hero h1 { font-size: 2.65rem; font-weight: 800; letter-spacing: -0.025em; line-height: 1.14; color: var(--text-main); margin-bottom: 0.85rem; animation: coursesHeroReveal 0.7s cubic-bezier(0.22, 1, 0.36, 1) 0.14s both; }
+.courses-hero h1 span { background: linear-gradient(120deg, var(--primary-blue), var(--accent-pink), var(--primary-blue)); background-size: 200% 200%; -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; animation: coursesHeroGradientFlow 6s ease-in-out infinite; }
+.courses-hero-divider { width: 64px; height: 3.5px; border-radius: 999px; margin: 0 auto 0.95rem; background: linear-gradient(90deg, var(--primary-blue), var(--accent-pink)); transform-origin: center; animation: coursesHeroLineSweep 0.65s cubic-bezier(0.22, 1, 0.36, 1) 0.24s both; }
+.courses-sub-primary { font-size: 1.02rem; font-weight: 600; color: var(--text-main); line-height: 1.55; margin-bottom: 0.35rem; animation: coursesHeroReveal 0.65s cubic-bezier(0.22, 1, 0.36, 1) 0.32s both; }
+.courses-sub-secondary { font-size: 0.88rem; color: var(--text-muted); line-height: 1.55; animation: coursesHeroReveal 0.65s cubic-bezier(0.22, 1, 0.36, 1) 0.4s both; }
 @media (max-width: 640px) { .courses-hero h1 { font-size: 2rem; } }
+@media (prefers-reduced-motion: reduce) { .courses-hero::before, .courses-hero-tag, .courses-hero h1, .courses-hero h1 span, .courses-hero-divider, .courses-sub-primary, .courses-sub-secondary { animation: none !important; transition: none !important; } }
 
 /* ================= COURSES SECTION & JOIN NOW POPUP ================= */
 .class-programs-section { padding: 0.6rem 4% 3rem; }
@@ -124,35 +131,47 @@
 .class-tab-btn.active { background: linear-gradient(135deg, #2563eb, #1d4ed8); color: #ffffff; border-color: transparent; box-shadow: 0 8px 18px rgba(37, 99, 235, 0.24); }
 
 .class-cards-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.15rem; align-items: start; }
-.class-box { background: var(--card-bg); border: 1px solid var(--border-color); border-radius: 20px; padding: 1.35rem; display: flex; flex-direction: column; box-shadow: 0 10px 26px rgba(15, 23, 42, 0.05); transition: transform 0.24s ease, border-color 0.24s ease, box-shadow 0.24s ease; }
-.class-box:hover { transform: translateY(-4px); border-color: rgba(37, 99, 235, 0.35); box-shadow: 0 16px 34px rgba(15, 23, 42, 0.1); }
+.class-box { background: var(--card-bg); border: 1px solid var(--border-color); border-radius: 18px; padding: 1.25rem; display: flex; flex-direction: column; box-shadow: 0 8px 22px rgba(15, 23, 42, 0.05); transition: transform 0.22s ease, border-color 0.22s ease, box-shadow 0.22s ease; }
+.class-box:hover { transform: translateY(-3px); border-color: rgba(37, 99, 235, 0.35); box-shadow: 0 14px 30px rgba(15, 23, 42, 0.09); }
 .class-box.hidden { display: none; }
-.class-box.popular { border-color: rgba(37, 99, 235, 0.3); }
+.class-box.popular { border-color: rgba(37, 99, 235, 0.32); }
 .class-box.computer-page-card { border-color: rgba(22, 163, 74, 0.35); }
 
-.class-box-head { display: flex; align-items: center; justify-content: space-between; gap: 0.5rem; margin-bottom: 0.65rem; }
-.class-level-chip { display: inline-flex; align-items: center; padding: 0.24rem 0.68rem; border-radius: 999px; background: rgba(37, 99, 235, 0.11); color: var(--primary-blue); font-size: 0.7rem; font-weight: 700; }
+.class-box-head { display: flex; align-items: center; justify-content: space-between; gap: 0.5rem; margin-bottom: 0.6rem; }
+.class-level-chip { display: inline-flex; align-items: center; padding: 0.22rem 0.65rem; border-radius: 999px; background: rgba(37, 99, 235, 0.11); color: var(--primary-blue); font-size: 0.7rem; font-weight: 700; }
 .class-level-chip.highlight { background: rgba(192, 38, 211, 0.12); color: var(--accent-pink); }
 .class-level-chip.green { background: rgba(22, 163, 74, 0.14); color: #16a34a; }
-.class-session-pill { display: inline-flex; align-items: center; gap: 5px; font-size: 0.72rem; font-weight: 700; color: var(--text-muted); background: var(--bg-gradient); border: 1px solid var(--border-color); padding: 0.22rem 0.6rem; border-radius: 999px; }
-.class-title-row { display: flex; align-items: center; justify-content: space-between; gap: 0.5rem; margin-bottom: 0.2rem; }
-.class-box h3 { font-size: 1.3rem; font-weight: 800; color: var(--text-main); }
-.class-rating-badge { display: inline-flex; align-items: center; gap: 4px; padding: 0.22rem 0.58rem; border-radius: 999px; background: rgba(245, 158, 11, 0.14); color: #d97706; font-size: 0.75rem; font-weight: 800; flex-shrink: 0; }
-.class-subtitle { font-size: 0.8rem; font-weight: 700; color: var(--primary-blue); margin-bottom: 0.5rem; }
-.class-summary { font-size: 0.84rem; color: var(--text-muted); line-height: 1.5; margin-bottom: 0.75rem; }
+.class-session-pill { display: inline-flex; align-items: center; gap: 5px; font-size: 0.72rem; font-weight: 700; color: var(--text-muted); background: var(--bg-gradient); border: 1px solid var(--border-color); padding: 0.2rem 0.58rem; border-radius: 999px; }
 
-.class-stats-strip { display: flex; flex-wrap: wrap; gap: 0.45rem; margin-bottom: 0.7rem; }
-.class-stats-strip span { display: inline-flex; align-items: center; gap: 5px; font-size: 0.73rem; font-weight: 700; color: var(--text-main); background: var(--bg-gradient); border: 1px solid var(--border-color); padding: 0.28rem 0.62rem; border-radius: 8px; }
+.class-title-row { display: flex; align-items: center; justify-content: space-between; gap: 0.5rem; margin-bottom: 0.2rem; }
+.class-box h3 { font-size: 1.24rem; font-weight: 800; color: var(--text-main); line-height: 1.25; }
+.class-rating-badge { display: inline-flex; align-items: center; gap: 4px; padding: 0.2rem 0.55rem; border-radius: 999px; background: rgba(245, 158, 11, 0.14); color: #d97706; font-size: 0.74rem; font-weight: 800; flex-shrink: 0; }
+.class-subtitle { font-size: 0.79rem; font-weight: 700; color: var(--primary-blue); margin-bottom: 0.45rem; }
+.class-summary { font-size: 0.83rem; color: var(--text-muted); line-height: 1.48; margin-bottom: 0.7rem; }
+
+.class-stats-strip { display: flex; flex-wrap: wrap; gap: 0.42rem; margin-bottom: 0.65rem; }
+.class-stats-strip span { display: inline-flex; align-items: center; gap: 5px; font-size: 0.72rem; font-weight: 700; color: var(--text-main); background: var(--bg-gradient); border: 1px solid var(--border-color); padding: 0.26rem 0.58rem; border-radius: 8px; }
 .class-stats-strip i { color: var(--primary-blue); }
 
-.class-syllabus-toggle { font-family: inherit; width: 100%; display: flex; align-items: center; justify-content: space-between; padding: 0.5rem 0.72rem; border-radius: 10px; border: 1px dashed var(--border-color); background: transparent; color: var(--text-main); font-size: 0.78rem; font-weight: 700; cursor: pointer; margin-bottom: 0.5rem; }
+.course-fee-strip { display: flex; align-items: center; justify-content: space-between; gap: 0.5rem; padding: 0.45rem 0.68rem; margin-bottom: 0.65rem; border-radius: 10px; background: rgba(22, 163, 74, 0.08); border: 1px dashed rgba(22, 163, 74, 0.35); }
+.fee-amounts { display: flex; align-items: baseline; gap: 0.45rem; }
+.fee-now { font-size: 1.02rem; font-weight: 800; color: #16a34a; }
+.fee-old { font-size: 0.78rem; font-weight: 600; color: var(--text-muted); text-decoration: line-through; }
+.fee-discount-tag { font-size: 0.69rem; font-weight: 800; padding: 0.18rem 0.5rem; border-radius: 999px; background: rgba(22, 163, 74, 0.15); color: #15803d; flex-shrink: 0; }
+
+.class-meta-note { display: flex; align-items: center; justify-content: space-between; gap: 0.4rem; font-size: 0.72rem; font-weight: 700; color: var(--text-muted); padding: 0.42rem 0.1rem; border-top: 1px solid var(--border-color); margin-bottom: 0.55rem; }
+.class-meta-note span:first-child { display: inline-flex; align-items: center; gap: 5px; color: var(--text-main); }
+.class-meta-note i { color: #16a34a; }
+
+.class-syllabus-toggle { font-family: inherit; width: 100%; display: flex; align-items: center; justify-content: space-between; padding: 0.48rem 0.7rem; border-radius: 10px; border: 1px dashed var(--border-color); background: transparent; color: var(--text-main); font-size: 0.77rem; font-weight: 700; cursor: pointer; margin-bottom: 0.5rem; transition: border-color 0.2s ease, background 0.2s ease; }
+.class-syllabus-toggle:hover { border-color: rgba(37, 99, 235, 0.45); background: rgba(37, 99, 235, 0.04); }
 .class-syllabus-toggle i { transition: transform 0.22s ease; }
 .class-syllabus-toggle[aria-expanded="true"] i { transform: rotate(180deg); }
-.class-syllabus-panel { display: none; padding: 0.62rem 0.72rem; border-radius: 10px; background: var(--bg-gradient); border: 1px solid var(--border-color); font-size: 0.78rem; color: var(--text-muted); line-height: 1.46; margin-bottom: 0.7rem; }
+.class-syllabus-panel { display: none; padding: 0.6rem 0.7rem; border-radius: 10px; background: var(--bg-gradient); border: 1px solid var(--border-color); font-size: 0.77rem; color: var(--text-muted); line-height: 1.45; margin-bottom: 0.65rem; }
 .class-syllabus-panel.open { display: block; }
-.class-syllabus-panel p + p { margin-top: 0.3rem; }
+.class-syllabus-panel p + p { margin-top: 0.28rem; }
 
-.class-action-btn { font-family: inherit; width: 100%; display: inline-flex; align-items: center; justify-content: center; gap: 7px; padding: 0.64rem 1rem; border-radius: 12px; border: none; background: linear-gradient(135deg, #2563eb, #1d4ed8); color: #ffffff; font-size: 0.82rem; font-weight: 700; text-decoration: none; cursor: pointer; transition: transform 0.2s ease, box-shadow 0.2s ease; }
+.class-action-btn { font-family: inherit; width: 100%; display: inline-flex; align-items: center; justify-content: center; gap: 7px; padding: 0.62rem 1rem; border-radius: 12px; border: none; background: linear-gradient(135deg, #2563eb, #1d4ed8); color: #ffffff; font-size: 0.82rem; font-weight: 700; text-decoration: none; cursor: pointer; transition: transform 0.2s ease, box-shadow 0.2s ease; }
 .class-action-btn:hover { transform: translateY(-2px); box-shadow: 0 10px 20px rgba(37, 99, 235, 0.25); }
 .class-action-btn.computer-btn { background: linear-gradient(135deg, #16a34a, #15803d); }
 .class-action-btn.computer-btn:hover { box-shadow: 0 10px 20px rgba(22, 163, 74, 0.25); }
@@ -162,36 +181,32 @@
 .board-empty-box h3 { font-size: 1.1rem; font-weight: 800; color: var(--text-main); margin-bottom: 0.25rem; }
 .board-empty-box p { font-size: 0.84rem; max-width: 460px; margin: 0 auto; line-height: 1.5; }
 
-.join-modal-overlay { position: fixed; inset: 0; z-index: 5000; display: none; align-items: center; justify-content: center; padding: 1rem; background: rgba(15, 23, 42, 0.65); backdrop-filter: blur(5px); }
+.join-modal-overlay { position: fixed; inset: 0; z-index: 5000; display: none; align-items: center; justify-content: center; padding: 1.25rem; background: rgba(15, 23, 42, 0.68); backdrop-filter: blur(6px); }
 .join-modal-overlay.show { display: flex; }
-.join-modal-card { position: relative; width: 100%; max-width: 450px; max-height: 92vh; overflow-y: auto; background: var(--card-bg); border: 1px solid var(--border-color); border-radius: 22px; padding: 1.4rem; box-shadow: 0 24px 55px rgba(15, 23, 42, 0.35); }
-.join-modal-close { position: absolute; top: 14px; right: 14px; width: 32px; height: 32px; border-radius: 9px; border: 1px solid var(--border-color); background: var(--bg-gradient); color: var(--text-main); font-size: 1.1rem; line-height: 1; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; }
-.join-brand-kicker { font-size: 0.72rem; font-weight: 800; letter-spacing: 0.06em; color: var(--primary-blue); text-transform: uppercase; margin-bottom: 0.2rem; }
-.join-modal-card h3 { font-size: 1.45rem; font-weight: 800; color: var(--text-main); margin-bottom: 0.15rem; }
-.join-batch-line { font-size: 0.84rem; font-weight: 600; color: var(--text-muted); margin-bottom: 0.75rem; }
+.join-modal-card { position: relative; width: 100%; max-width: 560px; max-height: 92vh; overflow-y: auto; background: var(--card-bg); border: 1px solid var(--border-color); border-radius: 24px; padding: 1.75rem 1.85rem; box-shadow: 0 28px 65px rgba(15, 23, 42, 0.4); }
+.join-modal-close { position: absolute; top: 18px; right: 18px; width: 36px; height: 36px; border-radius: 11px; border: 1px solid var(--border-color); background: var(--bg-gradient); color: var(--text-main); font-size: 1.2rem; line-height: 1; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; transition: background 0.2s ease, border-color 0.2s ease, transform 0.2s ease; }
+.join-modal-close:hover { border-color: rgba(37, 99, 235, 0.45); background: rgba(37, 99, 235, 0.1); transform: scale(1.04); }
+.join-brand-kicker { font-size: 0.75rem; font-weight: 800; letter-spacing: 0.08em; color: var(--primary-blue); text-transform: uppercase; margin-bottom: 0.25rem; }
+.join-modal-card h3 { font-size: 1.65rem; font-weight: 800; color: var(--text-main); line-height: 1.2; margin-bottom: 0.3rem; }
+.join-batch-line { font-size: 0.88rem; font-weight: 600; color: var(--text-muted); padding-bottom: 0.9rem; margin-bottom: 1.05rem; border-bottom: 1px solid var(--border-color); line-height: 1.45; }
 
-.join-card-detail-box { background: var(--bg-gradient); border: 1px solid var(--border-color); border-radius: 14px; padding: 0.72rem 0.85rem; margin-bottom: 0.9rem; display: flex; flex-direction: column; gap: 0.32rem; }
-.join-detail-top { display: flex; align-items: center; justify-content: space-between; gap: 0.5rem; }
-.join-detail-top strong { font-size: 0.86rem; font-weight: 800; color: var(--text-main); }
-.join-detail-top span { font-size: 0.72rem; font-weight: 700; color: var(--primary-blue); flex-shrink: 0; }
-.join-detail-summary { font-size: 0.77rem; color: var(--text-muted); line-height: 1.4; }
-.join-detail-tags { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-top: 0.15rem; }
-.join-detail-tags span { display: inline-flex; align-items: center; gap: 4px; font-size: 0.71rem; font-weight: 700; color: var(--text-main); background: var(--card-bg); border: 1px solid var(--border-color); padding: 0.2rem 0.52rem; border-radius: 7px; }
-.join-detail-tags i { color: #d97706; }
+.join-modal-form { display: flex; flex-direction: column; gap: 0.95rem; }
+.join-row-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.95rem; }
+.join-field { display: flex; flex-direction: column; gap: 0.35rem; }
+.join-field label { font-size: 0.84rem; font-weight: 700; color: var(--text-main); }
+.join-field input, .join-field textarea { font-family: inherit; width: 100%; padding: 0.72rem 0.9rem; border-radius: 12px; border: 1px solid var(--border-color); background: var(--bg-gradient); color: var(--text-main); font-size: 0.9rem; outline: none; resize: none; transition: border-color 0.2s ease, box-shadow 0.2s ease; }
+.join-field input[readonly] { opacity: 0.86; font-weight: 700; cursor: not-allowed; }
+.join-field input:focus, .join-field textarea:focus { border-color: var(--primary-blue); box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.14); }
 
-.join-modal-form { display: flex; flex-direction: column; gap: 0.72rem; }
-.join-row-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.7rem; }
-.join-field { display: flex; flex-direction: column; gap: 0.28rem; }
-.join-field label { font-size: 0.78rem; font-weight: 700; color: var(--text-main); }
-.join-field input, .join-field textarea { font-family: inherit; width: 100%; padding: 0.58rem 0.75rem; border-radius: 10px; border: 1px solid var(--border-color); background: var(--bg-gradient); color: var(--text-main); font-size: 0.83rem; outline: none; resize: vertical; }
-.join-field input:focus, .join-field textarea:focus { border-color: var(--primary-blue); }
-
-.join-status-text { font-size: 0.78rem; font-weight: 700; color: #16a34a; min-height: 0.9rem; }
+.join-status-text { font-size: 0.82rem; font-weight: 700; color: #16a34a; min-height: 1rem; }
 .join-status-text.error { color: #dc2626; }
-.join-btn-row { display: flex; align-items: center; justify-content: flex-end; gap: 0.65rem; margin-top: 0.2rem; }
-.join-cancel-btn { font-family: inherit; padding: 0.6rem 1.05rem; border-radius: 10px; border: 1px solid var(--border-color); background: transparent; color: var(--text-main); font-size: 0.82rem; font-weight: 700; cursor: pointer; }
-.join-save-btn { font-family: inherit; padding: 0.62rem 1.15rem; border-radius: 10px; border: none; background: linear-gradient(135deg, #2563eb, #1d4ed8); color: #ffffff; font-size: 0.82rem; font-weight: 700; display: inline-flex; align-items: center; gap: 6px; cursor: pointer; }
+.join-btn-row { display: flex; align-items: center; justify-content: flex-end; gap: 0.75rem; padding-top: 0.35rem; }
+.join-cancel-btn { font-family: inherit; padding: 0.7rem 1.25rem; border-radius: 12px; border: 1px solid var(--border-color); background: transparent; color: var(--text-main); font-size: 0.88rem; font-weight: 700; cursor: pointer; transition: background 0.2s ease; }
+.join-cancel-btn:hover { background: var(--bg-gradient); }
+.join-save-btn { font-family: inherit; padding: 0.72rem 1.4rem; border-radius: 12px; border: none; background: linear-gradient(135deg, #2563eb, #1d4ed8); color: #ffffff; font-size: 0.88rem; font-weight: 700; display: inline-flex; align-items: center; gap: 7px; cursor: pointer; transition: transform 0.2s ease, box-shadow 0.2s ease; }
+.join-save-btn:hover { transform: translateY(-1px); box-shadow: 0 10px 22px rgba(37, 99, 235, 0.28); }
 
+@media (max-width: 640px) { .join-row-2 { grid-template-columns: 1fr; } .join-modal-card { padding: 1.35rem; border-radius: 18px; } .join-modal-card h3 { font-size: 1.4rem; } }
 @media (max-width: 980px) { .class-cards-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (max-width: 640px) { .class-cards-grid { grid-template-columns: 1fr; } .class-box { padding: 1.15rem; border-radius: 16px; } .join-row-2 { grid-template-columns: 1fr; } .join-modal-card { padding: 1.15rem; border-radius: 18px; } }
 
@@ -492,7 +507,6 @@ body.dark-mode .rc-why-desc, [data-theme="dark"] .rc-why-desc, .dark .rc-why-des
             <li><a href="index.html" class="nav-link">Home</a></li>
             <li><a href="about.html" class="nav-link">About</a></li>
             <li><a href="courses.html" class="nav-link active">Courses</a></li>
-            <li><a href="computer.html" class="nav-link">Computer</a></li>
             <li><a href="gallery.html" class="nav-link">Gallery</a></li>
             <li><a href="Study-materials.html" class="nav-link">Study-Materials</a></li>
             <li><a href="contact.html" class="nav-link">Contact</a></li>
@@ -519,7 +533,6 @@ body.dark-mode .rc-why-desc, [data-theme="dark"] .rc-why-desc, .dark .rc-why-des
     <li><a href="index.html" class="nav-link">Home</a></li>
     <li><a href="about.html" class="nav-link">About</a></li>
     <li><a href="courses.html" class="nav-link active">Courses</a></li>
-    <li><a href="computer.html" class="nav-link">Computer</a></li>
     <li><a href="gallery.html" class="nav-link">Gallery</a></li>
     <li><a href="Study-materials.html" class="nav-link">Study-Materials</a></li>
     <li><a href="contact.html" class="nav-link">Contact</a></li>
@@ -549,6 +562,7 @@ body.dark-mode .rc-why-desc, [data-theme="dark"] .rc-why-desc, .dark .rc-why-des
         <div class="class-filter-bar" role="tablist" aria-label="Filter Classes by Board">
             <button type="button" class="class-tab-btn active" data-board="bseb">BSEB Board</button>
             <button type="button" class="class-tab-btn" data-board="cbse">CBSE Board</button>
+            <button type="button" class="class-tab-btn" data-board="comp">Computer</button>
         </div>
 
         <div class="class-cards-grid" id="classCardsGrid">
@@ -567,6 +581,10 @@ body.dark-mode .rc-why-desc, [data-theme="dark"] .rc-why-desc, .dark .rc-why-des
                 <div class="class-stats-strip">
                     <span><i class="fa-solid fa-users"></i> 42+ Students</span>
                     <span><i class="fa-solid fa-pen-to-square"></i> Weekly Tests</span>
+                </div>
+                <div class="class-meta-note">
+                    <span><i class="fa-solid fa-circle-check"></i> Doubt &amp; Copy Check</span>
+                    <span>Classroom</span>
                 </div>
                 <button type="button" class="class-syllabus-toggle" aria-expanded="false">
                     <span>Syllabus &amp; Features</span>
@@ -597,6 +615,10 @@ body.dark-mode .rc-why-desc, [data-theme="dark"] .rc-why-desc, .dark .rc-why-des
                     <span><i class="fa-solid fa-users"></i> 55+ Students</span>
                     <span><i class="fa-solid fa-chart-line"></i> Monthly Review</span>
                 </div>
+                <div class="class-meta-note">
+                    <span><i class="fa-solid fa-circle-check"></i> Numericals &amp; Notes</span>
+                    <span>Classroom</span>
+                </div>
                 <button type="button" class="class-syllabus-toggle" aria-expanded="false">
                     <span>Syllabus &amp; Features</span>
                     <i class="fa-solid fa-chevron-down"></i>
@@ -625,6 +647,10 @@ body.dark-mode .rc-why-desc, [data-theme="dark"] .rc-why-desc, .dark .rc-why-des
                 <div class="class-stats-strip">
                     <span><i class="fa-solid fa-users"></i> 78+ Students</span>
                     <span><i class="fa-solid fa-file-lines"></i> Mock Tests</span>
+                </div>
+                <div class="class-meta-note">
+                    <span><i class="fa-solid fa-circle-check"></i> PYQs &amp; Model Sets</span>
+                    <span>Board Target</span>
                 </div>
                 <button type="button" class="class-syllabus-toggle" aria-expanded="false">
                     <span>Syllabus &amp; Features</span>
@@ -655,6 +681,10 @@ body.dark-mode .rc-why-desc, [data-theme="dark"] .rc-why-desc, .dark .rc-why-des
                     <span><i class="fa-solid fa-users"></i> 67+ Students</span>
                     <span><i class="fa-solid fa-chalkboard"></i> Guided Practice</span>
                 </div>
+                <div class="class-meta-note">
+                    <span><i class="fa-solid fa-circle-check"></i> Concept &amp; Problem Drills</span>
+                    <span>Senior Wing</span>
+                </div>
                 <button type="button" class="class-syllabus-toggle" aria-expanded="false">
                     <span>Syllabus &amp; Features</span>
                     <i class="fa-solid fa-chevron-down"></i>
@@ -684,6 +714,10 @@ body.dark-mode .rc-why-desc, [data-theme="dark"] .rc-why-desc, .dark .rc-why-des
                     <span><i class="fa-solid fa-users"></i> 85+ Students</span>
                     <span><i class="fa-solid fa-rotate"></i> Full Revision</span>
                 </div>
+                <div class="class-meta-note">
+                    <span><i class="fa-solid fa-circle-check"></i> Test Series &amp; Revision</span>
+                    <span>Inter Target</span>
+                </div>
                 <button type="button" class="class-syllabus-toggle" aria-expanded="false">
                     <span>Syllabus &amp; Features</span>
                     <i class="fa-solid fa-chevron-down"></i>
@@ -697,33 +731,326 @@ body.dark-mode .rc-why-desc, [data-theme="dark"] .rc-why-desc, .dark .rc-why-des
                 </button>
             </article>
 
-            <!-- Separate Computer Page Card -->
-            <article class="class-box computer-page-card" data-board="bseb">
+            <!-- COMPUTER COURSES (data-board="comp") -->
+
+            <!-- Computer: BCC -->
+            <article class="class-box" data-board="comp" data-batch="BCC (Basic Computer Course) - Session 2026–27" data-class="BCC">
                 <div class="class-box-head">
-                    <span class="class-level-chip green">Separate Page</span>
+                    <span class="class-level-chip">Basic Course</span>
                     <span class="class-session-pill"><i class="fa-regular fa-calendar"></i> 2026–27</span>
                 </div>
                 <div class="class-title-row">
-                    <h3>Computer </h3>
-                    <span class="class-rating-badge"><i class="fa-solid fa-star"></i> 4.9</span>
+                    <h3>BCC</h3>
+                    <span class="class-rating-badge"><i class="fa-solid fa-star"></i> 4.8</span>
                 </div>
-                <p class="class-subtitle">Practical Lab • Dedicated Page</p>
-                <p class="class-summary">View full computer syllabus, duration, and lab batches on our separate Computer page.</p>
+                <p class="class-subtitle">Basic Computer Course</p>
+                <p class="class-summary">Computer fundamentals, operating system basics, file handling, and daily computer skills.</p>
                 <div class="class-stats-strip">
-                    <span><i class="fa-solid fa-users"></i> 90+ Students</span>
-                    <span><i class="fa-solid fa-laptop-code"></i> Lab Sessions</span>
+                    <span><i class="fa-solid fa-users"></i> 30+ Students</span>
+                    <span><i class="fa-solid fa-desktop"></i> Practical Lab</span>
+                </div>
+                <div class="course-fee-strip">
+                    <div class="fee-amounts">
+                        <span class="fee-now">₹1,499</span>
+                        <span class="fee-old">₹2,000</span>
+                    </div>
+                    <span class="fee-discount-tag">25% OFF</span>
+                </div>
+                <div class="class-meta-note">
+                    <span><i class="fa-solid fa-circle-check"></i> Certificate Included</span>
+                    <span>3 Months</span>
                 </div>
                 <button type="button" class="class-syllabus-toggle" aria-expanded="false">
                     <span>Syllabus &amp; Features</span>
                     <i class="fa-solid fa-chevron-down"></i>
                 </button>
                 <div class="class-syllabus-panel">
-                    <p><strong>Modules:</strong> Basics, Office Tools, Typing &amp; Practical Skills</p>
-                    <p><strong>Session:</strong> 2026–27 • Individual hands-on system practice.</p>
+                    <p><strong>Modules:</strong> Computer Basics, Windows, Paint/Wordpad, Internet</p>
+                    <p><strong>Session:</strong> 2026–27 • Hands-on system practice &amp; guided notes.</p>
                 </div>
-                <a href="computer.html" class="class-action-btn computer-btn">
-                    Open Computer Page <i class="fa-solid fa-arrow-right"></i>
-                </a>
+                <button type="button" class="class-action-btn open-course-inquiry">
+                    Inquiry Now <i class="fa-solid fa-arrow-right"></i>
+                </button>
+            </article>
+
+            <!-- Computer: DCA -->
+            <article class="class-box" data-board="comp" data-batch="DCA (Diploma in Computer Application) - Session 2026–27" data-class="DCA">
+                <div class="class-box-head">
+                    <span class="class-level-chip">Diploma Course</span>
+                    <span class="class-session-pill"><i class="fa-regular fa-calendar"></i> 2026–27</span>
+                </div>
+                <div class="class-title-row">
+                    <h3>DCA</h3>
+                    <span class="class-rating-badge"><i class="fa-solid fa-star"></i> 4.9</span>
+                </div>
+                <p class="class-subtitle">Diploma in Computer Application</p>
+                <p class="class-summary">Complete training in office documentation, spreadsheets, presentations, and everyday computer operations.</p>
+                <div class="class-stats-strip">
+                    <span><i class="fa-solid fa-users"></i> 45+ Students</span>
+                    <span><i class="fa-solid fa-file-word"></i> Office Tools</span>
+                </div>
+                <div class="course-fee-strip">
+                    <div class="fee-amounts">
+                        <span class="fee-now">₹2,499</span>
+                        <span class="fee-old">₹3,500</span>
+                    </div>
+                    <span class="fee-discount-tag">29% OFF</span>
+                </div>
+                <div class="class-meta-note">
+                    <span><i class="fa-solid fa-circle-check"></i> Certificate &amp; Lab Sheets</span>
+                    <span>6 Months</span>
+                </div>
+                <button type="button" class="class-syllabus-toggle" aria-expanded="false">
+                    <span>Syllabus &amp; Features</span>
+                    <i class="fa-solid fa-chevron-down"></i>
+                </button>
+                <div class="class-syllabus-panel">
+                    <p><strong>Modules:</strong> Computer Fundamentals, Word, Excel, PowerPoint, Internet</p>
+                    <p><strong>Session:</strong> 2026–27 • Practical assignments &amp; lab tests.</p>
+                </div>
+                <button type="button" class="class-action-btn open-course-inquiry">
+                    Inquiry Now <i class="fa-solid fa-arrow-right"></i>
+                </button>
+            </article>
+
+            <!-- Computer: DDTP -->
+            <article class="class-box" data-board="comp" data-batch="DDTP (Diploma in Desktop Publication) - Session 2026–27" data-class="DDTP">
+                <div class="class-box-head">
+                    <span class="class-level-chip">DTP &amp; Design</span>
+                    <span class="class-session-pill"><i class="fa-regular fa-calendar"></i> 2026–27</span>
+                </div>
+                <div class="class-title-row">
+                    <h3>DDTP</h3>
+                    <span class="class-rating-badge"><i class="fa-solid fa-star"></i> 4.8</span>
+                </div>
+                <p class="class-subtitle">Diploma in Desktop Publication</p>
+                <p class="class-summary">Page layout, print design, graphics editing, and publishing workflows for posters, banners, and books.</p>
+                <div class="class-stats-strip">
+                    <span><i class="fa-solid fa-users"></i> 28+ Students</span>
+                    <span><i class="fa-solid fa-pen-nib"></i> Design Lab</span>
+                </div>
+                <div class="course-fee-strip">
+                    <div class="fee-amounts">
+                        <span class="fee-now">₹2,999</span>
+                        <span class="fee-old">₹4,000</span>
+                    </div>
+                    <span class="fee-discount-tag">25% OFF</span>
+                </div>
+                <div class="class-meta-note">
+                    <span><i class="fa-solid fa-circle-check"></i> Live Design Projects</span>
+                    <span>6 Months</span>
+                </div>
+                <button type="button" class="class-syllabus-toggle" aria-expanded="false">
+                    <span>Syllabus &amp; Features</span>
+                    <i class="fa-solid fa-chevron-down"></i>
+                </button>
+                <div class="class-syllabus-panel">
+                    <p><strong>Modules:</strong> Desktop Publishing, Image Editing, Vector/Layout &amp; Print Prep</p>
+                    <p><strong>Session:</strong> 2026–27 • Practical design sheets &amp; project work.</p>
+                </div>
+                <button type="button" class="class-action-btn open-course-inquiry">
+                    Inquiry Now <i class="fa-solid fa-arrow-right"></i>
+                </button>
+            </article>
+
+            <!-- Computer: ADCA -->
+            <article class="class-box popular" data-board="comp" data-batch="ADCA (Advance Diploma in Computer Application) - Session 2026–27" data-class="ADCA">
+                <div class="class-box-head">
+                    <span class="class-level-chip highlight">Popular Diploma</span>
+                    <span class="class-session-pill"><i class="fa-regular fa-calendar"></i> 2026–27</span>
+                </div>
+                <div class="class-title-row">
+                    <h3>ADCA</h3>
+                    <span class="class-rating-badge"><i class="fa-solid fa-star"></i> 5.0</span>
+                </div>
+                <p class="class-subtitle">Advance Diploma in Computer Application</p>
+                <p class="class-summary">Comprehensive advance computer program covering office tools, accounting, design, and lab applications.</p>
+                <div class="class-stats-strip">
+                    <span><i class="fa-solid fa-users"></i> 60+ Students</span>
+                    <span><i class="fa-solid fa-laptop-code"></i> Full Lab</span>
+                </div>
+                <div class="course-fee-strip">
+                    <div class="fee-amounts">
+                        <span class="fee-now">₹4,499</span>
+                        <span class="fee-old">₹6,000</span>
+                    </div>
+                    <span class="fee-discount-tag">25% OFF</span>
+                </div>
+                <div class="class-meta-note">
+                    <span><i class="fa-solid fa-circle-check"></i> Certificate &amp; Project</span>
+                    <span>12 Months</span>
+                </div>
+                <button type="button" class="class-syllabus-toggle" aria-expanded="false">
+                    <span>Syllabus &amp; Features</span>
+                    <i class="fa-solid fa-chevron-down"></i>
+                </button>
+                <div class="class-syllabus-panel">
+                    <p><strong>Modules:</strong> Office Suite, Accounting, DTP &amp; Computer Applications</p>
+                    <p><strong>Session:</strong> 2026–27 • Practical lab sessions &amp; final assessment.</p>
+                </div>
+                <button type="button" class="class-action-btn open-course-inquiry">
+                    Inquiry Now <i class="fa-solid fa-arrow-right"></i>
+                </button>
+            </article>
+
+            <!-- Computer: Tally Prime -->
+            <article class="class-box" data-board="comp" data-batch="Tally Prime - Session 2026–27" data-class="Tally Prime">
+                <div class="class-box-head">
+                    <span class="class-level-chip">Accounting</span>
+                    <span class="class-session-pill"><i class="fa-regular fa-calendar"></i> 2026–27</span>
+                </div>
+                <div class="class-title-row">
+                    <h3>Tally Prime</h3>
+                    <span class="class-rating-badge"><i class="fa-solid fa-star"></i> 4.9</span>
+                </div>
+                <p class="class-subtitle">Computerized Accounting</p>
+                <p class="class-summary">Practical accounting setup, ledgers, voucher entries, inventory tracking, and business reports.</p>
+                <div class="class-stats-strip">
+                    <span><i class="fa-solid fa-users"></i> 35+ Students</span>
+                    <span><i class="fa-solid fa-calculator"></i> Ledger Practice</span>
+                </div>
+                <div class="course-fee-strip">
+                    <div class="fee-amounts">
+                        <span class="fee-now">₹1,999</span>
+                        <span class="fee-old">₹2,800</span>
+                    </div>
+                    <span class="fee-discount-tag">29% OFF</span>
+                </div>
+                <div class="class-meta-note">
+                    <span><i class="fa-solid fa-circle-check"></i> Billing &amp; Voucher Lab</span>
+                    <span>3 Months</span>
+                </div>
+                <button type="button" class="class-syllabus-toggle" aria-expanded="false">
+                    <span>Syllabus &amp; Features</span>
+                    <i class="fa-solid fa-chevron-down"></i>
+                </button>
+                <div class="class-syllabus-panel">
+                    <p><strong>Modules:</strong> Company Creation, Ledgers, Vouchers, Inventory &amp; Billing</p>
+                    <p><strong>Session:</strong> 2026–27 • Hands-on accounting exercises.</p>
+                </div>
+                <button type="button" class="class-action-btn open-course-inquiry">
+                    Inquiry Now <i class="fa-solid fa-arrow-right"></i>
+                </button>
+            </article>
+
+            <!-- Computer: DCA-T -->
+            <article class="class-box" data-board="comp" data-batch="DCA-T (Diploma in Computer Application with Tally + GST) - Session 2026–27" data-class="DCA-T">
+                <div class="class-box-head">
+                    <span class="class-level-chip">Office + Tally</span>
+                    <span class="class-session-pill"><i class="fa-regular fa-calendar"></i> 2026–27</span>
+                </div>
+                <div class="class-title-row">
+                    <h3>DCA-T</h3>
+                    <span class="class-rating-badge"><i class="fa-solid fa-star"></i> 4.9</span>
+                </div>
+                <p class="class-subtitle">Diploma in Computer Application with Tally + GST</p>
+                <p class="class-summary">Combined training in computer applications, Tally accounting, and GST billing workflows.</p>
+                <div class="class-stats-strip">
+                    <span><i class="fa-solid fa-users"></i> 40+ Students</span>
+                    <span><i class="fa-solid fa-file-invoice-dollar"></i> Tally + GST</span>
+                </div>
+                <div class="course-fee-strip">
+                    <div class="fee-amounts">
+                        <span class="fee-now">₹3,499</span>
+                        <span class="fee-old">₹4,800</span>
+                    </div>
+                    <span class="fee-discount-tag">27% OFF</span>
+                </div>
+                <div class="class-meta-note">
+                    <span><i class="fa-solid fa-circle-check"></i> Office + GST Practical</span>
+                    <span>6 Months</span>
+                </div>
+                <button type="button" class="class-syllabus-toggle" aria-expanded="false">
+                    <span>Syllabus &amp; Features</span>
+                    <i class="fa-solid fa-chevron-down"></i>
+                </button>
+                <div class="class-syllabus-panel">
+                    <p><strong>Modules:</strong> Computer Application, Tally Accounting &amp; GST Basics</p>
+                    <p><strong>Session:</strong> 2026–27 • Practical office &amp; GST billing practice.</p>
+                </div>
+                <button type="button" class="class-action-btn open-course-inquiry">
+                    Inquiry Now <i class="fa-solid fa-arrow-right"></i>
+                </button>
+            </article>
+
+            <!-- Computer: PGDCA -->
+            <article class="class-box popular" data-board="comp" data-batch="PGDCA (Post Graduate Diploma in Computer Application) - Session 2026–27" data-class="PGDCA">
+                <div class="class-box-head">
+                    <span class="class-level-chip highlight">PG Diploma</span>
+                    <span class="class-session-pill"><i class="fa-regular fa-calendar"></i> 2026–27</span>
+                </div>
+                <div class="class-title-row">
+                    <h3>PGDCA</h3>
+                    <span class="class-rating-badge"><i class="fa-solid fa-star"></i> 5.0</span>
+                </div>
+                <p class="class-subtitle">Post Graduate Diploma in Computer Application</p>
+                <p class="class-summary">Advance computer application concepts, database/office systems, and structured lab modules.</p>
+                <div class="class-stats-strip">
+                    <span><i class="fa-solid fa-users"></i> 32+ Students</span>
+                    <span><i class="fa-solid fa-graduation-cap"></i> PG Level</span>
+                </div>
+                <div class="course-fee-strip">
+                    <div class="fee-amounts">
+                        <span class="fee-now">₹4,999</span>
+                        <span class="fee-old">₹6,500</span>
+                    </div>
+                    <span class="fee-discount-tag">23% OFF</span>
+                </div>
+                <div class="class-meta-note">
+                    <span><i class="fa-solid fa-circle-check"></i> PG Lab &amp; Assessment</span>
+                    <span>12 Months</span>
+                </div>
+                <button type="button" class="class-syllabus-toggle" aria-expanded="false">
+                    <span>Syllabus &amp; Features</span>
+                    <i class="fa-solid fa-chevron-down"></i>
+                </button>
+                <div class="class-syllabus-panel">
+                    <p><strong>Modules:</strong> Advanced Office Tools, Data Handling, Systems &amp; Practicals</p>
+                    <p><strong>Session:</strong> 2026–27 • Lab assignments &amp; practical evaluation.</p>
+                </div>
+                <button type="button" class="class-action-btn open-course-inquiry">
+                    Inquiry Now <i class="fa-solid fa-arrow-right"></i>
+                </button>
+            </article>
+
+            <!-- Computer: Typing -->
+            <article class="class-box" data-board="comp" data-batch="Typing Course - Session 2026–27" data-class="Typing">
+                <div class="class-box-head">
+                    <span class="class-level-chip">Speed &amp; Accuracy</span>
+                    <span class="class-session-pill"><i class="fa-regular fa-calendar"></i> 2026–27</span>
+                </div>
+                <div class="class-title-row">
+                    <h3>Typing</h3>
+                    <span class="class-rating-badge"><i class="fa-solid fa-star"></i> 4.8</span>
+                </div>
+                <p class="class-subtitle">Keyboard Speed &amp; Accuracy</p>
+                <p class="class-summary">Regular finger placement drills, accuracy improvement, and speed practice sessions.</p>
+                <div class="class-stats-strip">
+                    <span><i class="fa-solid fa-users"></i> 50+ Students</span>
+                    <span><i class="fa-solid fa-keyboard"></i> Daily Practice</span>
+                </div>
+                <div class="course-fee-strip">
+                    <div class="fee-amounts">
+                        <span class="fee-now">₹999</span>
+                        <span class="fee-old">₹1,500</span>
+                    </div>
+                    <span class="fee-discount-tag">33% OFF</span>
+                </div>
+                <div class="class-meta-note">
+                    <span><i class="fa-solid fa-circle-check"></i> Speed &amp; Accuracy Test</span>
+                    <span>Monthly / Batch</span>
+                </div>
+                <button type="button" class="class-syllabus-toggle" aria-expanded="false">
+                    <span>Syllabus &amp; Features</span>
+                    <i class="fa-solid fa-chevron-down"></i>
+                </button>
+                <div class="class-syllabus-panel">
+                    <p><strong>Modules:</strong> Home Row Drills, Accuracy Exercises &amp; Speed Tests</p>
+                    <p><strong>Session:</strong> 2026–27 • Individual keyboard practice &amp; progress checks.</p>
+                </div>
+                <button type="button" class="class-action-btn open-course-inquiry">
+                    Inquiry Now <i class="fa-solid fa-arrow-right"></i>
+                </button>
             </article>
 
             <!-- CBSE Cards Area: Baad mein yahan <article class="class-box" data-board="cbse">...</article> add karein -->
@@ -736,7 +1063,6 @@ body.dark-mode .rc-why-desc, [data-theme="dark"] .rc-why-desc, .dark .rc-why-des
         </div>
     </div>
 </section>
-
 <!-- ================= JOIN NOW POPUP (BATCH -> CARD DETAIL -> FORM) ================= -->
 <div class="join-modal-overlay" id="joinBatchModal" aria-hidden="true">
     <div class="join-modal-card" role="dialog" aria-modal="true" aria-labelledby="joinPopupTitle">
@@ -745,41 +1071,29 @@ body.dark-mode .rc-why-desc, [data-theme="dark"] .rc-why-desc, .dark .rc-why-des
         <h3 id="joinPopupTitle">Join Now</h3>
         <p class="join-batch-line" id="joinBatchLabel">Batch: Class 10th Board (BSEB) - Session 2026–27</p>
 
-        <!-- Batch ke baad jis class card par click hua uski card detail -->
-        <div class="join-card-detail-box" id="joinCardDetailBox">
-            <div class="join-detail-top">
-                <strong id="detailCardName">Class 10th • BSEB • Matric Target</strong>
-                <span id="detailCardSession">Session 2026–27</span>
-            </div>
-            <p class="join-detail-summary" id="detailCardSummary">Full syllabus completion, model sets, objective drills, and regular board tests.</p>
-            <div class="join-detail-tags">
-                <span id="detailCardStudents"><i class="fa-solid fa-users"></i> 78 Students</span>
-                <span id="detailCardRating"><i class="fa-solid fa-star"></i> 4.9</span>
-                <span id="detailCardSubjects">Maths, Science, SST, English &amp; Hindi</span>
-            </div>
-        </div>
-
         <form id="courseJoinSheetForm" class="join-modal-form" novalidate>
             <input type="hidden" id="joinBatchHidden" name="batch">
 
-            <div class="join-field">
-                <label for="joinName">Name</label>
-                <input type="text" id="joinName" name="name" placeholder="Enter your full name" required>
-            </div>
+            <div class="join-row-2">
+                <div class="join-field">
+                    <label for="joinName">Name</label>
+                    <input type="text" id="joinName" name="name" placeholder="Enter your full name" required>
+                </div>
 
-            <div class="join-field">
-                <label for="joinFatherName">Father's Name</label>
-                <input type="text" id="joinFatherName" name="father_name" placeholder="Enter father's name" required>
+                <div class="join-field">
+                    <label for="joinFatherName">Father's Name</label>
+                    <input type="text" id="joinFatherName" name="father_name" placeholder="Enter father's name" required>
+                </div>
             </div>
 
             <div class="join-row-2">
                 <div class="join-field">
-                    <label for="joinClass">Class</label>
+                    <label for="joinClass">Class / Course</label>
                     <input type="text" id="joinClass" name="class" readonly>
                 </div>
                 <div class="join-field">
                     <label for="joinPhone">Phone Number</label>
-                    <input type="tel" id="joinPhone" name="phone" placeholder="Enter 10-digit phone number" required>
+                    <input type="tel" id="joinPhone" name="phone" placeholder="10-digit mobile number" required>
                 </div>
             </div>
 
@@ -897,7 +1211,6 @@ body.dark-mode .rc-why-desc, [data-theme="dark"] .rc-why-desc, .dark .rc-why-des
                     <li><a href="index.html">Home</a></li>
                     <li><a href="about.html">About Us</a></li>
                     <li><a href="courses.html">Courses</a></li>
-                    <li><a href="computer.html">Computer</a></li>
                     <li><a href="gallery.html">Gallery</a></li>
                     <li><a href="contact.html">Contact Us</a></li>
                 </ul>
@@ -908,7 +1221,7 @@ body.dark-mode .rc-why-desc, [data-theme="dark"] .rc-why-desc, .dark .rc-why-des
                 <ul class="footer-links">
                     <li><a href="courses.html">Class 8 – 10 Foundation</a></li>
                     <li><a href="courses.html">Class 11 – 12 Senior Wing</a></li>
-                    <li><a href="computer.html">Computer Courses</a></li>
+                    <li><a href="courses.html">Computer Courses</a></li>
                     <li><a href="about.html">Why ROOTS CLASSES</a></li>
                     <li><a href="Study-materials.html">Study-Materials</a></li>
                 </ul>
@@ -923,7 +1236,8 @@ body.dark-mode .rc-why-desc, [data-theme="dark"] .rc-why-desc, .dark .rc-why-des
                     </li>
                     <li>
                         <i class="fa-solid fa-phone"></i>
-                        <span>+91 98765 43210</span>
+                        <span>+91 8809439548</span>
+                        <span>+91 8292440588</span>
                     </li>
                     <li>
                         <i class="fa-solid fa-envelope"></i>
@@ -1050,9 +1364,43 @@ body.dark-mode .rc-why-desc, [data-theme="dark"] .rc-why-desc, .dark .rc-why-des
 document.addEventListener("DOMContentLoaded", function initCoursesComplete() {
     const SHEET_URL = "https://script.google.com/macros/s/AKfycbyyfYGd6olO-6G_Qk__mh7wkVoFAKdqGVRwAuF_dl7px_mvCDKQLteT7e1FH3aC83cH5g/exec";
 
+    function getActiveSessionLabel() {
+        const now = new Date();
+        const year = now.getFullYear();
+        const isFebOrLater = now.getMonth() >= 1; // 0 = Jan, 1 = Feb
+        const startYear = isFebOrLater ? year : year - 1;
+        const endShortYear = String((startYear + 1) % 100).padStart(2, "0");
+        return `${startYear}–${endShortYear}`;
+    }
+
+    const activeSession = getActiveSessionLabel();
+
     const tabs = document.querySelectorAll(".class-tab-btn");
     const cards = document.querySelectorAll(".class-box");
     const emptyState = document.getElementById("boardEmptyState");
+
+    function syncCardsSession(sessionLabel) {
+        cards.forEach((card) => {
+            const sessionPill = card.querySelector(".class-session-pill");
+            if (sessionPill) {
+                sessionPill.innerHTML = `<i class="fa-regular fa-calendar"></i> ${sessionLabel}`;
+            }
+
+            card.querySelectorAll(".class-syllabus-panel p").forEach((p) => {
+                if (/Session\s+\d{4}[–-]\d{2}/i.test(p.innerHTML)) {
+                    p.innerHTML = p.innerHTML.replace(/Session\s+\d{4}[–-]\d{2}/i, `Session ${sessionLabel}`);
+                }
+            });
+
+            const existingBatch = card.getAttribute("data-batch");
+            if (existingBatch) {
+                const updatedBatch = existingBatch.replace(/Session\s+\d{4}[–-]\d{2}/i, `Session ${sessionLabel}`);
+                card.setAttribute("data-batch", updatedBatch);
+            }
+        });
+    }
+
+    syncCardsSession(activeSession);
 
     function applyBoardFilter(selectedBoard) {
         let visibleCount = 0;
@@ -1101,10 +1449,13 @@ document.addEventListener("DOMContentLoaded", function initCoursesComplete() {
     function openJoinPopup(card) {
         if (!modal || !card) return;
 
+        const currentSession = getActiveSessionLabel();
+        syncCardsSession(currentSession);
+
         const title = card.querySelector("h3")?.textContent.trim() || "Class Batch";
         const sub = card.querySelector(".class-subtitle")?.textContent.trim() || "";
         const summary = card.querySelector(".class-summary")?.textContent.trim() || "";
-        const session = card.querySelector(".class-session-pill")?.textContent.trim() || "2026–27";
+        const session = card.querySelector(".class-session-pill")?.textContent.trim() || currentSession;
         const students = card.querySelector(".class-stats-strip span")?.textContent.trim() || "";
         const rating = card.querySelector(".class-rating-badge")?.textContent.trim() || "4.9";
         const subjectsText = card.querySelector(".class-syllabus-panel p")?.textContent.replace(/^Subjects:\s*/i, "").trim() || "";

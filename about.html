@@ -377,85 +377,23 @@ body.dark-mode .site-header,
 }
 
         /* ================= ABOUT HERO SECTION ================= */
-        @keyframes heroFadeUp {
-            from {
-                opacity: 0;
-                transform: translateY(16px);
-            }
-            to {
-                opacity: 1;
-                transform: translateY(0);
-            }
-        }
-
-        .about-hero {
-            position: relative;
-            padding: 3.3rem 4% 2.1rem;
-            text-align: center;
-            overflow: hidden;
-            background:
-                radial-gradient(circle at 22% 18%, rgba(37, 99, 235, 0.14), transparent 44%),
-                radial-gradient(circle at 78% 22%, rgba(192, 38, 211, 0.12), transparent 44%);
-        }
-
-        .about-hero-box {
-            max-width: 740px;
-            margin: 0 auto;
-            position: relative;
-            z-index: 2;
-            animation: heroFadeUp 0.65s cubic-bezier(0.22, 1, 0.36, 1) both;
-        }
-
-        .about-hero-tag {
-            display: inline-flex;
-            align-items: center;
-            gap: 7px;
-            padding: 0.32rem 0.9rem;
-            border-radius: 999px;
-            background: rgba(37, 99, 235, 0.1);
-            border: 1px solid rgba(37, 99, 235, 0.22);
-            color: var(--primary-blue);
-            font-size: 0.74rem;
-            font-weight: 700;
-            margin-bottom: 0.8rem;
-        }
-
-        .about-hero h1 {
-            font-size: 2.65rem;
-            font-weight: 800;
-            letter-spacing: -0.025em;
-            line-height: 1.14;
-            color: var(--text-main);
-            margin-bottom: 0.8rem;
-        }
-
-        .about-hero h1 span {
-            background: linear-gradient(135deg, var(--primary-blue), var(--accent-pink));
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-        }
-
-        .about-hero-divider {
-            width: 64px;
-            height: 3.5px;
-            border-radius: 999px;
-            margin: 0 auto 0.9rem;
-            background: linear-gradient(90deg, var(--primary-blue), var(--accent-pink));
-        }
-
-        .about-sub-primary {
-            font-size: 1.02rem;
-            font-weight: 600;
-            color: var(--text-main);
-            line-height: 1.55;
-            margin-bottom: 0.35rem;
-        }
-
-        .about-sub-secondary {
-            font-size: 0.88rem;
-            color: var(--text-muted);
-            line-height: 1.55;
-        }
+       @keyframes aboutHeroReveal { 0% { opacity: 0; transform: translateY(18px) scale(0.99); } 100% { opacity: 1; transform: translateY(0) scale(1); } }
+@keyframes aboutHeroTagIn { 0% { opacity: 0; transform: translateY(10px); letter-spacing: 0.04em; } 100% { opacity: 1; transform: translateY(0); letter-spacing: normal; } }
+@keyframes aboutHeroLineSweep { 0% { opacity: 0; transform: scaleX(0.25); } 100% { opacity: 1; transform: scaleX(1); } }
+@keyframes aboutHeroAmbientDrift { 0%, 100% { transform: translate3d(0, 0, 0) scale(1); opacity: 0.85; } 50% { transform: translate3d(18px, -10px, 0) scale(1.06); opacity: 1; } }
+@keyframes aboutHeroGradientFlow { 0%, 100% { background-position: 0% 50%; } 50% { background-position: 100% 50%; } }
+.about-hero { position: relative; padding: 3.3rem 4% 2.1rem; text-align: center; overflow: hidden; isolation: isolate; background: radial-gradient(circle at 22% 18%, rgba(37, 99, 235, 0.14), transparent 44%), radial-gradient(circle at 78% 22%, rgba(192, 38, 211, 0.12), transparent 44%); }
+.about-hero::before { content: ""; position: absolute; inset: -20%; z-index: 0; pointer-events: none; background: radial-gradient(circle at 28% 26%, rgba(37, 99, 235, 0.16), transparent 42%), radial-gradient(circle at 72% 24%, rgba(192, 38, 211, 0.14), transparent 42%); filter: blur(22px); animation: aboutHeroAmbientDrift 10s ease-in-out infinite; }
+.about-hero-box { max-width: 740px; margin: 0 auto; position: relative; z-index: 2; }
+.about-hero-tag { display: inline-flex; align-items: center; gap: 7px; padding: 0.34rem 0.95rem; border-radius: 999px; background: rgba(37, 99, 235, 0.1); border: 1px solid rgba(37, 99, 235, 0.24); color: var(--primary-blue); font-size: 0.74rem; font-weight: 700; margin-bottom: 0.85rem; backdrop-filter: blur(6px); transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.25s ease, background-color 0.25s ease; animation: aboutHeroTagIn 0.55s cubic-bezier(0.22, 1, 0.36, 1) 0.06s both; }
+.about-hero-tag:hover { transform: translateY(-2px); border-color: rgba(37, 99, 235, 0.45); background: rgba(37, 99, 235, 0.15); }
+.about-hero h1 { font-size: 2.65rem; font-weight: 800; letter-spacing: -0.025em; line-height: 1.14; color: var(--text-main); margin-bottom: 0.85rem; animation: aboutHeroReveal 0.7s cubic-bezier(0.22, 1, 0.36, 1) 0.14s both; }
+.about-hero h1 span { background: linear-gradient(120deg, var(--primary-blue), var(--accent-pink), var(--primary-blue)); background-size: 200% 200%; -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; animation: aboutHeroGradientFlow 6s ease-in-out infinite; }
+.about-hero-divider { width: 64px; height: 3.5px; border-radius: 999px; margin: 0 auto 0.95rem; background: linear-gradient(90deg, var(--primary-blue), var(--accent-pink)); transform-origin: center; animation: aboutHeroLineSweep 0.65s cubic-bezier(0.22, 1, 0.36, 1) 0.24s both; }
+.about-sub-primary { font-size: 1.02rem; font-weight: 600; color: var(--text-main); line-height: 1.55; margin-bottom: 0.35rem; animation: aboutHeroReveal 0.65s cubic-bezier(0.22, 1, 0.36, 1) 0.32s both; }
+.about-sub-secondary { font-size: 0.88rem; color: var(--text-muted); line-height: 1.55; animation: aboutHeroReveal 0.65s cubic-bezier(0.22, 1, 0.36, 1) 0.4s both; }
+@media (max-width: 640px) { .about-hero h1 { font-size: 2rem; } }
+@media (prefers-reduced-motion: reduce) { .about-hero::before, .about-hero-tag, .about-hero h1, .about-hero h1 span, .about-hero-divider, .about-sub-primary, .about-sub-secondary { animation: none !important; transition: none !important; } }
 
         /* ================= MISSION & VISION ================= */
         .about-story-section {
@@ -1098,96 +1036,34 @@ body.dark-mode .site-header,
         grid-template-columns: 1fr;
     }
 }
-        /* ================= CONTACT CTA SECTION ================= */
-        .contact-cta-section {
-            padding: 0.8rem 4% 3.2rem;
-        }
+/* ================= CONTACT CTA SECTION ================= */
+.contact-cta-section { padding: 0.8rem 4% 3.2rem; }
+.contact-cta-container { max-width: 1200px; margin: 0 auto; background: var(--card-bg); border: 1px solid var(--border-color); border-radius: 22px; padding: 2.2rem 2.4rem; box-shadow: 0 14px 36px rgba(15, 23, 42, 0.06); display: flex; align-items: center; justify-content: space-between; gap: 2rem; position: relative; overflow: hidden; }
+.contact-cta-container::before { content: ""; position: absolute; top: 0; left: 0; right: 0; height: 3.5px; background: linear-gradient(90deg, var(--primary-blue), var(--accent-pink)); }
+.contact-cta-content { max-width: 720px; min-width: 0; }
+.contact-cta-pill { display: inline-flex; align-items: center; gap: 7px; padding: 0.3rem 0.85rem; border-radius: 999px; background: rgba(37, 99, 235, 0.1); color: var(--primary-blue); font-size: 0.74rem; font-weight: 700; margin-bottom: 0.65rem; }
+.contact-cta-content h2 { font-size: 1.65rem; font-weight: 800; color: var(--text-main); line-height: 1.25; margin-bottom: 0.5rem; }
+.contact-cta-content h2 span { color: var(--primary-blue); }
+.contact-cta-content p { font-size: 0.9rem; color: var(--text-muted); line-height: 1.55; }
+.contact-cta-action { flex-shrink: 0; }
+.contact-cta-btn { background: linear-gradient(135deg, #2563eb, #1d4ed8); color: #ffffff; text-decoration: none; padding: 0.85rem 1.75rem; border-radius: 12px; font-size: 0.92rem; font-weight: 700; display: inline-flex; align-items: center; justify-content: center; gap: 10px; white-space: nowrap; box-shadow: 0 10px 24px rgba(37, 99, 235, 0.28); transition: transform 0.22s ease, box-shadow 0.22s ease; }
+.contact-cta-btn:hover { transform: translateY(-3px); box-shadow: 0 14px 30px rgba(37, 99, 235, 0.38); }
 
-        .contact-cta-container {
-            max-width: 1200px;
-            margin: 0 auto;
-            background: var(--card-bg);
-            border: 1px solid var(--border-color);
-            border-radius: 22px;
-            padding: 2.2rem 2.4rem;
-            box-shadow: 0 14px 36px rgba(15, 23, 42, 0.06);
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            gap: 2rem;
-            position: relative;
-            overflow: hidden;
-        }
+@media (max-width: 860px) {
+    .contact-cta-container { flex-direction: column; align-items: flex-start; gap: 1.25rem; padding: 1.6rem 1.4rem; border-radius: 18px; }
+    .contact-cta-content { max-width: 100%; }
+    .contact-cta-content h2 { font-size: 1.35rem; }
+    .contact-cta-action { width: 100%; }
+    .contact-cta-btn { width: 100%; }
+}
 
-        .contact-cta-container::before {
-            content: "";
-            position: absolute;
-            top: 0;
-            left: 0;
-            right: 0;
-            height: 3.5px;
-            background: linear-gradient(90deg, var(--primary-blue), var(--accent-pink));
-        }
-
-        .contact-cta-content {
-            max-width: 720px;
-        }
-
-        .contact-cta-pill {
-            display: inline-flex;
-            align-items: center;
-            gap: 7px;
-            padding: 0.3rem 0.85rem;
-            border-radius: 999px;
-            background: rgba(37, 99, 235, 0.1);
-            color: var(--primary-blue);
-            font-size: 0.74rem;
-            font-weight: 700;
-            margin-bottom: 0.65rem;
-        }
-
-        .contact-cta-content h2 {
-            font-size: 1.65rem;
-            font-weight: 800;
-            color: var(--text-main);
-            line-height: 1.25;
-            margin-bottom: 0.5rem;
-        }
-
-        .contact-cta-content h2 span {
-            color: var(--primary-blue);
-        }
-
-        .contact-cta-content p {
-            font-size: 0.9rem;
-            color: var(--text-muted);
-            line-height: 1.55;
-        }
-
-        .contact-cta-action {
-            flex-shrink: 0;
-        }
-
-        .contact-cta-btn {
-            background: linear-gradient(135deg, #2563eb, #1d4ed8);
-            color: #ffffff;
-            text-decoration: none;
-            padding: 0.85rem 1.75rem;
-            border-radius: 12px;
-            font-size: 0.92rem;
-            font-weight: 700;
-            display: inline-flex;
-            align-items: center;
-            gap: 10px;
-            white-space: nowrap;
-            box-shadow: 0 10px 24px rgba(37, 99, 235, 0.28);
-            transition: transform 0.22s ease, box-shadow 0.22s ease;
-        }
-
-        .contact-cta-btn:hover {
-            transform: translateY(-3px);
-            box-shadow: 0 14px 30px rgba(37, 99, 235, 0.38);
-        }
+@media (max-width: 480px) {
+    .contact-cta-section { padding: 0.6rem 4% 2.4rem; }
+    .contact-cta-container { padding: 1.3rem 1.1rem; gap: 1rem; }
+    .contact-cta-content h2 { font-size: 1.2rem; }
+    .contact-cta-content p { font-size: 0.84rem; }
+    .contact-cta-btn { padding: 0.78rem 1.2rem; font-size: 0.86rem; }
+}
 
         /* ================= FULL-WIDTH FOOTER ================= */
 .site-footer {
@@ -1470,7 +1346,6 @@ body.dark-mode .site-header,
             <li><a href="index.html" class="nav-link">Home</a></li>
             <li><a href="about.html" class="nav-link active">About</a></li>
             <li><a href="courses.html" class="nav-link">Courses</a></li>
-            <li><a href="computer.html" class="nav-link">Computer</a></li>
             <li><a href="gallery.html" class="nav-link">Gallery</a></li>
             <li><a href="Study-materials.html" class="nav-link">Study-Materials</a></li>
             <li><a href="contact.html" class="nav-link">Contact</a></li>
@@ -1509,7 +1384,6 @@ body.dark-mode .site-header,
     <li><a href="index.html" class="nav-link">Home</a></li>
     <li><a href="about.html" class="nav-link active">About</a></li>
     <li><a href="courses.html" class="nav-link">Courses</a></li>
-    <li><a href="computer.html" class="nav-link">Computer</a></li>
     <li><a href="gallery.html" class="nav-link">Gallery</a></li>
     <li><a href="Study-materials.html" class="nav-link">Study-Materials</a></li>
     <li><a href="contact.html" class="nav-link">Contact</a></li>
@@ -1808,7 +1682,6 @@ body.dark-mode .site-header,
                     <li><a href="index.html">Home</a></li>
                     <li><a href="about.html">About Us</a></li>
                     <li><a href="courses.html">Courses</a></li>
-                    <li><a href="computer.html">Computer</a></li>
                     <li><a href="gallery.html">Gallery</a></li>
                     <li><a href="contact.html">Contact Us</a></li>
                 </ul>
@@ -1819,7 +1692,7 @@ body.dark-mode .site-header,
                 <ul class="footer-links">
                     <li><a href="courses.html">Class 8 – 10 Foundation</a></li>
                     <li><a href="courses.html">Class 11 – 12 Senior Wing</a></li>
-                    <li><a href="computer.html">Computer Courses</a></li>
+                    <li><a href="courses.html">Computer Courses</a></li>
                     <li><a href="about.html">Why ROOTS CLASSES</a></li>
                     <li><a href="Study-materials.html">Study-Materials</a></li>
                 </ul>
@@ -1834,7 +1707,8 @@ body.dark-mode .site-header,
                     </li>
                     <li>
                         <i class="fa-solid fa-phone"></i>
-                        <span>+91 98765 43210</span>
+                        <span>+91 8809439548</span>
+                        <span>+91 8292440588</span>
                     </li>
                     <li>
                         <i class="fa-solid fa-envelope"></i>

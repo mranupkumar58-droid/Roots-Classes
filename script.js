@@ -237,51 +237,7 @@ const STORAGE_KEY = "rootsClassesJoinRequests";
 const GOOGLE_SHEET_WEB_APP_URL = "https://script.google.com/macros/s/AKfycbwpA4CgjPMl92xExSqPc_wChP7AEEDlG0ur5NeQd_d-LL97s_rk_o9AnAu7KIMkwtMCPA/exec";
 
 const newBatches = [
-    {
-        title: "Class 8 Foundation Batch",
-        type: "board",
-        badge: "CBSE & BSEB",
-        status: "New Batch",
-        startDate: "10/December/2026",
-        timing: "Subject-wise Batches",
-        mode: "100% Syllabus complite"
-    },
-    {
-        title: "Class 9 Foundation Batch",
-        type: "board",
-        badge: "CBSE & BSEB",
-        status: "New Batch",
-        startDate: "10/Dec/2026",
-        timing: "Subject-wise Batches",
-        mode: "100% Syllabus complite"
-    },
-    {
-        title: "Class 10 Board Batch",
-        type: "board",
-        badge: "CBSE & BSEB",
-        status: "Admissions Open",
-        startDate: "10/Dec/2026",
-        timing: "Subject-wise Batches",
-        mode: "Concept + Board Practice"
-    },
-    {
-        title: "Class 11 Foundation Batch",
-        type: "Neet+Jee+board",
-        badge: "CBSE & BSEB",
-        status: "New Batch",
-        startDate: "10/Dec/2026",
-        timing: "Subject-wise Batches",
-        mode: "Concept + Board Practice"
-    },
-    {
-        title: "Class 12 Board Batch",
-        type: "board",
-        badge: "CBSE & BSEB",
-        status: "New Batch",
-        startDate: "10/Dec/2026",
-        timing: "Subject-wise Batches",
-        mode: "Concept + Board Practice"
-    }
+    
     // add more batch
 ];
 
