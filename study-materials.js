@@ -1,100 +1,95 @@
 // navbar
     (function initPageShell() {
-    const siteHeader = document.getElementById("siteHeader") || document.querySelector(".site-header");
-    const navMenu = document.getElementById("navMenu");
-    const navHamburgerBtn = document.getElementById("navHamburgerBtn");
-    const navHamburgerIcon = document.getElementById("navHamburgerIcon");
-    const navCloseBtn = document.getElementById("navCloseBtn");
-    const navBackdrop = document.getElementById("navBackdrop");
-    const themeToggleBtn = document.getElementById("themeToggleBtn");
-    const themeIcon = document.getElementById("themeIcon");
-    const themeLabel = document.getElementById("themeLabel");
-    const footerYearEl = document.getElementById("footerYear");
+            const siteHeader = document.getElementById("siteHeader") || document.querySelector(".site-header");
+            const navMenu = document.getElementById("navMenu");
+            const navHamburgerBtn = document.getElementById("navHamburgerBtn");
+            const navHamburgerIcon = document.getElementById("navHamburgerIcon");
+            const navCloseBtn = document.getElementById("navCloseBtn");
+            const navBackdrop = document.getElementById("navBackdrop");
+            const themeToggleBtn = document.getElementById("themeToggleBtn");
+            const themeIcon = document.getElementById("themeIcon");
+            const themeLabel = document.getElementById("themeLabel");
+            const footerYearEl = document.getElementById("footerYear");
 
-    function isDrawerOpen() {
-        return Boolean(navMenu && navMenu.classList.contains("open"));
-    }
+            function isDrawerOpen() {
+                return Boolean(navMenu && navMenu.classList.contains("open"));
+            }
 
-    function openNavDrawer() {
-        if (!navMenu) return;
-        navMenu.classList.add("open");
-        navMenu.setAttribute("aria-hidden", "false");
-        if (navBackdrop) navBackdrop.classList.add("show");
-        if (navHamburgerBtn) navHamburgerBtn.setAttribute("aria-expanded", "true");
-        if (navHamburgerIcon) navHamburgerIcon.className = "fa-solid fa-xmark";
-    }
+            function openNavDrawer() {
+                if (!navMenu) return;
+                navMenu.classList.add("open");
+                navMenu.setAttribute("aria-hidden", "false");
+                if (navBackdrop) navBackdrop.classList.add("show");
+                if (navHamburgerBtn) navHamburgerBtn.setAttribute("aria-expanded", "true");
+                if (navHamburgerIcon) navHamburgerIcon.className = "fa-solid fa-xmark";
+                
+            }
 
-    function closeNavDrawer() {
-        if (!navMenu) return;
-        navMenu.classList.remove("open");
-        navMenu.setAttribute("aria-hidden", "true");
-        if (navBackdrop) navBackdrop.classList.remove("show");
-        if (navHamburgerBtn) navHamburgerBtn.setAttribute("aria-expanded", "false");
-        if (navHamburgerIcon) navHamburgerIcon.className = "fa-solid fa-bars";
-    }
+            function closeNavDrawer() {
+                if (!navMenu) return;
+                navMenu.classList.remove("open");
+                navMenu.setAttribute("aria-hidden", "true");
+                if (navBackdrop) navBackdrop.classList.remove("show");
+                if (navHamburgerBtn) navHamburgerBtn.setAttribute("aria-expanded", "false");
+                if (navHamburgerIcon) navHamburgerIcon.className = "fa-solid fa-bars";
+               
+            }
 
-    closeNavDrawer();
+            closeNavDrawer();
 
-    if (navHamburgerBtn) {
-        navHamburgerBtn.addEventListener("click", () => {
-            if (isDrawerOpen()) closeNavDrawer();
-            else openNavDrawer();
-        });
-    }
-    if (navCloseBtn) navCloseBtn.addEventListener("click", closeNavDrawer);
-    if (navBackdrop) navBackdrop.addEventListener("click", closeNavDrawer);
-    document.querySelectorAll("#navMenu .nav-link").forEach((link) => link.addEventListener("click", closeNavDrawer));
+            if (navHamburgerBtn) {
+                navHamburgerBtn.addEventListener("click", () => {
+                    if (isDrawerOpen()) {
+                        closeNavDrawer();
+                    } else {
+                        openNavDrawer();
+                    }
+                });
+            }
+            if (navCloseBtn) navCloseBtn.addEventListener("click", closeNavDrawer);
+            if (navBackdrop) navBackdrop.addEventListener("click", closeNavDrawer);
+            document.querySelectorAll("#navMenu .nav-link").forEach((link) => link.addEventListener("click", closeNavDrawer));
 
-    document.addEventListener("keydown", (event) => {
-        if (event.key === "Escape" && isDrawerOpen()) closeNavDrawer();
-    });
+            document.addEventListener("keydown", (event) => {
+                if (event.key === "Escape" && isDrawerOpen()) closeNavDrawer();
+            });
 
-    window.addEventListener("resize", () => {
-        if (window.innerWidth > 920 && isDrawerOpen()) closeNavDrawer();
-    });
+            window.addEventListener("resize", () => {
+                if (window.innerWidth > 920 && isDrawerOpen()) closeNavDrawer();
+            });
 
-    function applyTheme(nowDark) {
-        document.documentElement.classList.toggle("dark-mode", nowDark);
-        document.documentElement.classList.toggle("dark", nowDark);
-        document.documentElement.setAttribute("data-theme", nowDark ? "dark" : "light");
+            function syncThemeLabel() {
+                const isDark = document.body.classList.contains("dark-mode") || document.documentElement.getAttribute("data-theme") === "dark";
+                if (themeIcon) themeIcon.className = isDark ? "fa-solid fa-sun" : "fa-solid fa-moon";
+                if (themeLabel) themeLabel.textContent = isDark ? "Light" : "Dark";
+            }
 
-        if (document.body) {
-            document.body.classList.toggle("dark-mode", nowDark);
-            document.body.classList.toggle("dark", nowDark);
-        }
+            if (themeToggleBtn) {
+                themeToggleBtn.addEventListener("click", () => {
+                    document.body.classList.toggle("dark-mode");
+                    const nowDark = document.body.classList.contains("dark-mode");
+                    document.documentElement.setAttribute("data-theme", nowDark ? "dark" : "light");
+                    localStorage.setItem("rootsTheme", nowDark ? "dark" : "light");
+                    syncThemeLabel();
+                });
+            }
 
-        if (themeIcon) themeIcon.className = nowDark ? "fa-solid fa-sun" : "fa-solid fa-moon";
-        if (themeLabel) themeLabel.textContent = nowDark ? "Light" : "Dark";
-    }
+            if (localStorage.getItem("rootsTheme") === "dark") {
+                document.body.classList.add("dark-mode");
+                document.documentElement.setAttribute("data-theme", "dark");
+            }
+            syncThemeLabel();
 
-    function isCurrentlyDark() {
-        return (
-            document.documentElement.getAttribute("data-theme") === "dark" ||
-            document.documentElement.classList.contains("dark-mode") ||
-            Boolean(document.body && document.body.classList.contains("dark-mode"))
-        );
-    }
+            function handleNavbarScroll() {
+                if (!siteHeader) return;
+                siteHeader.classList.toggle("scrolled", window.scrollY > 35);
+            }
 
-    if (themeToggleBtn) {
-        themeToggleBtn.addEventListener("click", () => {
-            const nowDark = !isCurrentlyDark();
-            localStorage.setItem("rootsTheme", nowDark ? "dark" : "light");
-            applyTheme(nowDark);
-        });
-    }
+            window.addEventListener("scroll", handleNavbarScroll, { passive: true });
+            handleNavbarScroll();
 
-    applyTheme(localStorage.getItem("rootsTheme") === "dark");
-
-    function handleNavbarScroll() {
-        if (!siteHeader) return;
-        siteHeader.classList.toggle("scrolled", window.scrollY > 35);
-    }
-
-    window.addEventListener("scroll", handleNavbarScroll, { passive: true });
-    handleNavbarScroll();
-
-    if (footerYearEl) footerYearEl.textContent = new Date().getFullYear();
-})();
+            if (footerYearEl) footerYearEl.textContent = new Date().getFullYear();
+        })();
         
 const rcStudyTree = [
   {
