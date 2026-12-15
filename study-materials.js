@@ -334,7 +334,7 @@ const rcStudyTree = [
             title: "Biology",
             subtitle: "Class 12 Biology NCERT",
             icon: "🧬",
-            files: [{ name: "Class 12 Biology NCERT PDF", meta: "PDF • NCERT", url: "PASTE_ID_HERE" }]
+            files: [{ name: "Class 12 Biology NCERT PDF", meta: "PDF • NCERT", url: "https://drive.google.com/file/d/1HbY71E2ckCIBoLO_dDavh2gkn8NaTtS8/view?usp=drivesdk" }]
           },
           {
             id: "c12-english",
@@ -435,7 +435,6 @@ function extractDriveId(rawUrl) {
   const matchId = trimmed.match(/[?&]id=([a-zA-Z0-9_-]+)/);
   if (matchId && matchId[1]) return matchId[1];
 
-  // Agar user ne seedha Drive ID hi paste kiya hai
   if (/^[a-zA-Z0-9_-]{15,}$/.test(trimmed)) return trimmed;
 
   return null;
@@ -446,21 +445,105 @@ function getDriveUrls(file) {
   const driveId = extractDriveId(raw);
 
   if (driveId) {
+    const directDownload = `https://drive.usercontent.google.com/download?id=${driveId}&export=download&confirm=t`;
     return {
-      viewUrl: `https://drive.google.com/file/d/${driveId}/view`,
-      downloadUrl: `https://drive.google.com/uc?export=download&id=${driveId}`
+      // Google Docs clean embedded viewer (bina Google Drive top bar/UI ke)
+      viewerUrl: `https://docs.google.com/gview?embedded=true&url=${encodeURIComponent(directDownload)}`,
+      downloadUrl: directDownload,
+      isDrive: true
     };
   }
 
+  const isValid = raw && raw !== "#" && !raw.includes("PASTE_ID_HERE");
   return {
-    viewUrl: raw || "#",
-    downloadUrl: raw || "#"
+    viewerUrl: isValid ? `https://docs.google.com/gview?embedded=true&url=${encodeURIComponent(raw)}` : "#",
+    downloadUrl: isValid ? raw : "#",
+    isDrive: false
   };
 }
 
+// Clean In-Page PDF Viewer Modal (Bina Google Drive UI ke)
+function ensurePdfModal() {
+  if (document.getElementById("rcPdfReaderModal")) return;
+
+  const modal = document.createElement("div");
+  modal.id = "rcPdfReaderModal";
+  modal.style.cssText = "position:fixed;inset:0;z-index:9999;display:none;flex-direction:column;background:rgba(9,13,22,0.92);backdrop-filter:blur(6px);";
+
+  modal.innerHTML = `
+    <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 18px;background:#0f172a;color:#f8fafc;border-bottom:1px solid #1e293b;">
+      <div style="display:flex;align-items:center;gap:10px;min-width:0;">
+        <span style="background:#4f46e5;color:#fff;font-size:11px;font-weight:800;padding:3px 8px;border-radius:6px;flex-shrink:0;">PDF</span>
+        <strong id="rcPdfModalTitle" style="font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">Study Material</strong>
+      </div>
+      <div style="display:flex;align-items:center;gap:8px;flex-shrink:0;">
+        <button type="button" id="rcPdfModalDownloadBtn" style="display:inline-flex;align-items:center;gap:6px;padding:7px 13px;border-radius:8px;border:none;background:#16a34a;color:#fff;font-size:13px;font-weight:700;cursor:pointer;">
+          ${downloadIconSvg} <span>Download</span>
+        </button>
+        <button type="button" onclick="closeRcPdfModal()" style="width:34px;height:34px;border-radius:8px;border:1px solid #334155;background:#1e293b;color:#fff;font-size:16px;font-weight:700;cursor:pointer;" title="Close">✕</button>
+      </div>
+    </div>
+    <div style="flex:1;position:relative;background:#111827;">
+      <iframe id="rcPdfModalFrame" src="" style="width:100%;height:100%;border:0;display:block;" allow="autoplay"></iframe>
+    </div>
+  `;
+
+  document.body.appendChild(modal);
+
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape") closeRcPdfModal();
+  });
+}
+
+function openRcPdfModal(title, viewerUrl, downloadUrl) {
+  if (!viewerUrl || viewerUrl === "#") {
+    alert("Is PDF ki Google Drive ID abhi add nahi hui hai.");
+    return;
+  }
+  ensurePdfModal();
+  const modal = document.getElementById("rcPdfReaderModal");
+  const titleEl = document.getElementById("rcPdfModalTitle");
+  const frameEl = document.getElementById("rcPdfModalFrame");
+  const dlBtn = document.getElementById("rcPdfModalDownloadBtn");
+
+  titleEl.textContent = title || "Study Material PDF";
+  frameEl.src = viewerUrl;
+  dlBtn.onclick = () => triggerDirectDownload(downloadUrl, title);
+  modal.style.display = "flex";
+  document.body.style.overflow = "hidden";
+}
+
+function closeRcPdfModal() {
+  const modal = document.getElementById("rcPdfReaderModal");
+  const frameEl = document.getElementById("rcPdfModalFrame");
+  if (modal) modal.style.display = "none";
+  if (frameEl) frameEl.src = "";
+  document.body.style.overflow = "";
+}
+
+// Direct Download Trigger (Bina naya tab khole seedha download start)
+function triggerDirectDownload(downloadUrl, fileName) {
+  if (!downloadUrl || downloadUrl === "#") {
+    alert("Is PDF ki Google Drive ID abhi add nahi hui hai.");
+    return;
+  }
+
+  let dlFrame = document.getElementById("rcHiddenDownloadFrame");
+  if (!dlFrame) {
+    dlFrame = document.createElement("iframe");
+    dlFrame.id = "rcHiddenDownloadFrame";
+    dlFrame.style.display = "none";
+    document.body.appendChild(dlFrame);
+  }
+  dlFrame.src = downloadUrl;
+}
+
 function renderPdfRow(file, subtitleText) {
-  const { viewUrl, downloadUrl } = getDriveUrls(file);
-  const isReady = viewUrl !== "#" && !viewUrl.includes("PASTE_ID_HERE");
+  const { viewerUrl, downloadUrl } = getDriveUrls(file);
+  const isReady = viewerUrl !== "#";
+  const safeName = (file.name || "Study Material").replace(/'/g, "\\'");
+  const safeViewer = viewerUrl.replace(/'/g, "\\'");
+  const safeDownload = downloadUrl.replace(/'/g, "\\'");
 
   return `
     <div class="rc-sm-file">
@@ -472,24 +555,24 @@ function renderPdfRow(file, subtitleText) {
         </div>
       </div>
       <div class="rc-sm-actions">
-        <a
-          href="${isReady ? viewUrl : "javascript:void(0)"}"
-          ${isReady ? 'target="_blank" rel="noopener"' : 'onclick="alert(\'Is PDF ki Google Drive ID abhi add nahi hui hai.\')"'}
+        <button
+          type="button"
+          onclick="${isReady ? `openRcPdfModal('${safeName}', '${safeViewer}', '${safeDownload}')` : "alert('Is PDF ki Google Drive ID abhi add nahi hui hai.')"}"
           class="rc-sm-icon-btn"
           title="View PDF"
           aria-label="View PDF"
         >
           ${viewIconSvg}
-        </a>
-        <a
-          href="${isReady ? downloadUrl : "javascript:void(0)"}"
-          ${isReady ? 'target="_blank" rel="noopener" download' : 'onclick="alert(\'Is PDF ki Google Drive ID abhi add nahi hui hai.\')"'}
+        </button>
+        <button
+          type="button"
+          onclick="${isReady ? `triggerDirectDownload('${safeDownload}', '${safeName}')` : "alert('Is PDF ki Google Drive ID abhi add nahi hui hai.')"}"
           class="rc-sm-icon-btn dl"
           title="Download PDF"
           aria-label="Download PDF"
         >
           ${downloadIconSvg}
-        </a>
+        </button>
       </div>
     </div>
   `;
@@ -669,7 +752,6 @@ if (document.readyState === "loading") {
 } else {
   renderView();
 }
-
 /* =========================================================
    JAVASCRIPT CODE: CTA Section Smooth Navigation Guard
    File: study-materials.js (Sabse neeche add karein)
