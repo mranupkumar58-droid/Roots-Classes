@@ -436,6 +436,7 @@ function extractDriveId(rawUrl) {
   const matchId = trimmed.match(/[?&]id=([a-zA-Z0-9_-]+)/);
   if (matchId && matchId[1]) return matchId[1];
 
+  // Direct file ID fallback
   if (/^[a-zA-Z0-9_-]{15,}$/.test(trimmed)) return trimmed;
 
   return null;
@@ -458,7 +459,6 @@ function getDriveUrls(file) {
     downloadUrl: isValid ? raw : "#"
   };
 }
-
 
 function ensurePdfModal() {
   if (document.getElementById("rcPdfReaderModal")) return;
@@ -486,7 +486,7 @@ function ensurePdfModal() {
     <div style="flex:1;position:relative;background:#111827;">
       <div id="rcPdfLoadingBox" style="position:absolute;inset:0;z-index:2;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;background:#111827;color:#e2e8f0;font-size:14px;font-weight:600;">
         <div style="width:34px;height:34px;border:3px solid rgba(129,140,248,0.25);border-top-color:#818cf8;border-radius:50%;animation:rcSpin 0.8s linear infinite;"></div>
-        <span>PDF load ho rahi hai...</span>
+        <span>Loading PDF...</span>
       </div>
       <iframe id="rcPdfModalFrame" src="" style="width:100%;height:100%;border:0;display:block;position:relative;z-index:1;" allow="autoplay"></iframe>
     </div>
@@ -529,7 +529,7 @@ function hidePdfModalUi() {
 
 function openRcPdfModal(title, viewerUrl, downloadUrl) {
   if (!viewerUrl || viewerUrl === "#") {
-    alert("Is PDF ki Google Drive ID abhi add nahi hui hai.");
+    alert("PDF link is not available yet.");
     return;
   }
   ensurePdfModal();
@@ -569,9 +569,9 @@ function closeRcPdfModal() {
   }
 }
 
-function triggerDirectDownload(downloadUrl) {
+function triggerDirectDownload(downloadUrl, fileName) {
   if (!downloadUrl || downloadUrl === "#") {
-    alert("Is PDF ki Google Drive ID abhi add nahi hui hai.");
+    alert("PDF link is not available yet.");
     return;
   }
 
@@ -579,6 +579,9 @@ function triggerDirectDownload(downloadUrl) {
   link.href = downloadUrl;
   link.target = "_blank";
   link.rel = "noopener noreferrer";
+  if (fileName) {
+    link.setAttribute("download", `${fileName}.pdf`);
+  }
   document.body.appendChild(link);
   link.click();
   link.remove();
@@ -603,7 +606,7 @@ function renderPdfRow(file, subtitleText) {
       <div class="rc-sm-actions">
         <button
           type="button"
-          onclick="${isReady ? `openRcPdfModal('${safeName}', '${safeViewer}', '${safeDownload}')` : "alert('Is PDF ki Google Drive ID abhi add nahi hui hai.')"}"
+          onclick="${isReady ? `openRcPdfModal('${safeName}', '${safeViewer}', '${safeDownload}')` : "alert('PDF link is not available yet.')"}"
           class="rc-sm-icon-btn"
           title="View PDF"
           aria-label="View PDF"
@@ -612,7 +615,7 @@ function renderPdfRow(file, subtitleText) {
         </button>
         <button
           type="button"
-          onclick="${isReady ? `triggerDirectDownload('${safeDownload}', '${safeName}')` : "alert('Is PDF ki Google Drive ID abhi add nahi hui hai.')"}"
+          onclick="${isReady ? `triggerDirectDownload('${safeDownload}', '${safeName}')` : "alert('PDF link is not available yet.')"}"
           class="rc-sm-icon-btn dl"
           title="Download PDF"
           aria-label="Download PDF"
@@ -712,7 +715,7 @@ function renderView() {
   }
 
   if (folders.length === 0 && files.length === 0) {
-    html += `<div class="rc-sm-empty">this PDF no found.</div>`;
+    html += `<div class="rc-sm-empty">No files available in this folder yet.</div>`;
   }
 
   itemsContainerEl.innerHTML = html;
@@ -755,7 +758,7 @@ function handleSearch(rawQuery) {
   if (!itemsContainerEl) return;
 
   if (matches.length === 0) {
-    itemsContainerEl.innerHTML = `<div class="rc-sm-empty">"${rawQuery}" ke liye koi result nahi mila.</div>`;
+    itemsContainerEl.innerHTML = `<div class="rc-sm-empty">No results found for "${rawQuery}".</div>`;
     return;
   }
 
