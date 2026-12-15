@@ -467,6 +467,9 @@ function ensurePdfModal() {
   modal.style.cssText = "position:fixed;inset:0;z-index:9999;display:none;flex-direction:column;background:rgba(9,13,22,0.92);backdrop-filter:blur(6px);";
 
   modal.innerHTML = `
+    <style>
+      @keyframes rcSpin { to { transform: rotate(360deg); } }
+    </style>
     <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 18px;background:#0f172a;color:#f8fafc;border-bottom:1px solid #1e293b;">
       <div style="display:flex;align-items:center;gap:10px;min-width:0;">
         <span style="background:#4f46e5;color:#fff;font-size:11px;font-weight:800;padding:3px 8px;border-radius:6px;flex-shrink:0;">PDF</span>
@@ -480,11 +483,25 @@ function ensurePdfModal() {
       </div>
     </div>
     <div style="flex:1;position:relative;background:#111827;">
-      <iframe id="rcPdfModalFrame" src="" style="width:100%;height:100%;border:0;display:block;" allow="autoplay"></iframe>
+      <div id="rcPdfLoadingBox" style="position:absolute;inset:0;z-index:2;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;background:#111827;color:#e2e8f0;font-size:14px;font-weight:600;">
+        <div style="width:34px;height:34px;border:3px solid rgba(129,140,248,0.25);border-top-color:#818cf8;border-radius:50%;animation:rcSpin 0.8s linear infinite;"></div>
+        <span>PDF load ho rahi hai...</span>
+      </div>
+      <iframe id="rcPdfModalFrame" src="" style="width:100%;height:100%;border:0;display:block;position:relative;z-index:1;" allow="autoplay"></iframe>
     </div>
   `;
 
   document.body.appendChild(modal);
+
+  const frameEl = document.getElementById("rcPdfModalFrame");
+  const loadingBox = document.getElementById("rcPdfLoadingBox");
+  if (frameEl && loadingBox) {
+    frameEl.addEventListener("load", () => {
+      if (frameEl.getAttribute("src")) {
+        loadingBox.style.display = "none";
+      }
+    });
+  }
 
   document.addEventListener("keydown", (e) => {
     if (e.key === "Escape") closeRcPdfModal();
@@ -502,8 +519,10 @@ function ensurePdfModal() {
 function hidePdfModalUi() {
   const modal = document.getElementById("rcPdfReaderModal");
   const frameEl = document.getElementById("rcPdfModalFrame");
+  const loadingBox = document.getElementById("rcPdfLoadingBox");
   if (modal) modal.style.display = "none";
   if (frameEl) frameEl.src = "";
+  if (loadingBox) loadingBox.style.display = "flex";
   document.body.style.overflow = "";
 }
 
@@ -516,6 +535,7 @@ function openRcPdfModal(title, viewerUrl, downloadUrl) {
   const modal = document.getElementById("rcPdfReaderModal");
   const titleEl = document.getElementById("rcPdfModalTitle");
   const frameEl = document.getElementById("rcPdfModalFrame");
+  const loadingBox = document.getElementById("rcPdfLoadingBox");
   const dlBtn = document.getElementById("rcPdfModalDownloadBtn");
 
   if (modal.style.display !== "flex") {
@@ -528,6 +548,7 @@ function openRcPdfModal(title, viewerUrl, downloadUrl) {
   }
 
   titleEl.textContent = title || "Study Material PDF";
+  if (loadingBox) loadingBox.style.display = "flex";
   frameEl.src = viewerUrl;
   dlBtn.onclick = () => triggerDirectDownload(downloadUrl, title);
   modal.style.display = "flex";
@@ -547,12 +568,21 @@ function closeRcPdfModal() {
   }
 }
 
-function triggerDirectDownload(downloadUrl) {
+function triggerDirectDownload(downloadUrl, fileName) {
   if (!downloadUrl || downloadUrl === "#") {
     alert("Is PDF ki Google Drive ID abhi add nahi hui hai.");
     return;
   }
-  window.open(downloadUrl, "_blank", "noopener");
+
+  const link = document.createElement("a");
+  link.href = downloadUrl;
+  link.setAttribute("download", (fileName || "document") + ".pdf");
+  link.style.display = "none";
+  document.body.appendChild(link);
+  link.click();
+  setTimeout(() => {
+    if (link.parentNode) link.parentNode.removeChild(link);
+  }, 500);
 }
 
 function renderPdfRow(file, subtitleText) {
@@ -583,7 +613,7 @@ function renderPdfRow(file, subtitleText) {
         </button>
         <button
           type="button"
-          onclick="${isReady ? `triggerDirectDownload('${safeDownload}')` : "alert('Is PDF ki Google Drive ID abhi add nahi hui hai.')"}"
+          onclick="${isReady ? `triggerDirectDownload('${safeDownload}', '${safeName}')` : "alert('Is PDF ki Google Drive ID abhi add nahi hui hai.')"}"
           class="rc-sm-icon-btn dl"
           title="Download PDF"
           aria-label="Download PDF"
@@ -769,6 +799,7 @@ if (document.readyState === "loading") {
 } else {
   renderView();
 }
+
 /* =========================================================
    JAVASCRIPT CODE: CTA Section Smooth Navigation Guard
    File: study-materials.js (Sabse neeche add karein)
