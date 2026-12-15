@@ -448,7 +448,7 @@ function getDriveUrls(file) {
   if (driveId) {
     return {
       viewerUrl: `https://drive.google.com/file/d/${driveId}/preview`,
-      downloadUrl: `https://drive.google.com/uc?export=download&id=${driveId}`
+      downloadUrl: `https://drive.usercontent.google.com/download?id=${driveId}&export=download`
     };
   }
 
@@ -458,6 +458,7 @@ function getDriveUrls(file) {
     downloadUrl: isValid ? raw : "#"
   };
 }
+
 
 function ensurePdfModal() {
   if (document.getElementById("rcPdfReaderModal")) return;
@@ -570,11 +571,17 @@ function closeRcPdfModal() {
 
 function triggerDirectDownload(downloadUrl) {
   if (!downloadUrl || downloadUrl === "#") {
-    alert("PDF No Found.");
+    alert("Is PDF ki Google Drive ID abhi add nahi hui hai.");
     return;
   }
 
-  window.location.assign(downloadUrl);
+  const link = document.createElement("a");
+  link.href = downloadUrl;
+  link.target = "_blank";
+  link.rel = "noopener noreferrer";
+  document.body.appendChild(link);
+  link.click();
+  link.remove();
 }
 
 function renderPdfRow(file, subtitleText) {
