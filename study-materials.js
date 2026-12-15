@@ -408,6 +408,7 @@ const rcStudyTree = [
 ];
 
 let pathStack = [];
+let rcPdfModalOpenedByHistory = false;
 
 const viewIconSvg = `
   <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
@@ -445,24 +446,19 @@ function getDriveUrls(file) {
   const driveId = extractDriveId(raw);
 
   if (driveId) {
-    const directDownload = `https://drive.usercontent.google.com/download?id=${driveId}&export=download&confirm=t`;
     return {
-      // Google Docs clean embedded viewer (bina Google Drive top bar/UI ke)
-      viewerUrl: `https://docs.google.com/gview?embedded=true&url=${encodeURIComponent(directDownload)}`,
-      downloadUrl: directDownload,
-      isDrive: true
+      viewerUrl: `https://drive.google.com/file/d/${driveId}/preview`,
+      downloadUrl: `https://drive.google.com/uc?export=download&id=${driveId}`
     };
   }
 
   const isValid = raw && raw !== "#" && !raw.includes("PASTE_ID_HERE");
   return {
-    viewerUrl: isValid ? `https://docs.google.com/gview?embedded=true&url=${encodeURIComponent(raw)}` : "#",
-    downloadUrl: isValid ? raw : "#",
-    isDrive: false
+    viewerUrl: isValid ? raw : "#",
+    downloadUrl: isValid ? raw : "#"
   };
 }
 
-// Clean In-Page PDF Viewer Modal (Bina Google Drive UI ke)
 function ensurePdfModal() {
   if (document.getElementById("rcPdfReaderModal")) return;
 
@@ -493,6 +489,22 @@ function ensurePdfModal() {
   document.addEventListener("keydown", (e) => {
     if (e.key === "Escape") closeRcPdfModal();
   });
+
+  window.addEventListener("popstate", () => {
+    const currentModal = document.getElementById("rcPdfReaderModal");
+    if (currentModal && currentModal.style.display === "flex") {
+      rcPdfModalOpenedByHistory = false;
+      hidePdfModalUi();
+    }
+  });
+}
+
+function hidePdfModalUi() {
+  const modal = document.getElementById("rcPdfReaderModal");
+  const frameEl = document.getElementById("rcPdfModalFrame");
+  if (modal) modal.style.display = "none";
+  if (frameEl) frameEl.src = "";
+  document.body.style.overflow = "";
 }
 
 function openRcPdfModal(title, viewerUrl, downloadUrl) {
@@ -506,6 +518,15 @@ function openRcPdfModal(title, viewerUrl, downloadUrl) {
   const frameEl = document.getElementById("rcPdfModalFrame");
   const dlBtn = document.getElementById("rcPdfModalDownloadBtn");
 
+  if (modal.style.display !== "flex") {
+    try {
+      history.pushState({ rcPdfViewerOpen: true }, "");
+      rcPdfModalOpenedByHistory = true;
+    } catch (err) {
+      rcPdfModalOpenedByHistory = false;
+    }
+  }
+
   titleEl.textContent = title || "Study Material PDF";
   frameEl.src = viewerUrl;
   dlBtn.onclick = () => triggerDirectDownload(downloadUrl, title);
@@ -515,27 +536,23 @@ function openRcPdfModal(title, viewerUrl, downloadUrl) {
 
 function closeRcPdfModal() {
   const modal = document.getElementById("rcPdfReaderModal");
-  const frameEl = document.getElementById("rcPdfModalFrame");
-  if (modal) modal.style.display = "none";
-  if (frameEl) frameEl.src = "";
-  document.body.style.overflow = "";
+  if (!modal || modal.style.display !== "flex") return;
+
+  if (rcPdfModalOpenedByHistory) {
+    rcPdfModalOpenedByHistory = false;
+    hidePdfModalUi();
+    history.back();
+  } else {
+    hidePdfModalUi();
+  }
 }
 
-// Direct Download Trigger (Bina naya tab khole seedha download start)
-function triggerDirectDownload(downloadUrl, fileName) {
+function triggerDirectDownload(downloadUrl) {
   if (!downloadUrl || downloadUrl === "#") {
     alert("Is PDF ki Google Drive ID abhi add nahi hui hai.");
     return;
   }
-
-  let dlFrame = document.getElementById("rcHiddenDownloadFrame");
-  if (!dlFrame) {
-    dlFrame = document.createElement("iframe");
-    dlFrame.id = "rcHiddenDownloadFrame";
-    dlFrame.style.display = "none";
-    document.body.appendChild(dlFrame);
-  }
-  dlFrame.src = downloadUrl;
+  window.open(downloadUrl, "_blank", "noopener");
 }
 
 function renderPdfRow(file, subtitleText) {
@@ -566,7 +583,7 @@ function renderPdfRow(file, subtitleText) {
         </button>
         <button
           type="button"
-          onclick="${isReady ? `triggerDirectDownload('${safeDownload}', '${safeName}')` : "alert('Is PDF ki Google Drive ID abhi add nahi hui hai.')"}"
+          onclick="${isReady ? `triggerDirectDownload('${safeDownload}')` : "alert('Is PDF ki Google Drive ID abhi add nahi hui hai.')"}"
           class="rc-sm-icon-btn dl"
           title="Download PDF"
           aria-label="Download PDF"
