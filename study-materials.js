@@ -110,7 +110,7 @@ const rcStudyTree = [
             subtitle: "Class 8 Science NCERT",
             icon: "🔬",
             files: [
-              { name: "Class 8 Science NCERT Book PDF", meta: "PDF • NCERT", url: "" }
+              
             ]
           },
           {
@@ -119,7 +119,7 @@ const rcStudyTree = [
             subtitle: "Class 8 Mathematics NCERT",
             icon: "📐",
             files: [
-              { name: "Class 8 Mathematics NCERT Book PDF", meta: "PDF • NCERT", url: "PASTE_ID_HERE" }
+              
             ]
           },
           {
@@ -128,25 +128,7 @@ const rcStudyTree = [
             subtitle: "Class 8 Social Science NCERT",
             icon: "🌍",
             files: [
-              { name: "Class 8 Social Science NCERT Book PDF", meta: "PDF • NCERT", url: "PASTE_ID_HERE" }
-            ]
-          },
-          {
-            id: "c8-hindi",
-            title: "Hindi",
-            subtitle: "Class 8 Hindi NCERT",
-            icon: "📖",
-            files: [
-              { name: "Class 8 Hindi NCERT Book PDF", meta: "PDF • NCERT", url: "PASTE_ID_HERE" }
-            ]
-          },
-          {
-            id: "c8-english",
-            title: "English",
-            subtitle: "Class 8 English NCERT",
-            icon: "🔤",
-            files: [
-              { name: "Class 8 English NCERT Book PDF", meta: "PDF • NCERT", url: "PASTE_ID_HERE" }
+              
             ]
           }
         ]
@@ -176,22 +158,45 @@ const rcStudyTree = [
             title: "Social Science",
             subtitle: "Class 9 Social Science NCERT",
             icon: "🗺️",
-            files: [{ name: "Class 9 Social Science NCERT Book PDF", meta: "PDF • NCERT", url: "PASTE_ID_HERE" }]
+            children: [
+          {
+            id: "c9-sst-history",
+            title: "History",
+            subtitle: "India and the Contemporary World - I",
+            icon: "🏛️",
+            files: [
+            { name: "Class 9 History NCERT PDF", meta: "PDF • NCERT", url: "PASTE_ID_HERE" }
+            ]
           },
           {
-            id: "c9-hindi",
-            title: "Hindi",
-            subtitle: "Class 9 Hindi NCERT",
-            icon: "📖",
-            files: [{ name: "Class 9 Hindi NCERT Book PDF", meta: "PDF • NCERT", url: "PASTE_ID_HERE" }]
+            id: "c9-sst-geography",
+            title: "Geography",
+            subtitle: "Contemporary India - I",
+            icon: "🗺️",
+            files: [
+            { name: "Class 9 Geography NCERT PDF", meta: "PDF • NCERT", url: "PASTE_ID_HERE" }
+            ]
           },
           {
-            id: "c9-english",
-            title: "English",
-            subtitle: "Class 9 English NCERT",
-            icon: "🔤",
-            files: [{ name: "Class 9 English NCERT Book PDF", meta: "PDF • NCERT", url: "PASTE_ID_HERE" }]
+            id: "c9-sst-civics",
+            title: "Political Science",
+            subtitle: "Democratic Politics - I",
+            icon: "⚖️",
+            files: [
+            { name: "Class 9 Political Science NCERT PDF", meta: "PDF • NCERT", url: "PASTE_ID_HERE" }
+            ]
+          },
+          {
+            id: "c9-sst-economics",
+            title: "Economics",
+            subtitle: "Economics",
+            icon: "📊",
+            files: [
+            { name: "Class 9 Economics NCERT PDF", meta: "PDF • NCERT", url: "PASTE_ID_HERE" }
+            ]
           }
+          ]
+        }
         ]
       },
       {
@@ -219,21 +224,44 @@ const rcStudyTree = [
             title: "Social Science",
             subtitle: "Class 10 Social Science NCERT",
             icon: "🌍",
-            files: [{ name: "Class 10 Social Science NCERT Book PDF", meta: "PDF • NCERT", url: "PASTE_ID_HERE" }]
-          },
-          {
-            id: "c10-hindi",
-            title: "Hindi",
-            subtitle: "Class 10 Hindi NCERT",
-            icon: "📖",
-            files: [{ name: "Class 10 Hindi NCERT Book PDF", meta: "PDF • NCERT", url: "PASTE_ID_HERE" }]
-          },
-          {
-            id: "c10-english",
-            title: "English",
-            subtitle: "Class 10 English NCERT",
-            icon: "🔤",
-            files: [{ name: "Class 10 English NCERT Book PDF", meta: "PDF • NCERT", url: "PASTE_ID_HERE" }]
+            children: [
+            {
+              id: "c10-sst-history",
+              title: "History",
+              subtitle: "India and the Contemporary World - II",
+              icon: "🏛️",
+              files: [
+              { name: "Class 10 History NCERT PDF", meta: "PDF • NCERT", url: "PASTE_ID_HERE" }
+              ]
+            },
+            {
+              id: "c10-sst-geography",
+              title: "Geography",
+              subtitle: "Contemporary India - II",
+              icon: "🗺️",
+              files: [
+              { name: "Class 10 Geography NCERT PDF", meta: "PDF • NCERT", url: "PASTE_ID_HERE" }
+              ]
+            },
+            {
+              id: "c10-sst-civics",
+              title: "Political Science",
+              subtitle: "Democratic Politics - II",
+              icon: "⚖️",
+              files: [
+              { name: "Class 10 Political Science NCERT PDF", meta: "PDF • NCERT", url: "PASTE_ID_HERE" }
+              ]
+            },
+            {
+              id: "c10-sst-economics",
+              title: "Economics",
+              subtitle: "Understanding Economic Development",
+              icon: "📊",
+              files: [
+              { name: "Class 10 Economics NCERT PDF", meta: "PDF • NCERT", url: "PASTE_ID_HERE" }
+              ]
+            }
+          ]
           }
         ]
       },
@@ -276,20 +304,6 @@ const rcStudyTree = [
             subtitle: "Class 11 Biology NCERT",
             icon: "🧬",
             files: [{ name: "Class 11 Biology NCERT PDF", meta: "PDF • NCERT", url: "PASTE_ID_HERE" }]
-          },
-          {
-            id: "c11-english",
-            title: "English",
-            subtitle: "Class 11 English NCERT",
-            icon: "🔤",
-            files: [{ name: "Class 11 English NCERT PDF", meta: "PDF • NCERT", url: "PASTE_ID_HERE" }]
-          },
-          {
-            id: "c11-hindi",
-            title: "Hindi",
-            subtitle: "Class 11 Hindi NCERT",
-            icon: "📖",
-            files: [{ name: "Class 11 Hindi NCERT PDF", meta: "PDF • NCERT", url: "PASTE_ID_HERE" }]
           }
         ]
       },
@@ -305,8 +319,20 @@ const rcStudyTree = [
             subtitle: "Class 12 Physics NCERT",
             icon: "⚡",
             files: [
-              { name: "Class 12 Physics Part 1 PDF", meta: "PDF • NCERT", url: "PASTE_ID_HERE" },
-              { name: "Class 12 Physics Part 2 PDF", meta: "PDF • NCERT", url: "PASTE_ID_HERE" }
+              { name: "Class 12 (Physics) Chapter 1", meta: "PDF • NCERT", url: "PASTE_ID_HERE" },
+              { name: "Class 12 (Physics) Chapter 2", meta: "PDF • NCERT", url: "PASTE_ID_HERE" },
+              { name: "Class 12 (Physics) Chapter 3", meta: "PDF • NCERT", url: "PASTE_ID_HERE" },
+              { name: "Class 12 (Physics) Chapter 4", meta: "PDF • NCERT", url: "PASTE_ID_HERE" },
+              { name: "Class 12 (Physics) Chapter 5", meta: "PDF • NCERT", url: "PASTE_ID_HERE" },
+              { name: "Class 12 (Physics) Chapter 6", meta: "PDF • NCERT", url: "PASTE_ID_HERE" },
+              { name: "Class 12 (Physics) Chapter 7", meta: "PDF • NCERT", url: "PASTE_ID_HERE" },
+              { name: "Class 12 (Physics) Chapter 8", meta: "PDF • NCERT", url: "PASTE_ID_HERE" },
+              { name: "Class 12 (Physics) Chapter 9", meta: "PDF • NCERT", url: "PASTE_ID_HERE" },
+              { name: "Class 12 (Physics) Chapter 10", meta: "PDF • NCERT", url: "PASTE_ID_HERE" },
+              { name: "Class 12 (Physics) Chapter 11", meta: "PDF • NCERT", url: "PASTE_ID_HERE" },
+              { name: "Class 12 (Physics) Chapter 12", meta: "PDF • NCERT", url: "PASTE_ID_HERE" },
+              { name: "Class 12 (Physics) Chapter 13", meta: "PDF • NCERT", url: "PASTE_ID_HERE" },
+              { name: "Class 12 (Physics) Chapter 14", meta: "PDF • NCERT", url: "PASTE_ID_HERE" }
             ]
           },
           {
@@ -315,8 +341,22 @@ const rcStudyTree = [
             subtitle: "Class 12 Chemistry NCERT",
             icon: "🧪",
             files: [
-              { name: "Class 12 Chemistry Part 1 PDF", meta: "PDF • NCERT", url: "PASTE_ID_HERE" },
-              { name: "Class 12 Chemistry Part 2 PDF", meta: "PDF • NCERT", url: "PASTE_ID_HERE" }
+              { name: "Class 12 (Chemistry) Chapter 1", meta: "PDF • NCERT", url: "PASTE_ID_HERE" },
+              { name: "Class 12 (Chemistry) Chapter 2", meta: "PDF • NCERT", url: "PASTE_ID_HERE" },
+              { name: "Class 12 (Chemistry) Chapter 3", meta: "PDF • NCERT", url: "PASTE_ID_HERE" },
+              { name: "Class 12 (Chemistry) Chapter 4", meta: "PDF • NCERT", url: "PASTE_ID_HERE" },
+              { name: "Class 12 (Chemistry) Chapter 5", meta: "PDF • NCERT", url: "PASTE_ID_HERE" },
+              { name: "Class 12 (Chemistry) Chapter 6", meta: "PDF • NCERT", url: "PASTE_ID_HERE" },
+              { name: "Class 12 (Chemistry) Chapter 7", meta: "PDF • NCERT", url: "PASTE_ID_HERE" },
+              { name: "Class 12 (Chemistry) Chapter 8", meta: "PDF • NCERT", url: "PASTE_ID_HERE" },
+              { name: "Class 12 (Chemistry) Chapter 9", meta: "PDF • NCERT", url: "PASTE_ID_HERE" },
+              { name: "Class 12 (Chemistry) Chapter 10", meta: "PDF • NCERT", url: "PASTE_ID_HERE" },
+              { name: "Class 12 (Chemistry) Chapter 11", meta: "PDF • NCERT", url: "PASTE_ID_HERE" },
+              { name: "Class 12 (Chemistry) Chapter 12", meta: "PDF • NCERT", url: "PASTE_ID_HERE" },
+              { name: "Class 12 (Chemistry) Chapter 13", meta: "PDF • NCERT", url: "PASTE_ID_HERE" },
+              { name: "Class 12 (Chemistry) Chapter 14", meta: "PDF • NCERT", url: "PASTE_ID_HERE" },
+              { name: "Class 12 (Chemistry) Chapter 15", meta: "PDF • NCERT", url: "PASTE_ID_HERE" },
+              { name: "Class 12 (Chemistry) Chapter 16", meta: "PDF • NCERT", url: "PASTE_ID_HERE" }
             ]
           },
           {
@@ -325,8 +365,19 @@ const rcStudyTree = [
             subtitle: "Class 12 Mathematics NCERT",
             icon: "📐",
             files: [
-              { name: "Class 12 Maths Part 1 PDF", meta: "PDF • NCERT", url: "PASTE_ID_HERE" },
-              { name: "Class 12 Maths Part 2 PDF", meta: "PDF • NCERT", url: "PASTE_ID_HERE" }
+              { name: "Class 12 (Maths) Chapter 1", meta: "PDF • NCERT", url: "PASTE_ID_HERE" },
+              { name: "Class 12 (Maths) Chapter 2", meta: "PDF • NCERT", url: "PASTE_ID_HERE" },
+              { name: "Class 12 (Maths) Chapter 3", meta: "PDF • NCERT", url: "PASTE_ID_HERE" },
+              { name: "Class 12 (Maths) Chapter 4", meta: "PDF • NCERT", url: "PASTE_ID_HERE" },
+              { name: "Class 12 (Maths) Chapter 5", meta: "PDF • NCERT", url: "PASTE_ID_HERE" },
+              { name: "Class 12 (Maths) Chapter 6", meta: "PDF • NCERT", url: "PASTE_ID_HERE" },
+              { name: "Class 12 (Maths) Chapter 7", meta: "PDF • NCERT", url: "PASTE_ID_HERE" },
+              { name: "Class 12 (Maths) Chapter 8", meta: "PDF • NCERT", url: "PASTE_ID_HERE" },
+              { name: "Class 12 (Maths) Chapter 9", meta: "PDF • NCERT", url: "PASTE_ID_HERE" },
+              { name: "Class 12 (Maths) Chapter 10", meta: "PDF • NCERT", url: "PASTE_ID_HERE" },
+              { name: "Class 12 (Maths) Chapter 11", meta: "PDF • NCERT", url: "PASTE_ID_HERE" },
+              { name: "Class 12 (Maths) Chapter 12", meta: "PDF • NCERT", url: "PASTE_ID_HERE" },
+              { name: "Class 12 (Maths) Chapter 13", meta: "PDF • NCERT", url: "PASTE_ID_HERE" }
             ]
           },
           {
@@ -334,26 +385,29 @@ const rcStudyTree = [
             title: "Biology",
             subtitle: "Class 12 Biology NCERT",
             icon: "🧬",
-            files: [{ name: "Class 12 Biology NCERT PDF", meta: "PDF • NCERT", url: "https://drive.google.com/file/d/1HbY71E2ckCIBoLO_dDavh2gkn8NaTtS8/view?usp=drivesdk" }]
-          },
-          {
-            id: "c12-english",
-            title: "English",
-            subtitle: "Class 12 English NCERT",
-            icon: "🔤",
-            files: [{ name: "Class 12 English NCERT PDF", meta: "PDF • NCERT", url: "PASTE_ID_HERE" }]
-          },
-          {
-            id: "c12-hindi",
-            title: "Hindi",
-            subtitle: "Class 12 Hindi NCERT",
-            icon: "📖",
-            files: [{ name: "Class 12 Hindi NCERT PDF", meta: "PDF • NCERT", url: "PASTE_ID_HERE" }]
+            files: [{ name: "Class 12 (Biology) Chapter 1 ", meta: "PDF • NCERT", url: "https://drive.google.com/file/d/1HbY71E2ckCIBoLO_dDavh2gkn8NaTtS8/view?usp=drivesdk" },
+              { name: "Class 12 (Biology) Chapter 2 ", meta: "PDF • NCERT", url: "https://drive.google.com/file/d/1HbY71E2ckCIBoLO_dDavh2gkn8NaTtS8/view?usp=drivesdk" },
+              { name: "Class 12 (Biology) Chapter 3 ", meta: "PDF • NCERT", url: "https://drive.google.com/file/d/1HbY71E2ckCIBoLO_dDavh2gkn8NaTtS8/view?usp=drivesdk" },
+              { name: "Class 12 (Biology) Chapter 4 ", meta: "PDF • NCERT", url: "https://drive.google.com/file/d/1HbY71E2ckCIBoLO_dDavh2gkn8NaTtS8/view?usp=drivesdk" },
+              { name: "Class 12 (Biology) Chapter 5 ", meta: "PDF • NCERT", url: "https://drive.google.com/file/d/1HbY71E2ckCIBoLO_dDavh2gkn8NaTtS8/view?usp=drivesdk" },
+              { name: "Class 12 (Biology) Chapter 6 ", meta: "PDF • NCERT", url: "https://drive.google.com/file/d/1HbY71E2ckCIBoLO_dDavh2gkn8NaTtS8/view?usp=drivesdk" },
+              { name: "Class 12 (Biology) Chapter 7 ", meta: "PDF • NCERT", url: "https://drive.google.com/file/d/1HbY71E2ckCIBoLO_dDavh2gkn8NaTtS8/view?usp=drivesdk" },
+              { name: "Class 12 (Biology) Chapter 8 ", meta: "PDF • NCERT", url: "https://drive.google.com/file/d/1HbY71E2ckCIBoLO_dDavh2gkn8NaTtS8/view?usp=drivesdk" },
+              { name: "Class 12 (Biology) Chapter 9 ", meta: "PDF • NCERT", url: "https://drive.google.com/file/d/1HbY71E2ckCIBoLO_dDavh2gkn8NaTtS8/view?usp=drivesdk" },
+              { name: "Class 12 (Biology) Chapter 10 ", meta: "PDF • NCERT", url: "https://drive.google.com/file/d/1HbY71E2ckCIBoLO_dDavh2gkn8NaTtS8/view?usp=drivesdk" },
+              { name: "Class 12 (Biology) Chapter 11 ", meta: "PDF • NCERT", url: "https://drive.google.com/file/d/1HbY71E2ckCIBoLO_dDavh2gkn8NaTtS8/view?usp=drivesdk" },
+              { name: "Class 12 (Biology) Chapter 12 ", meta: "PDF • NCERT", url: "https://drive.google.com/file/d/1HbY71E2ckCIBoLO_dDavh2gkn8NaTtS8/view?usp=drivesdk" },
+              { name: "Class 12 (Biology) Chapter 13 ", meta: "PDF • NCERT", url: "https://drive.google.com/file/d/1HbY71E2ckCIBoLO_dDavh2gkn8NaTtS8/view?usp=drivesdk" },
+              { name: "Class 12 (Biology) Chapter 14 ", meta: "PDF • NCERT", url: "https://drive.google.com/file/d/1HbY71E2ckCIBoLO_dDavh2gkn8NaTtS8/view?usp=drivesdk" },
+              { name: "Class 12 (Biology) Chapter 15 ", meta: "PDF • NCERT", url: "https://drive.google.com/file/d/1HbY71E2ckCIBoLO_dDavh2gkn8NaTtS8/view?usp=drivesdk" },
+              { name: "Class 12 (Biology) Chapter 16 ", meta: "PDF • NCERT", url: "https://drive.google.com/file/d/1HbY71E2ckCIBoLO_dDavh2gkn8NaTtS8/view?usp=drivesdk" }
+            ]
           }
         ]
       }
     ]
   },
+//*model paper 
   {
     id: "model-paper",
     title: "Model Paper",
@@ -365,24 +419,164 @@ const rcStudyTree = [
         title: "Class 12 Model Paper",
         subtitle: "Class 12 Practice Sets",
         icon: "📄",
-        files: [
-          { name: "Class 12 Physics Model Set 1", meta: "PDF • Model Paper", url: "PASTE_ID_HERE" },
-          { name: "Class 12 Chemistry Model Set 1", meta: "PDF • Model Paper", url: "PASTE_ID_HERE" },
-          { name: "Class 12 Maths Model Set 1", meta: "PDF • Model Paper", url: "PASTE_ID_HERE" }
-        ]
+        children: [
+        {
+          id: "mp-c12-physics",
+          title: "Physics",
+          subtitle: "Class 12 Physics Model Papers",
+          icon: "⚡",
+          files: [
+          { name: "Class 12 Physics Model Set 2021", meta: "PDF • Model Paper", url: "PASTE_ID_HERE" },
+          { name: "Class 12 Physics Model Set 2022", meta: "PDF • Model Paper", url: "PASTE_ID_HERE" },
+          { name: "Class 12 Physics Model Set 2023", meta: "PDF • Model Paper", url: "PASTE_ID_HERE" },
+          { name: "Class 12 Physics Model Set 2024", meta: "PDF • Model Paper", url: "PASTE_ID_HERE" },
+          { name: "Class 12 Physics Model Set 2025", meta: "PDF • Model Paper", url: "PASTE_ID_HERE" },
+          { name: "Class 12 Physics Model Set 2026", meta: "PDF • Model Paper", url: "PASTE_ID_HERE" },
+          { name: "Class 12 Physics Model Set 2027", meta: "PDF • Model Paper", url: "PASTE_ID_HERE" }
+          ]
+        },
+        {
+          id: "mp-c12-chemistry",
+          title: "Chemistry",
+          subtitle: "Class 12 Chemistry Model Papers",
+          icon: "🧪",
+          files: [
+          { name: "Class 12 Chemistry Model Set 2021", meta: "PDF • Model Paper", url: "PASTE_ID_HERE" },
+          { name: "Class 12 Chemistry Model Set 2022", meta: "PDF • Model Paper", url: "PASTE_ID_HERE" },
+          { name: "Class 12 Chemistry Model Set 2023", meta: "PDF • Model Paper", url: "PASTE_ID_HERE" },
+          { name: "Class 12 Chemistry Model Set 2024", meta: "PDF • Model Paper", url: "PASTE_ID_HERE" },
+          { name: "Class 12 Chemistry Model Set 2025", meta: "PDF • Model Paper", url: "PASTE_ID_HERE" },
+          { name: "Class 12 Chemistry Model Set 2026", meta: "PDF • Model Paper", url: "PASTE_ID_HERE" },
+          { name: "Class 12 Chemistry Model Set 2027", meta: "PDF • Model Paper", url: "PASTE_ID_HERE" }
+          ]
+        },
+        {
+          id: "mp-c12-maths",
+          title: "Mathematics",
+          subtitle: "Class 12 Mathematics Model Papers",
+          icon: "📐",
+          files: [
+          { name: "Class 12 Maths Model Set 2021", meta: "PDF • Model Paper", url: "PASTE_ID_HERE" },
+          { name: "Class 12 Maths Model Set 2022", meta: "PDF • Model Paper", url: "PASTE_ID_HERE" },
+          { name: "Class 12 Maths Model Set 2023", meta: "PDF • Model Paper", url: "PASTE_ID_HERE" },
+          { name: "Class 12 Maths Model Set 2024", meta: "PDF • Model Paper", url: "PASTE_ID_HERE" },
+          { name: "Class 12 Maths Model Set 2025", meta: "PDF • Model Paper", url: "PASTE_ID_HERE" },
+          { name: "Class 12 Maths Model Set 2026", meta: "PDF • Model Paper", url: "PASTE_ID_HERE" },
+          { name: "Class 12 Maths Model Set 2027", meta: "PDF • Model Paper", url: "PASTE_ID_HERE" }
+          ]
+        },
+        {
+          id: "mp-c12-biology",
+          title: "Biology",
+          subtitle: "Class 12 Biology Model Papers",
+          icon: "🧬",
+          files: [
+          { name: "Class 12 Biology Model Set 2021", meta: "PDF • Model Paper", url: "PASTE_ID_HERE" },
+          { name: "Class 12 Biology Model Set 2022", meta: "PDF • Model Paper", url: "PASTE_ID_HERE" },
+          { name: "Class 12 Biology Model Set 2023", meta: "PDF • Model Paper", url: "PASTE_ID_HERE" },
+          { name: "Class 12 Biology Model Set 2024", meta: "PDF • Model Paper", url: "PASTE_ID_HERE" },
+          { name: "Class 12 Biology Model Set 2025", meta: "PDF • Model Paper", url: "PASTE_ID_HERE" },
+          { name: "Class 12 Biology Model Set 2026", meta: "PDF • Model Paper", url: "PASTE_ID_HERE" },
+          { name: "Class 12 Biology Model Set 2027", meta: "PDF • Model Paper", url: "PASTE_ID_HERE" }
+          ]
+        },
+        {
+          id: "mp-c12-english",
+          title: "English",
+          subtitle: "Class 12 English Model Papers",
+          icon: "🔤",
+          files: [
+          { name: "Class 12 English Model Set 2021", meta: "PDF • Model Paper", url: "PASTE_ID_HERE" },
+          { name: "Class 12 English Model Set 2022", meta: "PDF • Model Paper", url: "PASTE_ID_HERE" },
+          { name: "Class 12 English Model Set 2023", meta: "PDF • Model Paper", url: "PASTE_ID_HERE" },
+          { name: "Class 12 English Model Set 2024", meta: "PDF • Model Paper", url: "PASTE_ID_HERE" },
+          { name: "Class 12 English Model Set 2025", meta: "PDF • Model Paper", url: "PASTE_ID_HERE" },
+          { name: "Class 12 English Model Set 2026", meta: "PDF • Model Paper", url: "PASTE_ID_HERE" },
+          { name: "Class 12 English Model Set 2027", meta: "PDF • Model Paper", url: "PASTE_ID_HERE" }
+          ]
+        },
+        {
+          id: "mp-c12-hindi",
+          title: "Hindi",
+          subtitle: "Class 12 Hindi Model Papers",
+          icon: "📖",
+          files: [
+          { name: "Class 12 Hindi Model Set 2021", meta: "PDF • Model Paper", url: "PASTE_ID_HERE" },
+          { name: "Class 12 Hindi Model Set 2022", meta: "PDF • Model Paper", url: "PASTE_ID_HERE" },
+          { name: "Class 12 Hindi Model Set 2023", meta: "PDF • Model Paper", url: "PASTE_ID_HERE" },
+          { name: "Class 12 Hindi Model Set 2024", meta: "PDF • Model Paper", url: "PASTE_ID_HERE" },
+          { name: "Class 12 Hindi Model Set 2025", meta: "PDF • Model Paper", url: "PASTE_ID_HERE" },
+          { name: "Class 12 Hindi Model Set 2026", meta: "PDF • Model Paper", url: "PASTE_ID_HERE" },
+          { name: "Class 12 Hindi Model Set 2027", meta: "PDF • Model Paper", url: "PASTE_ID_HERE" }
+          ]
+        }
+      ]
       },
       {
         id: "mp-class-10",
         title: "Class 10 Model Paper",
         subtitle: "Class 10 Practice Sets",
         icon: "📄",
-        files: [
-          { name: "Class 10 Science Model Set 1", meta: "PDF • Model Paper", url: "PASTE_ID_HERE" },
+        children: [
+        {
+          id: "mp-c10-science",
+          title: "Science",
+          subtitle: "Class 10 Science Model Papers",
+          icon: "⚗️",
+          files: [
+          { name: "Class 10 Science Model Set 1", meta: "PDF • Model Paper", url: "PASTE_ID_HERE" }
+          ]
+        },
+        {
+          id: "mp-c10-maths",
+          title: "Mathematics",
+          subtitle: "Class 10 Mathematics Model Papers",
+          icon: "📐",
+          files: [
           { name: "Class 10 Maths Model Set 1", meta: "PDF • Model Paper", url: "PASTE_ID_HERE" }
+          ]
+        },
+        {
+          id: "mp-c10-sst",
+          title: "Social Science",
+          subtitle: "Class 10 Social Science Model Papers",
+          icon: "🌍",
+          files: [
+          { name: "Class 10 Social Science Model Set 1", meta: "PDF • Model Paper", url: "PASTE_ID_HERE" }
+          ]
+        },
+        {
+          id: "mp-c10-hindi",
+          title: "Hindi",
+          subtitle: "Class 10 Hindi Model Papers",
+          icon: "📖",
+          files: [
+          { name: "Class 10 Hindi Model Set 1", meta: "PDF • Model Paper", url: "PASTE_ID_HERE" }
+          ]
+        },
+        {
+          id: "mp-c10-english",
+          title: "English",
+          subtitle: "Class 10 English Model Papers",
+          icon: "🔤",
+          files: [
+          { name: "Class 10 English Model Set 1", meta: "PDF • Model Paper", url: "PASTE_ID_HERE" }
+          ]
+        },
+        {
+          id: "mp-c10-sanskrit",
+          title: "Sanskrit",
+          subtitle: "Class 10 Sanskrit Model Papers",
+          icon: "🕉️",
+          files: [
+          { name: "Class 10 Sanskrit Model Set 1", meta: "PDF • Model Paper", url: "PASTE_ID_HERE" }
+          ]
+        }
         ]
       }
     ]
   },
+//* Question Bank
   {
     id: "question-bank",
     title: "Question Bank",
