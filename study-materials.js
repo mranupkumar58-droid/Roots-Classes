@@ -104,33 +104,7 @@ const rcStudyTree = [
         subtitle: "Class 8 NCERT All Subjects",
         icon: "🎓",
         children: [
-          {
-            id: "c8-science",
-            title: "Science",
-            subtitle: "Class 8 Science NCERT",
-            icon: "🔬",
-            files: [
-              
-            ]
-          },
-          {
-            id: "c8-maths",
-            title: "Mathematics",
-            subtitle: "Class 8 Mathematics NCERT",
-            icon: "📐",
-            files: [
-              
-            ]
-          },
-          {
-            id: "c8-sst",
-            title: "Social Science",
-            subtitle: "Class 8 Social Science NCERT",
-            icon: "🌍",
-            files: [
-              
-            ]
-          }
+          
         ]
       },
       {
@@ -319,20 +293,21 @@ const rcStudyTree = [
             subtitle: "Class 12 Physics NCERT",
             icon: "⚡",
             files: [
-              { name: "Class 12 (Physics) Chapter 1", meta: "PDF • NCERT", url: "PASTE_ID_HERE" },
-              { name: "Class 12 (Physics) Chapter 2", meta: "PDF • NCERT", url: "PASTE_ID_HERE" },
-              { name: "Class 12 (Physics) Chapter 3", meta: "PDF • NCERT", url: "PASTE_ID_HERE" },
-              { name: "Class 12 (Physics) Chapter 4", meta: "PDF • NCERT", url: "PASTE_ID_HERE" },
-              { name: "Class 12 (Physics) Chapter 5", meta: "PDF • NCERT", url: "PASTE_ID_HERE" },
-              { name: "Class 12 (Physics) Chapter 6", meta: "PDF • NCERT", url: "PASTE_ID_HERE" },
-              { name: "Class 12 (Physics) Chapter 7", meta: "PDF • NCERT", url: "PASTE_ID_HERE" },
-              { name: "Class 12 (Physics) Chapter 8", meta: "PDF • NCERT", url: "PASTE_ID_HERE" },
-              { name: "Class 12 (Physics) Chapter 9", meta: "PDF • NCERT", url: "PASTE_ID_HERE" },
-              { name: "Class 12 (Physics) Chapter 10", meta: "PDF • NCERT", url: "PASTE_ID_HERE" },
-              { name: "Class 12 (Physics) Chapter 11", meta: "PDF • NCERT", url: "PASTE_ID_HERE" },
-              { name: "Class 12 (Physics) Chapter 12", meta: "PDF • NCERT", url: "PASTE_ID_HERE" },
-              { name: "Class 12 (Physics) Chapter 13", meta: "PDF • NCERT", url: "PASTE_ID_HERE" },
-              { name: "Class 12 (Physics) Chapter 14", meta: "PDF • NCERT", url: "PASTE_ID_HERE" }
+              { name: "Class 12 (Physics) Chapter 1", meta: "PDF • NCERT", url: "https://drive.google.com/file/d/1QlrmuvQ9thbebAZAWTFKL9XijCULf76S/view?usp=drivesdk" },
+              { name: "Class 12 (Physics) Chapter 2", meta: "PDF • NCERT", url: "https://drive.google.com/file/d/1I5lksIWouNOi_q0enmK_PaBUuMjiqJ7Y/view?usp=drivesdk" },
+              { name: "Class 12 (Physics) Chapter 3", meta: "PDF • NCERT", url: "https://drive.google.com/file/d/1b4iUxN88wOUkZvzJLSU9A_5UdBQrJG0N/view?usp=drivesdk" },
+              { name: "Class 12 (Physics) Chapter 4", meta: "PDF • NCERT", url: "https://drive.google.com/file/d/1uG1llw00bn48FqbT68GwF-u3W67GwnJe/view?usp=drivesdk" },
+              { name: "Class 12 (Physics) Chapter 5", meta: "PDF • NCERT", url: "https://drive.google.com/file/d/1rLGXoFkBgd6MQW0Ofu_mniSkDFijhqtn/view?usp=drivesdk" },
+              { name: "Class 12 (Physics) Chapter 6", meta: "PDF • NCERT", url: "https://drive.google.com/file/d/1gwy_1tUTCgwewgIg3nh1FRw9JSwNUm0a/view?usp=drivesdk" },
+              { name: "Class 12 (Physics) Chapter 7", meta: "PDF • NCERT", url: "https://drive.google.com/file/d/1DVaDXf7WM4cOFInNN2jC65_tUFQsqndL/view?usp=drivesdk" },
+              { name: "Class 12 (Physics) Chapter 8", meta: "PDF • NCERT", url: "https://drive.google.com/file/d/1hZR-WJyucH-tZQX9B03Z2dsH8bG0K1KO/view?usp=drivesdk" },
+              { name: "Class 12 (Physics) Chapter 9", meta: "PDF • NCERT", url: "https://drive.google.com/file/d/16U1MIBa8jIM2Xfot2SzKMDUCNFrysske/view?usp=drivesdk" },
+              { name: "Class 12 (Physics) Chapter 10", meta: "PDF • NCERT", url: "https://drive.google.com/file/d/1pEnshJB6cTI66VULZMY5uEV4hYKA0dQy/view?usp=drivesdk" },
+              { name: "Class 12 (Physics) Chapter 11", meta: "PDF • NCERT", url: "https://drive.google.com/file/d/1P2ZfJwX8Iw4WEq_cO82WYnLRTNwYi_G_/view?usp=drivesdk" },
+              { name: "Class 12 (Physics) Chapter 12", meta: "PDF • NCERT", url: "https://drive.google.com/file/d/1uTlUeTDhWHB22r_OiaV6iEkbM7zHtwDv/view?usp=drivesdk" },
+              { name: "Class 12 (Physics) Chapter 13", meta: "PDF • NCERT", url: "https://drive.google.com/file/d/1rcS6olLJCdMtE0K7Cc0AyzlsPUpVwcN3/view?usp=drivesdk" },
+              { name: "Class 12 (Physics) Chapter 14", meta: "PDF • NCERT", url: "https://drive.google.com/file/d/1z8x5WdtFs3EBYA27z6ylYqxAbxje4psF/view?usp=drivesdk" },
+              { name: "Class 12 (Physics) Chapter 15", meta: "PDF • NCERT", url: "https://drive.google.com/file/d/1NgRpanC6ZIUFrxv39oA9ZsLLRjA4VhJ7/view?usp=drivesdk" }
             ]
           },
           {
@@ -341,22 +316,22 @@ const rcStudyTree = [
             subtitle: "Class 12 Chemistry NCERT",
             icon: "🧪",
             files: [
-              { name: "Class 12 (Chemistry) Chapter 1", meta: "PDF • NCERT", url: "PASTE_ID_HERE" },
-              { name: "Class 12 (Chemistry) Chapter 2", meta: "PDF • NCERT", url: "PASTE_ID_HERE" },
-              { name: "Class 12 (Chemistry) Chapter 3", meta: "PDF • NCERT", url: "PASTE_ID_HERE" },
-              { name: "Class 12 (Chemistry) Chapter 4", meta: "PDF • NCERT", url: "PASTE_ID_HERE" },
-              { name: "Class 12 (Chemistry) Chapter 5", meta: "PDF • NCERT", url: "PASTE_ID_HERE" },
-              { name: "Class 12 (Chemistry) Chapter 6", meta: "PDF • NCERT", url: "PASTE_ID_HERE" },
-              { name: "Class 12 (Chemistry) Chapter 7", meta: "PDF • NCERT", url: "PASTE_ID_HERE" },
-              { name: "Class 12 (Chemistry) Chapter 8", meta: "PDF • NCERT", url: "PASTE_ID_HERE" },
-              { name: "Class 12 (Chemistry) Chapter 9", meta: "PDF • NCERT", url: "PASTE_ID_HERE" },
-              { name: "Class 12 (Chemistry) Chapter 10", meta: "PDF • NCERT", url: "PASTE_ID_HERE" },
-              { name: "Class 12 (Chemistry) Chapter 11", meta: "PDF • NCERT", url: "PASTE_ID_HERE" },
-              { name: "Class 12 (Chemistry) Chapter 12", meta: "PDF • NCERT", url: "PASTE_ID_HERE" },
-              { name: "Class 12 (Chemistry) Chapter 13", meta: "PDF • NCERT", url: "PASTE_ID_HERE" },
-              { name: "Class 12 (Chemistry) Chapter 14", meta: "PDF • NCERT", url: "PASTE_ID_HERE" },
-              { name: "Class 12 (Chemistry) Chapter 15", meta: "PDF • NCERT", url: "PASTE_ID_HERE" },
-              { name: "Class 12 (Chemistry) Chapter 16", meta: "PDF • NCERT", url: "PASTE_ID_HERE" }
+              { name: "Class 12 (Chemistry) Chapter 1", meta: "PDF • NCERT", url: "https://drive.google.com/file/d/1JSAzfBg6EGKVoXSBdz53uiDNw8M8FZR3/view?usp=drivesdk" },
+              { name: "Class 12 (Chemistry) Chapter 2", meta: "PDF • NCERT", url: "https://drive.google.com/file/d/1xtlnLybo4MDtm9ustepoM-soh6zDgqJr/view?usp=drivesdk" },
+              { name: "Class 12 (Chemistry) Chapter 3", meta: "PDF • NCERT", url: "https://drive.google.com/file/d/1dpC2Me0KHcRr-J72LCtmGkq3lG1JBxUb/view?usp=drivesdk" },
+              { name: "Class 12 (Chemistry) Chapter 4", meta: "PDF • NCERT", url: "https://drive.google.com/file/d/1eOYSL1jaAL0hBAJLJDS8b5IaxK1Dwzt5/view?usp=drivesdk" },
+              { name: "Class 12 (Chemistry) Chapter 5", meta: "PDF • NCERT", url: "https://drive.google.com/file/d/1M8ubU9XETqQzNVKMYv4EO9z6MvMA8Q5j/view?usp=drivesdk" },
+              { name: "Class 12 (Chemistry) Chapter 6", meta: "PDF • NCERT", url: "https://drive.google.com/file/d/1-AfdJJ50owhdsW5MFGnT5rN4GIlwKaM6/view?usp=drivesdk" },
+              { name: "Class 12 (Chemistry) Chapter 7", meta: "PDF • NCERT", url: "https://drive.google.com/file/d/1keIWkCLP7AHUfQG72q2PVs1noSeb1hUs/view?usp=drivesdk" },
+              { name: "Class 12 (Chemistry) Chapter 8", meta: "PDF • NCERT", url: "https://drive.google.com/file/d/1DDDRjH7EQJOnnMfLfIa-APj-NDwJ6SA_/view?usp=drivesdk" },
+              { name: "Class 12 (Chemistry) Chapter 9", meta: "PDF • NCERT", url: "https://drive.google.com/file/d/1OmVX3LITv-dTFyPOBfj5ImEF8XP5zftC/view?usp=drivesdk" },
+              { name: "Class 12 (Chemistry) Chapter 10", meta: "PDF • NCERT", url: "https://drive.google.com/file/d/14YIWcEP6sVjr0Hv8i6-CZDG4epLjJ_aH/view?usp=drivesdk" },
+              { name: "Class 12 (Chemistry) Chapter 11", meta: "PDF • NCERT", url: "https://drive.google.com/file/d/1tyOsqepW2AzkUcNr6Y6YkLSiXbZ9qRuM/view?usp=drivesdk" },
+              { name: "Class 12 (Chemistry) Chapter 12", meta: "PDF • NCERT", url: "https://drive.google.com/file/d/1sRheBh6CvB1vewVkuQHGmazWmk9PEn_K/view?usp=drivesdk" },
+              { name: "Class 12 (Chemistry) Chapter 13", meta: "PDF • NCERT", url: "https://drive.google.com/file/d/1_XUsQ-0FoKp8DmCDV-aH6s4tnnfJMOJJ/view?usp=drivesdk" },
+              { name: "Class 12 (Chemistry) Chapter 14", meta: "PDF • NCERT", url: "https://drive.google.com/file/d/1euLkGwBqPzOg5oIMWXtSxf55MnGaYykr/view?usp=drivesdk" },
+              { name: "Class 12 (Chemistry) Chapter 15", meta: "PDF • NCERT", url: "https://drive.google.com/file/d/1Q_I67HjMdBWghtNVdS2mufZY5rsJdCCh/view?usp=drivesdk" },
+              { name: "Class 12 (Chemistry) Chapter 16", meta: "PDF • NCERT", url: "https://drive.google.com/file/d/1aJe6F6AQUrXLvrxpq7-KBUUYvnmpMmIz/view?usp=drivesdk" }
             ]
           },
           {
@@ -365,19 +340,19 @@ const rcStudyTree = [
             subtitle: "Class 12 Mathematics NCERT",
             icon: "📐",
             files: [
-              { name: "Class 12 (Maths) Chapter 1", meta: "PDF • NCERT", url: "PASTE_ID_HERE" },
-              { name: "Class 12 (Maths) Chapter 2", meta: "PDF • NCERT", url: "PASTE_ID_HERE" },
-              { name: "Class 12 (Maths) Chapter 3", meta: "PDF • NCERT", url: "PASTE_ID_HERE" },
-              { name: "Class 12 (Maths) Chapter 4", meta: "PDF • NCERT", url: "PASTE_ID_HERE" },
-              { name: "Class 12 (Maths) Chapter 5", meta: "PDF • NCERT", url: "PASTE_ID_HERE" },
-              { name: "Class 12 (Maths) Chapter 6", meta: "PDF • NCERT", url: "PASTE_ID_HERE" },
-              { name: "Class 12 (Maths) Chapter 7", meta: "PDF • NCERT", url: "PASTE_ID_HERE" },
-              { name: "Class 12 (Maths) Chapter 8", meta: "PDF • NCERT", url: "PASTE_ID_HERE" },
-              { name: "Class 12 (Maths) Chapter 9", meta: "PDF • NCERT", url: "PASTE_ID_HERE" },
-              { name: "Class 12 (Maths) Chapter 10", meta: "PDF • NCERT", url: "PASTE_ID_HERE" },
-              { name: "Class 12 (Maths) Chapter 11", meta: "PDF • NCERT", url: "PASTE_ID_HERE" },
-              { name: "Class 12 (Maths) Chapter 12", meta: "PDF • NCERT", url: "PASTE_ID_HERE" },
-              { name: "Class 12 (Maths) Chapter 13", meta: "PDF • NCERT", url: "PASTE_ID_HERE" }
+              { name: "Class 12 (Maths) Chapter 1", meta: "PDF • NCERT", url: "https://drive.google.com/file/d/1RZmzwEzgc313yvSmYbZSMoOMogd_i6pS/view?usp=drivesdk" },
+              { name: "Class 12 (Maths) Chapter 2", meta: "PDF • NCERT", url: "https://drive.google.com/file/d/1noUH-zB-vz0iHjFikKm2gCUO0xMopMkz/view?usp=drivesdk" },
+              { name: "Class 12 (Maths) Chapter 3", meta: "PDF • NCERT", url: "https://drive.google.com/file/d/1xtDRrdM19CO3MTf0PXuP8f8jf643rFjB/view?usp=drivesdk" },
+              { name: "Class 12 (Maths) Chapter 4", meta: "PDF • NCERT", url: "https://drive.google.com/file/d/1la_fO3ED5sD3gWGFE8CJca7hcMJUtrpq/view?usp=drivesdk" },
+              { name: "Class 12 (Maths) Chapter 5", meta: "PDF • NCERT", url: "https://drive.google.com/file/d/1-rXzgQ_hNmVL3Mub3bk2yS5bkBziTzuU/view?usp=drivesdk" },
+              { name: "Class 12 (Maths) Chapter 6", meta: "PDF • NCERT", url: "https://drive.google.com/file/d/1S7NDxoE062E2eVUEssBU8hzDZqjcK0Fr/view?usp=drivesdk" },
+              { name: "Class 12 (Maths) Chapter 7", meta: "PDF • NCERT", url: "https://drive.google.com/file/d/1uWmUNjxQe_YY4odkz7PcZWqGKpdIBwzj/view?usp=drivesdk" },
+              { name: "Class 12 (Maths) Chapter 8", meta: "PDF • NCERT", url: "https://drive.google.com/file/d/1hvTbcMJVVi6JZnTLWyLI08kroF2UcMM6/view?usp=drivesdk" },
+              { name: "Class 12 (Maths) Chapter 9", meta: "PDF • NCERT", url: "https://drive.google.com/file/d/1pTcU1DkaO0Xy530fryBLzfoGFxByZ7yx/view?usp=drivesdk" },
+              { name: "Class 12 (Maths) Chapter 10", meta: "PDF • NCERT", url: "https://drive.google.com/file/d/1Z1dLSPZ6UlsrxxzZt5q48G2l_g89ZTkw/view?usp=drivesdk" },
+              { name: "Class 12 (Maths) Chapter 11", meta: "PDF • NCERT", url: "https://drive.google.com/file/d/1i_iMz1Zrjd_zj0s_Tvfygz6tQq4SeGk5/view?usp=drivesdk" },
+              { name: "Class 12 (Maths) Chapter 12", meta: "PDF • NCERT", url: "https://drive.google.com/file/d/1veer1q3Dav3VQrnc4JDkmFGKDAUV2g3q/view?usp=drivesdk" },
+              { name: "Class 12 (Maths) Chapter 13", meta: "PDF • NCERT", url: "https://drive.google.com/file/d/17S0QtwtNJQuFlWB0UqHUxFPLJ1Nr2hlc/view?usp=drivesdk" }
             ]
           },
           {
@@ -386,21 +361,21 @@ const rcStudyTree = [
             subtitle: "Class 12 Biology NCERT",
             icon: "🧬",
             files: [{ name: "Class 12 (Biology) Chapter 1 ", meta: "PDF • NCERT", url: "https://drive.google.com/file/d/1HbY71E2ckCIBoLO_dDavh2gkn8NaTtS8/view?usp=drivesdk" },
-              { name: "Class 12 (Biology) Chapter 2 ", meta: "PDF • NCERT", url: "https://drive.google.com/file/d/1HbY71E2ckCIBoLO_dDavh2gkn8NaTtS8/view?usp=drivesdk" },
-              { name: "Class 12 (Biology) Chapter 3 ", meta: "PDF • NCERT", url: "https://drive.google.com/file/d/1HbY71E2ckCIBoLO_dDavh2gkn8NaTtS8/view?usp=drivesdk" },
-              { name: "Class 12 (Biology) Chapter 4 ", meta: "PDF • NCERT", url: "https://drive.google.com/file/d/1HbY71E2ckCIBoLO_dDavh2gkn8NaTtS8/view?usp=drivesdk" },
-              { name: "Class 12 (Biology) Chapter 5 ", meta: "PDF • NCERT", url: "https://drive.google.com/file/d/1HbY71E2ckCIBoLO_dDavh2gkn8NaTtS8/view?usp=drivesdk" },
-              { name: "Class 12 (Biology) Chapter 6 ", meta: "PDF • NCERT", url: "https://drive.google.com/file/d/1HbY71E2ckCIBoLO_dDavh2gkn8NaTtS8/view?usp=drivesdk" },
-              { name: "Class 12 (Biology) Chapter 7 ", meta: "PDF • NCERT", url: "https://drive.google.com/file/d/1HbY71E2ckCIBoLO_dDavh2gkn8NaTtS8/view?usp=drivesdk" },
-              { name: "Class 12 (Biology) Chapter 8 ", meta: "PDF • NCERT", url: "https://drive.google.com/file/d/1HbY71E2ckCIBoLO_dDavh2gkn8NaTtS8/view?usp=drivesdk" },
-              { name: "Class 12 (Biology) Chapter 9 ", meta: "PDF • NCERT", url: "https://drive.google.com/file/d/1HbY71E2ckCIBoLO_dDavh2gkn8NaTtS8/view?usp=drivesdk" },
-              { name: "Class 12 (Biology) Chapter 10 ", meta: "PDF • NCERT", url: "https://drive.google.com/file/d/1HbY71E2ckCIBoLO_dDavh2gkn8NaTtS8/view?usp=drivesdk" },
-              { name: "Class 12 (Biology) Chapter 11 ", meta: "PDF • NCERT", url: "https://drive.google.com/file/d/1HbY71E2ckCIBoLO_dDavh2gkn8NaTtS8/view?usp=drivesdk" },
-              { name: "Class 12 (Biology) Chapter 12 ", meta: "PDF • NCERT", url: "https://drive.google.com/file/d/1HbY71E2ckCIBoLO_dDavh2gkn8NaTtS8/view?usp=drivesdk" },
-              { name: "Class 12 (Biology) Chapter 13 ", meta: "PDF • NCERT", url: "https://drive.google.com/file/d/1HbY71E2ckCIBoLO_dDavh2gkn8NaTtS8/view?usp=drivesdk" },
-              { name: "Class 12 (Biology) Chapter 14 ", meta: "PDF • NCERT", url: "https://drive.google.com/file/d/1HbY71E2ckCIBoLO_dDavh2gkn8NaTtS8/view?usp=drivesdk" },
-              { name: "Class 12 (Biology) Chapter 15 ", meta: "PDF • NCERT", url: "https://drive.google.com/file/d/1HbY71E2ckCIBoLO_dDavh2gkn8NaTtS8/view?usp=drivesdk" },
-              { name: "Class 12 (Biology) Chapter 16 ", meta: "PDF • NCERT", url: "https://drive.google.com/file/d/1HbY71E2ckCIBoLO_dDavh2gkn8NaTtS8/view?usp=drivesdk" }
+              { name: "Class 12 (Biology) Chapter 2 ", meta: "PDF • NCERT", url: "https://drive.google.com/file/d/1AYCHy-N20nyaqN_mhOKy2mAh8jjAb4Ie/view?usp=drivesdk" },
+              { name: "Class 12 (Biology) Chapter 3 ", meta: "PDF • NCERT", url: "https://drive.google.com/file/d/1sziBxX2KHNYRe6NmEtmLKNxS2fO1jqYK/view?usp=drivesdk" },
+              { name: "Class 12 (Biology) Chapter 4 ", meta: "PDF • NCERT", url: "https://drive.google.com/file/d/1UPZkiry2guS4KMci8kvfHS3bTYc7AG4j/view?usp=drivesdk" },
+              { name: "Class 12 (Biology) Chapter 5 ", meta: "PDF • NCERT", url: "https://drive.google.com/file/d/15ZB89f6XqPO9zwusnfxnHJMUWAlK8WMj/view?usp=drivesdk" },
+              { name: "Class 12 (Biology) Chapter 6 ", meta: "PDF • NCERT", url: "https://drive.google.com/file/d/1yh7okbzIB1uxyYcrUOpPA3C3dr1ZrXM0/view?usp=drivesdk" },
+              { name: "Class 12 (Biology) Chapter 7 ", meta: "PDF • NCERT", url: "https://drive.google.com/file/d/1AK8sCRbway9opkaeHY3f52ehZcoZjIT-/view?usp=drivesdk" },
+              { name: "Class 12 (Biology) Chapter 8 ", meta: "PDF • NCERT", url: "https://drive.google.com/file/d/1h9X9F0GX8EPlhJfTaxNRZj_AidEaZ3ZQ/view?usp=drivesdk" },
+              { name: "Class 12 (Biology) Chapter 9 ", meta: "PDF • NCERT", url: "https://drive.google.com/file/d/1uh9VkUSafoMnLMysilEpEvNjvGPgsHs7/view?usp=drivesdk" },
+              { name: "Class 12 (Biology) Chapter 10 ", meta: "PDF • NCERT", url: "https://drive.google.com/file/d/1OCi-szWzjXxiopLefIV0R33taKDKBQ0C/view?usp=drivesdk" },
+              { name: "Class 12 (Biology) Chapter 11 ", meta: "PDF • NCERT", url: "https://drive.google.com/file/d/1sGBnaEcEzUfYZYmgkRQDftrLxONTDYlF/view?usp=drivesdk" },
+              { name: "Class 12 (Biology) Chapter 12 ", meta: "PDF • NCERT", url: "https://drive.google.com/file/d/1shQFwudTwLJbwCuCYCqMAqqXFlpHl2pw/view?usp=drivesdk" },
+              { name: "Class 12 (Biology) Chapter 13 ", meta: "PDF • NCERT", url: "https://drive.google.com/file/d/1UjL1S2siC1vvqum7Y4yLXEvRF6nrXu1w/view?usp=drivesdk" },
+              { name: "Class 12 (Biology) Chapter 14 ", meta: "PDF • NCERT", url: "https://drive.google.com/file/d/1GvYP80gLLYzUNnhASSZjN7Pdh7ETbkh4/view?usp=drivesdk" },
+              { name: "Class 12 (Biology) Chapter 15 ", meta: "PDF • NCERT", url: "https://drive.google.com/file/d/1p9Tmel42FyEApYEcIEZVhimukb5TGyf3/view?usp=drivesdk" },
+              { name: "Class 12 (Biology) Chapter 16 ", meta: "PDF • NCERT", url: "https://drive.google.com/file/d/1aOaFHcizdxYCPj-odXYmC-eG-nXgyRU5/view?usp=drivesdk" }
             ]
           }
         ]
@@ -1012,4 +987,3 @@ if (document.readyState === "loading") {
     });
   });
 })();
-/* ================= END OF JAVASCRIPT CODE ================= */
