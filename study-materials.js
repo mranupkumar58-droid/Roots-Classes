@@ -568,21 +568,13 @@ function closeRcPdfModal() {
   }
 }
 
-function triggerDirectDownload(downloadUrl, fileName) {
+function triggerDirectDownload(downloadUrl) {
   if (!downloadUrl || downloadUrl === "#") {
-    alert("Is PDF ki Google Drive ID abhi add nahi hui hai.");
+    alert("PDF No Found.");
     return;
   }
 
-  const link = document.createElement("a");
-  link.href = downloadUrl;
-  link.setAttribute("download", (fileName || "document") + ".pdf");
-  link.style.display = "none";
-  document.body.appendChild(link);
-  link.click();
-  setTimeout(() => {
-    if (link.parentNode) link.parentNode.removeChild(link);
-  }, 500);
+  window.location.assign(downloadUrl);
 }
 
 function renderPdfRow(file, subtitleText) {
@@ -713,7 +705,7 @@ function renderView() {
   }
 
   if (folders.length === 0 && files.length === 0) {
-    html += `<div class="rc-sm-empty">Is folder mein abhi files add nahi hui hain.</div>`;
+    html += `<div class="rc-sm-empty">this PDF no found.</div>`;
   }
 
   itemsContainerEl.innerHTML = html;
