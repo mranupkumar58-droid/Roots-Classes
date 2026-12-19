@@ -392,165 +392,217 @@ const rcStudyTree = [
       {
         id: "mp-class-12",
         title: "Class 12 Model Paper",
-        subtitle: "Class 12 Practice Sets",
+        subtitle: "Class 12 Practice Sets (Year-wise)",
         icon: "📄",
         children: [
-        {
-          id: "mp-c12-physics",
-          title: "Physics",
-          subtitle: "Class 12 Physics Model Papers",
-          icon: "⚡",
-          files: [
-          { name: "Class 12 Physics Model Set 2021", meta: "PDF • Model Paper", url: "PASTE_ID_HERE" },
-          { name: "Class 12 Physics Model Set 2022", meta: "PDF • Model Paper", url: "PASTE_ID_HERE" },
-          { name: "Class 12 Physics Model Set 2023", meta: "PDF • Model Paper", url: "PASTE_ID_HERE" },
-          { name: "Class 12 Physics Model Set 2024", meta: "PDF • Model Paper", url: "PASTE_ID_HERE" },
-          { name: "Class 12 Physics Model Set 2025", meta: "PDF • Model Paper", url: "PASTE_ID_HERE" },
-          { name: "Class 12 Physics Model Set 2026", meta: "PDF • Model Paper", url: "PASTE_ID_HERE" },
-          { name: "Class 12 Physics Model Set 2027", meta: "PDF • Model Paper", url: "PASTE_ID_HERE" }
-          ]
-        },
-        {
-          id: "mp-c12-chemistry",
-          title: "Chemistry",
-          subtitle: "Class 12 Chemistry Model Papers",
-          icon: "🧪",
-          files: [
-          { name: "Class 12 Chemistry Model Set 2021", meta: "PDF • Model Paper", url: "PASTE_ID_HERE" },
-          { name: "Class 12 Chemistry Model Set 2022", meta: "PDF • Model Paper", url: "PASTE_ID_HERE" },
-          { name: "Class 12 Chemistry Model Set 2023", meta: "PDF • Model Paper", url: "PASTE_ID_HERE" },
-          { name: "Class 12 Chemistry Model Set 2024", meta: "PDF • Model Paper", url: "PASTE_ID_HERE" },
-          { name: "Class 12 Chemistry Model Set 2025", meta: "PDF • Model Paper", url: "PASTE_ID_HERE" },
-          { name: "Class 12 Chemistry Model Set 2026", meta: "PDF • Model Paper", url: "PASTE_ID_HERE" },
-          { name: "Class 12 Chemistry Model Set 2027", meta: "PDF • Model Paper", url: "PASTE_ID_HERE" }
-          ]
-        },
-        {
-          id: "mp-c12-maths",
-          title: "Mathematics",
-          subtitle: "Class 12 Mathematics Model Papers",
-          icon: "📐",
-          files: [
-          { name: "Class 12 Maths Model Set 2021", meta: "PDF • Model Paper", url: "PASTE_ID_HERE" },
-          { name: "Class 12 Maths Model Set 2022", meta: "PDF • Model Paper", url: "PASTE_ID_HERE" },
-          { name: "Class 12 Maths Model Set 2023", meta: "PDF • Model Paper", url: "PASTE_ID_HERE" },
-          { name: "Class 12 Maths Model Set 2024", meta: "PDF • Model Paper", url: "PASTE_ID_HERE" },
-          { name: "Class 12 Maths Model Set 2025", meta: "PDF • Model Paper", url: "PASTE_ID_HERE" },
-          { name: "Class 12 Maths Model Set 2026", meta: "PDF • Model Paper", url: "PASTE_ID_HERE" },
-          { name: "Class 12 Maths Model Set 2027", meta: "PDF • Model Paper", url: "PASTE_ID_HERE" }
-          ]
-        },
-        {
-          id: "mp-c12-biology",
-          title: "Biology",
-          subtitle: "Class 12 Biology Model Papers",
-          icon: "🧬",
-          files: [
-          { name: "Class 12 Biology Model Set 2021", meta: "PDF • Model Paper", url: "PASTE_ID_HERE" },
-          { name: "Class 12 Biology Model Set 2022", meta: "PDF • Model Paper", url: "PASTE_ID_HERE" },
-          { name: "Class 12 Biology Model Set 2023", meta: "PDF • Model Paper", url: "PASTE_ID_HERE" },
-          { name: "Class 12 Biology Model Set 2024", meta: "PDF • Model Paper", url: "PASTE_ID_HERE" },
-          { name: "Class 12 Biology Model Set 2025", meta: "PDF • Model Paper", url: "PASTE_ID_HERE" },
-          { name: "Class 12 Biology Model Set 2026", meta: "PDF • Model Paper", url: "PASTE_ID_HERE" },
-          { name: "Class 12 Biology Model Set 2027", meta: "PDF • Model Paper", url: "PASTE_ID_HERE" }
-          ]
-        },
-        {
-          id: "mp-c12-english",
-          title: "English",
-          subtitle: "Class 12 English Model Papers",
-          icon: "🔤",
-          files: [
-          { name: "Class 12 English Model Set 2021", meta: "PDF • Model Paper", url: "PASTE_ID_HERE" },
-          { name: "Class 12 English Model Set 2022", meta: "PDF • Model Paper", url: "PASTE_ID_HERE" },
-          { name: "Class 12 English Model Set 2023", meta: "PDF • Model Paper", url: "PASTE_ID_HERE" },
-          { name: "Class 12 English Model Set 2024", meta: "PDF • Model Paper", url: "PASTE_ID_HERE" },
-          { name: "Class 12 English Model Set 2025", meta: "PDF • Model Paper", url: "PASTE_ID_HERE" },
-          { name: "Class 12 English Model Set 2026", meta: "PDF • Model Paper", url: "PASTE_ID_HERE" },
-          { name: "Class 12 English Model Set 2027", meta: "PDF • Model Paper", url: "PASTE_ID_HERE" }
-          ]
-        },
-        {
-          id: "mp-c12-hindi",
-          title: "Hindi",
-          subtitle: "Class 12 Hindi Model Papers",
-          icon: "📖",
-          files: [
-          { name: "Class 12 Hindi Model Set 2021", meta: "PDF • Model Paper", url: "PASTE_ID_HERE" },
-          { name: "Class 12 Hindi Model Set 2022", meta: "PDF • Model Paper", url: "PASTE_ID_HERE" },
-          { name: "Class 12 Hindi Model Set 2023", meta: "PDF • Model Paper", url: "PASTE_ID_HERE" },
-          { name: "Class 12 Hindi Model Set 2024", meta: "PDF • Model Paper", url: "PASTE_ID_HERE" },
-          { name: "Class 12 Hindi Model Set 2025", meta: "PDF • Model Paper", url: "PASTE_ID_HERE" },
-          { name: "Class 12 Hindi Model Set 2026", meta: "PDF • Model Paper", url: "PASTE_ID_HERE" },
-          { name: "Class 12 Hindi Model Set 2027", meta: "PDF • Model Paper", url: "PASTE_ID_HERE" }
-          ]
-        }
-      ]
+          {
+            id: "mp-c12-2021",
+            title: "2021",
+            subtitle: "Class 12 Model Paper 2021",
+            icon: "📅",
+            files: [
+              { name: "Class 12 Physics Model Set 2021", meta: "PDF • Model Paper", url: "PASTE_ID_HERE" },
+              { name: "Class 12 Chemistry Model Set 2021", meta: "PDF • Model Paper", url: "PASTE_ID_HERE" },
+              { name: "Class 12 Maths Model Set 2021", meta: "PDF • Model Paper", url: "PASTE_ID_HERE" },
+              { name: "Class 12 Biology Model Set 2021", meta: "PDF • Model Paper", url: "PASTE_ID_HERE" },
+              { name: "Class 12 English Model Set 2021", meta: "PDF • Model Paper", url: "PASTE_ID_HERE" },
+              { name: "Class 12 Hindi Model Set 2021", meta: "PDF • Model Paper", url: "PASTE_ID_HERE" }
+            ]
+          },
+          {
+            id: "mp-c12-2022",
+            title: "2022",
+            subtitle: "Class 12 Model Paper 2022",
+            icon: "📅",
+            files: [
+              { name: "Class 12 Physics Model Set 2022", meta: "PDF • Model Paper", url: "PASTE_ID_HERE" },
+              { name: "Class 12 Chemistry Model Set 2022", meta: "PDF • Model Paper", url: "PASTE_ID_HERE" },
+              { name: "Class 12 Maths Model Set 2022", meta: "PDF • Model Paper", url: "PASTE_ID_HERE" },
+              { name: "Class 12 Biology Model Set 2022", meta: "PDF • Model Paper", url: "PASTE_ID_HERE" },
+              { name: "Class 12 English Model Set 2022", meta: "PDF • Model Paper", url: "PASTE_ID_HERE" },
+              { name: "Class 12 Hindi Model Set 2022", meta: "PDF • Model Paper", url: "PASTE_ID_HERE" }
+            ]
+          },
+          {
+            id: "mp-c12-2023",
+            title: "2023",
+            subtitle: "Class 12 Model Paper 2023",
+            icon: "📅",
+            files: [
+              { name: "Class 12 Physics Model Set 2023", meta: "PDF • Model Paper", url: "PASTE_ID_HERE" },
+              { name: "Class 12 Chemistry Model Set 2023", meta: "PDF • Model Paper", url: "PASTE_ID_HERE" },
+              { name: "Class 12 Maths Model Set 2023", meta: "PDF • Model Paper", url: "PASTE_ID_HERE" },
+              { name: "Class 12 Biology Model Set 2023", meta: "PDF • Model Paper", url: "PASTE_ID_HERE" },
+              { name: "Class 12 English Model Set 2023", meta: "PDF • Model Paper", url: "PASTE_ID_HERE" },
+              { name: "Class 12 Hindi Model Set 2023", meta: "PDF • Model Paper", url: "PASTE_ID_HERE" }
+            ]
+          },
+          {
+            id: "mp-c12-2024",
+            title: "2024",
+            subtitle: "Class 12 Model Paper 2024",
+            icon: "📅",
+            files: [
+              { name: "Class 12 Physics Model Set 2024", meta: "PDF • Model Paper", url: "PASTE_ID_HERE" },
+              { name: "Class 12 Chemistry Model Set 2024", meta: "PDF • Model Paper", url: "PASTE_ID_HERE" },
+              { name: "Class 12 Maths Model Set 2024", meta: "PDF • Model Paper", url: "PASTE_ID_HERE" },
+              { name: "Class 12 Biology Model Set 2024", meta: "PDF • Model Paper", url: "PASTE_ID_HERE" },
+              { name: "Class 12 English Model Set 2024", meta: "PDF • Model Paper", url: "PASTE_ID_HERE" },
+              { name: "Class 12 Hindi Model Set 2024", meta: "PDF • Model Paper", url: "PASTE_ID_HERE" }
+            ]
+          },
+          {
+            id: "mp-c12-2025",
+            title: "2025",
+            subtitle: "Class 12 Model Paper 2025",
+            icon: "📅",
+            files: [
+              { name: "Class 12 Physics Model Set 2025", meta: "PDF • Model Paper", url: "PASTE_ID_HERE" },
+              { name: "Class 12 Chemistry Model Set 2025", meta: "PDF • Model Paper", url: "PASTE_ID_HERE" },
+              { name: "Class 12 Maths Model Set 2025", meta: "PDF • Model Paper", url: "PASTE_ID_HERE" },
+              { name: "Class 12 Biology Model Set 2025", meta: "PDF • Model Paper", url: "PASTE_ID_HERE" },
+              { name: "Class 12 English Model Set 2025", meta: "PDF • Model Paper", url: "PASTE_ID_HERE" },
+              { name: "Class 12 Hindi Model Set 2025", meta: "PDF • Model Paper", url: "PASTE_ID_HERE" }
+            ]
+          },
+          {
+            id: "mp-c12-2026",
+            title: "2026",
+            subtitle: "Class 12 Model Paper 2026",
+            icon: "📅",
+            files: [
+              { name: "Class 12 Physics Model Set 2026", meta: "PDF • Model Paper", url: "PASTE_ID_HERE" },
+              { name: "Class 12 Chemistry Model Set 2026", meta: "PDF • Model Paper", url: "PASTE_ID_HERE" },
+              { name: "Class 12 Maths Model Set 2026", meta: "PDF • Model Paper", url: "PASTE_ID_HERE" },
+              { name: "Class 12 Biology Model Set 2026", meta: "PDF • Model Paper", url: "PASTE_ID_HERE" },
+              { name: "Class 12 English Model Set 2026", meta: "PDF • Model Paper", url: "PASTE_ID_HERE" },
+              { name: "Class 12 Hindi Model Set 2026", meta: "PDF • Model Paper", url: "PASTE_ID_HERE" }
+            ]
+          },
+          {
+            id: "mp-c12-2027",
+            title: "2027",
+            subtitle: "Class 12 Model Paper 2027",
+            icon: "📅",
+            files: [
+              { name: "Class 12 Physics Model Set 2027", meta: "PDF • Model Paper", url: "PASTE_ID_HERE" },
+              { name: "Class 12 Chemistry Model Set 2027", meta: "PDF • Model Paper", url: "PASTE_ID_HERE" },
+              { name: "Class 12 Maths Model Set 2027", meta: "PDF • Model Paper", url: "PASTE_ID_HERE" },
+              { name: "Class 12 Biology Model Set 2027", meta: "PDF • Model Paper", url: "PASTE_ID_HERE" },
+              { name: "Class 12 English Model Set 2027", meta: "PDF • Model Paper", url: "PASTE_ID_HERE" },
+              { name: "Class 12 Hindi Model Set 2027", meta: "PDF • Model Paper", url: "PASTE_ID_HERE" }
+            ]
+          }
+        ]
       },
       {
         id: "mp-class-10",
         title: "Class 10 Model Paper",
-        subtitle: "Class 10 Practice Sets",
+        subtitle: "Class 10 Practice Sets (Year-wise)",
         icon: "📄",
         children: [
-        {
-          id: "mp-c10-science",
-          title: "Science",
-          subtitle: "Class 10 Science Model Papers",
-          icon: "⚗️",
-          files: [
-          { name: "Class 10 Science Model Set 1", meta: "PDF • Model Paper", url: "PASTE_ID_HERE" }
-          ]
-        },
-        {
-          id: "mp-c10-maths",
-          title: "Mathematics",
-          subtitle: "Class 10 Mathematics Model Papers",
-          icon: "📐",
-          files: [
-          { name: "Class 10 Maths Model Set 1", meta: "PDF • Model Paper", url: "PASTE_ID_HERE" }
-          ]
-        },
-        {
-          id: "mp-c10-sst",
-          title: "Social Science",
-          subtitle: "Class 10 Social Science Model Papers",
-          icon: "🌍",
-          files: [
-          { name: "Class 10 Social Science Model Set 1", meta: "PDF • Model Paper", url: "PASTE_ID_HERE" }
-          ]
-        },
-        {
-          id: "mp-c10-hindi",
-          title: "Hindi",
-          subtitle: "Class 10 Hindi Model Papers",
-          icon: "📖",
-          files: [
-          { name: "Class 10 Hindi Model Set 1", meta: "PDF • Model Paper", url: "PASTE_ID_HERE" }
-          ]
-        },
-        {
-          id: "mp-c10-english",
-          title: "English",
-          subtitle: "Class 10 English Model Papers",
-          icon: "🔤",
-          files: [
-          { name: "Class 10 English Model Set 1", meta: "PDF • Model Paper", url: "PASTE_ID_HERE" }
-          ]
-        },
-        {
-          id: "mp-c10-sanskrit",
-          title: "Sanskrit",
-          subtitle: "Class 10 Sanskrit Model Papers",
-          icon: "🕉️",
-          files: [
-          { name: "Class 10 Sanskrit Model Set 1", meta: "PDF • Model Paper", url: "PASTE_ID_HERE" }
-          ]
-        }
+          {
+            id: "mp-c10-2021",
+            title: "2021",
+            subtitle: "Class 10 Model Paper 2021",
+            icon: "📅",
+            files: [
+              { name: "Class 10 Science Model Set 2021", meta: "PDF • Model Paper", url: "PASTE_ID_HERE" },
+              { name: "Class 10 Maths Model Set 2021", meta: "PDF • Model Paper", url: "PASTE_ID_HERE" },
+              { name: "Class 10 Social Science Model Set 2021", meta: "PDF • Model Paper", url: "PASTE_ID_HERE" },
+              { name: "Class 10 Hindi Model Set 2021", meta: "PDF • Model Paper", url: "PASTE_ID_HERE" },
+              { name: "Class 10 English Model Set 2021", meta: "PDF • Model Paper", url: "PASTE_ID_HERE" },
+              { name: "Class 10 Sanskrit Model Set 2021", meta: "PDF • Model Paper", url: "PASTE_ID_HERE" }
+            ]
+          },
+          {
+            id: "mp-c10-2022",
+            title: "2022",
+            subtitle: "Class 10 Model Paper 2022",
+            icon: "📅",
+            files: [
+              { name: "Class 10 Science Model Set 2022", meta: "PDF • Model Paper", url: "PASTE_ID_HERE" },
+              { name: "Class 10 Maths Model Set 2022", meta: "PDF • Model Paper", url: "PASTE_ID_HERE" },
+              { name: "Class 10 Social Science Model Set 2022", meta: "PDF • Model Paper", url: "PASTE_ID_HERE" },
+              { name: "Class 10 Hindi Model Set 2022", meta: "PDF • Model Paper", url: "PASTE_ID_HERE" },
+              { name: "Class 10 English Model Set 2022", meta: "PDF • Model Paper", url: "PASTE_ID_HERE" },
+              { name: "Class 10 Sanskrit Model Set 2022", meta: "PDF • Model Paper", url: "PASTE_ID_HERE" }
+            ]
+          },
+          {
+            id: "mp-c10-2023",
+            title: "2023",
+            subtitle: "Class 10 Model Paper 2023",
+            icon: "📅",
+            files: [
+              { name: "Class 10 Science Model Set 2023", meta: "PDF • Model Paper", url: "PASTE_ID_HERE" },
+              { name: "Class 10 Maths Model Set 2023", meta: "PDF • Model Paper", url: "PASTE_ID_HERE" },
+              { name: "Class 10 Social Science Model Set 2023", meta: "PDF • Model Paper", url: "PASTE_ID_HERE" },
+              { name: "Class 10 Hindi Model Set 2023", meta: "PDF • Model Paper", url: "PASTE_ID_HERE" },
+              { name: "Class 10 English Model Set 2023", meta: "PDF • Model Paper", url: "PASTE_ID_HERE" },
+              { name: "Class 10 Sanskrit Model Set 2023", meta: "PDF • Model Paper", url: "PASTE_ID_HERE" }
+            ]
+          },
+          {
+            id: "mp-c10-2024",
+            title: "2024",
+            subtitle: "Class 10 Model Paper 2024",
+            icon: "📅",
+            files: [
+              { name: "Class 10 Science Model Set 2024", meta: "PDF • Model Paper", url: "PASTE_ID_HERE" },
+              { name: "Class 10 Maths Model Set 2024", meta: "PDF • Model Paper", url: "PASTE_ID_HERE" },
+              { name: "Class 10 Social Science Model Set 2024", meta: "PDF • Model Paper", url: "PASTE_ID_HERE" },
+              { name: "Class 10 Hindi Model Set 2024", meta: "PDF • Model Paper", url: "PASTE_ID_HERE" },
+              { name: "Class 10 English Model Set 2024", meta: "PDF • Model Paper", url: "PASTE_ID_HERE" },
+              { name: "Class 10 Sanskrit Model Set 2024", meta: "PDF • Model Paper", url: "PASTE_ID_HERE" }
+            ]
+          },
+          {
+            id: "mp-c10-2025",
+            title: "2025",
+            subtitle: "Class 10 Model Paper 2025",
+            icon: "📅",
+            files: [
+              { name: "Class 10 Science Model Set 2025", meta: "PDF • Model Paper", url: "PASTE_ID_HERE" },
+              { name: "Class 10 Maths Model Set 2025", meta: "PDF • Model Paper", url: "PASTE_ID_HERE" },
+              { name: "Class 10 Social Science Model Set 2025", meta: "PDF • Model Paper", url: "PASTE_ID_HERE" },
+              { name: "Class 10 Hindi Model Set 2025", meta: "PDF • Model Paper", url: "PASTE_ID_HERE" },
+              { name: "Class 10 English Model Set 2025", meta: "PDF • Model Paper", url: "PASTE_ID_HERE" },
+              { name: "Class 10 Sanskrit Model Set 2025", meta: "PDF • Model Paper", url: "PASTE_ID_HERE" }
+            ]
+          },
+          {
+            id: "mp-c10-2026",
+            title: "2026",
+            subtitle: "Class 10 Model Paper 2026",
+            icon: "📅",
+            files: [
+              { name: "Class 10 Science Model Set 2026", meta: "PDF • Model Paper", url: "PASTE_ID_HERE" },
+              { name: "Class 10 Maths Model Set 2026", meta: "PDF • Model Paper", url: "PASTE_ID_HERE" },
+              { name: "Class 10 Social Science Model Set 2026", meta: "PDF • Model Paper", url: "PASTE_ID_HERE" },
+              { name: "Class 10 Hindi Model Set 2026", meta: "PDF • Model Paper", url: "PASTE_ID_HERE" },
+              { name: "Class 10 English Model Set 2026", meta: "PDF • Model Paper", url: "PASTE_ID_HERE" },
+              { name: "Class 10 Sanskrit Model Set 2026", meta: "PDF • Model Paper", url: "PASTE_ID_HERE" }
+            ]
+          },
+          {
+            id: "mp-c10-2027",
+            title: "2027",
+            subtitle: "Class 10 Model Paper 2027",
+            icon: "📅",
+            files: [
+              { name: "Class 10 Science Model Set 2027", meta: "PDF • Model Paper", url: "PASTE_ID_HERE" },
+              { name: "Class 10 Maths Model Set 2027", meta: "PDF • Model Paper", url: "PASTE_ID_HERE" },
+              { name: "Class 10 Social Science Model Set 2027", meta: "PDF • Model Paper", url: "PASTE_ID_HERE" },
+              { name: "Class 10 Hindi Model Set 2027", meta: "PDF • Model Paper", url: "PASTE_ID_HERE" },
+              { name: "Class 10 English Model Set 2027", meta: "PDF • Model Paper", url: "PASTE_ID_HERE" },
+              { name: "Class 10 Sanskrit Model Set 2027", meta: "PDF • Model Paper", url: "PASTE_ID_HERE" }
+            ]
+          }
         ]
       }
     ]
-  },
+  },   
 //* Question Bank
   {
     id: "question-bank",
@@ -605,7 +657,6 @@ function extractDriveId(rawUrl) {
   const matchId = trimmed.match(/[?&]id=([a-zA-Z0-9_-]+)/);
   if (matchId && matchId[1]) return matchId[1];
 
-  // Direct file ID fallback
   if (/^[a-zA-Z0-9_-]{15,}$/.test(trimmed)) return trimmed;
 
   return null;
@@ -676,14 +727,6 @@ function ensurePdfModal() {
   document.addEventListener("keydown", (e) => {
     if (e.key === "Escape") closeRcPdfModal();
   });
-
-  window.addEventListener("popstate", () => {
-    const currentModal = document.getElementById("rcPdfReaderModal");
-    if (currentModal && currentModal.style.display === "flex") {
-      rcPdfModalOpenedByHistory = false;
-      hidePdfModalUi();
-    }
-  });
 }
 
 function hidePdfModalUi() {
@@ -712,7 +755,7 @@ function openRcPdfModal(title, viewerUrl, downloadUrl) {
     try {
       history.pushState({ rcPdfViewerOpen: true }, "");
       rcPdfModalOpenedByHistory = true;
-    } catch (err) {
+    } catch (_) {
       rcPdfModalOpenedByHistory = false;
     }
   }
@@ -823,12 +866,62 @@ function countSubItems(folder) {
   return parts.join(" • ") || "Empty";
 }
 
+function getFolderHash(stack) {
+  if (!stack || stack.length === 0) return "";
+  return `#folder=${encodeURIComponent(stack.map((item) => item.id).join("/"))}`;
+}
+
+function syncUrlWithPathStack(replace = false) {
+  const hash = getFolderHash(pathStack);
+  const targetUrl = `${window.location.pathname}${window.location.search}${hash}`;
+
+  try {
+    if (window.location.hash !== hash) {
+      if (replace) {
+        history.replaceState({ rcFolderHash: hash }, "", targetUrl);
+      } else {
+        history.pushState({ rcFolderHash: hash }, "", targetUrl);
+      }
+    }
+  } catch (_) {
+    window.location.hash = hash;
+  }
+}
+
+function restorePathFromUrl() {
+  const rawHash = window.location.hash || "";
+  const match = rawHash.match(/^#folder=(.+)$/);
+
+  if (!match) {
+    pathStack = [];
+    renderView();
+    return;
+  }
+
+  const ids = decodeURIComponent(match[1]).split("/").filter(Boolean);
+  let currentList = rcStudyTree;
+  const restored = [];
+
+  for (const id of ids) {
+    const found = currentList.find((item) => item.id === id);
+    if (!found) break;
+    restored.push(found);
+    currentList = found.children || [];
+  }
+
+  pathStack = restored;
+  const { searchInputEl } = getEls();
+  if (searchInputEl) searchInputEl.value = "";
+  renderView();
+}
+
 function openFolderById(id) {
   const target = getCurrentFolders().find((item) => item.id === id);
   if (!target) return;
   pathStack.push(target);
   const { searchInputEl } = getEls();
   if (searchInputEl) searchInputEl.value = "";
+  syncUrlWithPathStack(false);
   renderView();
 }
 
@@ -836,6 +929,7 @@ function jumpToLevel(index) {
   pathStack = index < 0 ? [] : pathStack.slice(0, index + 1);
   const { searchInputEl } = getEls();
   if (searchInputEl) searchInputEl.value = "";
+  syncUrlWithPathStack(false);
   renderView();
 }
 
@@ -862,12 +956,18 @@ function renderView() {
   let html = "";
 
   if (pathStack.length > 0) {
-    html += `<button type="button" class="rc-sm-back" onclick="jumpToLevel(${pathStack.length - 2})">← Back</button>`;
+    const currentNode = pathStack[pathStack.length - 1];
+    html += `
+      <div class="rc-sm-toolbar">
+        <button type="button" class="rc-sm-back" onclick="jumpToLevel(${pathStack.length - 2})">← Back</button>
+        <span class="rc-sm-meta-pill">${currentNode.title} • ${countSubItems(currentNode)}</span>
+      </div>
+    `;
   }
 
   if (folders.length > 0) {
     html += `<div class="rc-sm-grid">` + folders.map((f) => `
-      <div class="rc-sm-card" onclick="openFolderById('${f.id}')">
+      <div class="rc-sm-card" role="button" tabindex="0" onclick="openFolderById('${f.id}')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openFolderById('${f.id}');}">
         <div class="rc-sm-icon">${f.icon || "📁"}</div>
         <div class="rc-sm-body">
           <h3 class="rc-sm-title">${f.title}</h3>
@@ -884,7 +984,12 @@ function renderView() {
   }
 
   if (folders.length === 0 && files.length === 0) {
-    html += `<div class="rc-sm-empty">No files available in this folder yet.</div>`;
+    html += `
+      <div class="rc-sm-empty-wrap">
+        <div class="rc-sm-empty">No files available in this folder yet.</div>
+        <button type="button" class="rc-sm-reset-btn" onclick="jumpToLevel(${pathStack.length - 2})">Go Back</button>
+      </div>
+    `;
   }
 
   itemsContainerEl.innerHTML = html;
@@ -927,7 +1032,12 @@ function handleSearch(rawQuery) {
   if (!itemsContainerEl) return;
 
   if (matches.length === 0) {
-    itemsContainerEl.innerHTML = `<div class="rc-sm-empty">No results found for "${rawQuery}".</div>`;
+    itemsContainerEl.innerHTML = `
+      <div class="rc-sm-empty-wrap">
+        <div class="rc-sm-empty">No results found for "${rawQuery}".</div>
+        <button type="button" class="rc-sm-reset-btn" onclick="jumpToLevel(-1)">All Materials</button>
+      </div>
+    `;
     return;
   }
 
@@ -936,7 +1046,7 @@ function handleSearch(rawQuery) {
       return renderPdfRow(m.file, m.trail.join(" / "));
     }
     return `
-      <div class="rc-sm-file" onclick="openFolderByTrail(${JSON.stringify(m.trail).replace(/"/g, "&quot;")})">
+      <div class="rc-sm-file" role="button" tabindex="0" onclick="openFolderByTrail(${JSON.stringify(m.trail).replace(/"/g, "&quot;")})">
         <div class="rc-sm-file-left">
           <span class="rc-sm-tag folder">FOLDER</span>
           <div>
@@ -962,19 +1072,28 @@ function openFolderByTrail(trail) {
   pathStack = nextStack;
   const { searchInputEl } = getEls();
   if (searchInputEl) searchInputEl.value = "";
+  syncUrlWithPathStack(false);
   renderView();
 }
+
+window.addEventListener("popstate", () => {
+  const currentModal = document.getElementById("rcPdfReaderModal");
+  if (currentModal && currentModal.style.display === "flex") {
+    rcPdfModalOpenedByHistory = false;
+    hidePdfModalUi();
+    return;
+  }
+  restorePathFromUrl();
+});
+
+window.addEventListener("hashchange", restorePathFromUrl);
 
 if (document.readyState === "loading") {
-  document.addEventListener("DOMContentLoaded", renderView);
+  document.addEventListener("DOMContentLoaded", restorePathFromUrl);
 } else {
-  renderView();
+  restorePathFromUrl();
 }
 
-/* =========================================================
-   JAVASCRIPT CODE: CTA Section Smooth Navigation Guard
-   File: study-materials.js (Sabse neeche add karein)
-========================================================= */
 (function initRootsCtaSection() {
   const section = document.getElementById("rcJourneyCtaSection");
   if (!section) return;
@@ -987,3 +1106,93 @@ if (document.readyState === "loading") {
     });
   });
 })();
+function toUrlSlug(titleOrId) {
+  return String(titleOrId || "")
+    .toLowerCase()
+    .trim()
+    .replace(/&/g, "and")
+    .replace(/[^a-z0-9]+/g, "-")
+    .replace(/^-+|-+$/g, "");
+}
+
+function getCleanFolderPath(stack) {
+  if (!stack || stack.length === 0) return "";
+  return stack
+    .map((item) => {
+      // "Class 12 Model Paper" -> "class-12", "Class 10 Question Bank" -> "class-10"
+      const shortTitle = String(item.title || item.id)
+        .replace(/\b(model paper|question bank)\b/gi, "")
+        .trim();
+      return toUrlSlug(shortTitle || item.title || item.id);
+    })
+    .filter(Boolean)
+    .join("/");
+}
+
+function syncUrlWithPathStack(replace = false) {
+  const cleanPath = getCleanFolderPath(pathStack);
+  const basePage = window.location.pathname;
+  const nextHash = cleanPath ? `#${cleanPath}` : "";
+  const nextUrl = `${basePage}${nextHash}`;
+
+  try {
+    if (replace) {
+      history.replaceState({ rcCleanPath: cleanPath }, "", nextUrl);
+    } else {
+      history.pushState({ rcCleanPath: cleanPath }, "", nextUrl);
+    }
+  } catch (_) {
+    window.location.hash = nextHash;
+  }
+}
+
+function restorePathFromUrl() {
+  let rawPath = "";
+
+  // 1) Clean hash (#ncert-books/class-12/physics)
+  if (window.location.hash && window.location.hash.length > 1) {
+    rawPath = decodeURIComponent(window.location.hash.slice(1)).replace(/^folder=/, "");
+  }
+
+  // 2) Purana ?dir=... link fallback
+  if (!rawPath) {
+    const dirParam = new URLSearchParams(window.location.search).get("dir");
+    if (dirParam) rawPath = dirParam;
+  }
+
+  if (!rawPath) {
+    pathStack = [];
+    renderView();
+    return;
+  }
+
+  const parts = rawPath.split("/").filter(Boolean);
+  let currentList = rcStudyTree;
+  const restored = [];
+
+  for (const part of parts) {
+    const targetSlug = toUrlSlug(part);
+
+    const found = currentList.find((item) => {
+      const idSlug = toUrlSlug(item.id);
+      const titleSlug = toUrlSlug(item.title);
+      const shortTitleSlug = toUrlSlug(
+        String(item.title || "").replace(/\b(model paper|question bank)\b/gi, "")
+      );
+      return (
+        idSlug === targetSlug ||
+        titleSlug === targetSlug ||
+        shortTitleSlug === targetSlug
+      );
+    });
+
+    if (!found) break;
+    restored.push(found);
+    currentList = found.children || [];
+  }
+
+  pathStack = restored;
+  const { searchInputEl } = getEls();
+  if (searchInputEl) searchInputEl.value = "";
+  renderView();
+}

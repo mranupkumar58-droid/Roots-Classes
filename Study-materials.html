@@ -193,6 +193,59 @@
 .rc-cta-btn-primary:hover { background: #4338ca; border-color: #4338ca; }
 .rc-cta-btn-secondary { background: transparent; color: var(--text-color, #0f172a); border: 1px solid var(--border-color, #cbd5e1); }
 .rc-cta-btn-secondary:hover { background: rgba(148, 163, 184, 0.14); }
+.rc-sm-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-bottom: 14px;
+}
+.rc-sm-toolbar .rc-sm-back {
+  margin-bottom: 0;
+}
+.rc-sm-meta-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 12px;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--muted);
+  font-size: 12px;
+  font-weight: 600;
+}
+.rc-sm-empty-wrap {
+  background: var(--surface);
+  border: 1px dashed var(--border-strong);
+  border-radius: 14px;
+  padding: 28px 18px;
+  text-align: center;
+}
+.rc-sm-empty {
+  background: transparent;
+  border: 0;
+  padding: 0;
+  margin-bottom: 12px;
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 1.5;
+}
+.rc-sm-reset-btn {
+  appearance: none;
+  padding: 8px 14px;
+  border-radius: 10px;
+  border: 1px solid var(--primary-border);
+  background: var(--primary-soft);
+  color: var(--primary);
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+}
+.rc-sm-reset-btn:hover {
+  border-color: var(--primary);
+}
 
 /* Explicit Dark Mode Support (Class / Attribute / System) */
 body.dark .rc-cta-card, body.dark-mode .rc-cta-card, html.dark .rc-cta-card, html.dark-mode .rc-cta-card, [data-theme="dark"] .rc-cta-card { background: #111827; color: #f8fafc; border-color: #1f2937; box-shadow: 0 12px 30px rgba(0, 0, 0, 0.45); }
@@ -315,17 +368,6 @@ body.dark .rc-cta-btn-secondary:hover, body.dark-mode .rc-cta-btn-secondary:hove
     <div class="rc-sm-bar">
       <!-- Folder path breadcrumb -->
       <nav class="rc-sm-breadcrumb" id="rcBreadcrumb" aria-label="Breadcrumb"></nav>
-
-      <!-- Search input -->
-      <div class="rc-sm-search-wrap">
-        <input
-          type="search"
-          id="rcSearchInput"
-          class="rc-sm-search"
-          placeholder="Search class, subject, model paper or PDF..."
-          oninput="handleSearch(this.value)"
-        />
-      </div>
     </div>
 
     <!-- Folders and PDFs container -->
